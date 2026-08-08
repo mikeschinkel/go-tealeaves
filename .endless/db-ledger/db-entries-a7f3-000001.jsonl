@@ -26,3 +26,4 @@
 {"v":1,"ts":"5YW1MF8E1GG19ZK","kind":"task.fields_updated","project":"go-tealeaves","entity":{"type":"task","id":"1637"},"actor":{"kind":"system","id":"mikeschinkel@m4macmini.local"},"payload":{"fields":{"status":"untriaged"}}}
 {"v":1,"ts":"5YW1MFFZXAG19ZK","kind":"task.fields_updated","project":"go-tealeaves","entity":{"type":"task","id":"1638"},"actor":{"kind":"system","id":"mikeschinkel@m4macmini.local"},"payload":{"fields":{"status":"untriaged"}}}
 {"v":1,"ts":"5YW1MFND0GR19ZK","kind":"task.fields_updated","project":"go-tealeaves","entity":{"type":"task","id":"1639"},"actor":{"kind":"system","id":"mikeschinkel@m4macmini.local"},"payload":{"fields":{"status":"untriaged"}}}
+{"v":1,"ts":"5YW1MFTPM3R19ZK","kind":"epic.status_derived","project":"go-tealeaves","entity":{"type":"task","id":"1629"},"actor":{"kind":"system","id":"epic-derivation"},"payload":{"task_id":1629,"old_status":"unplanned","new_status":"untriaged"}}
