@@ -72,3 +72,7 @@ Migrated from go-tealeaves auto-memory. Keying by module name left component pag
 ### [2026-10-27] GitHub Pages for the site must have Source set to GitHub Actions
 Migrated from go-tealeaves auto-memory. With the default Jekyll source, Pages runs a failing Jekyll build alongside the Astro workflow.
 - **Project**: go-tealeaves
+
+### [2026-10-27] go-tealeaves type renames ship without deprecated aliases; Go has no generic type aliases anyway
+Migrated from go-tealeaves auto-memory. ConfirmModel, GridModel, StatusBarModel, TreeModel[T] and TextSnipModel renames removed the old names outright (and teagrid's deprecated New()); TreeModel[T] could not have had an alias.
+- **Project**: go-tealeaves
