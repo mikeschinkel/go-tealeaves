@@ -64,3 +64,7 @@ Migrated from go-tealeaves auto-memory. CompFilter and SysFilter on the home pag
 ### [2026-10-27] Site SVG icons use cyan stroke #67e8f9, stroke-width 2, fill none
 Migrated from go-tealeaves auto-memory. Keeps the 16 component icons visually consistent.
 - **Project**: go-tealeaves
+
+### [2026-10-27] PageTitle's iconMap is keyed by page slug, not module name
+Migrated from go-tealeaves auto-memory. Keying by module name left component pages without icons; renaming a page slug means updating its iconMap key.
+- **Project**: go-tealeaves
