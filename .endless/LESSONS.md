@@ -56,3 +56,7 @@ Migrated from go-tealeaves auto-memory.
 ### [2026-10-27] No nested <a> tags in Astro components: browsers break the DOM structure
 Migrated from go-tealeaves auto-memory. A card that is itself a link cannot contain another link.
 - **Project**: go-tealeaves
+
+### [2026-10-27] No inline <script> in MDX pages: put client-side JS in a separate Astro component
+Migrated from go-tealeaves auto-memory. CompFilter and SysFilter on the home page are the pattern.
+- **Project**: go-tealeaves
