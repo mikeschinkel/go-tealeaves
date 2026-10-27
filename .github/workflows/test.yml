@@ -1,0 +1,72 @@
+name: Test
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+env:
+  GO_VERSION: '1.25'
+  # Build against each go.mod's requires, never a local go.work (see README,
+  # Local Development), so an unpublished dependency fails here.
+  GOWORK: 'off'
+
+jobs:
+  # Vet and test every module: each publishable module, cmd/tlcli, and every
+  # example module, found from the go.mod files present
+  test:
+    name: Vet and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: '**/go.sum'
+
+      - name: Vet and test every module
+        run: |
+          status=0
+          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
+            dir=$(dirname "$mod")
+            echo "::group::$dir"
+            if ! (cd "$dir" && go vet ./... && go test -race ./...); then
+              echo "::error file=$mod::$dir failed go vet or go test"
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+  # Every go.mod must be tidy as committed; CI checks, it does not tidy for you
+  tidy:
+    name: go.mod Tidy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: '**/go.sum'
+
+      - name: Check every module is tidy
+        run: |
+          status=0
+          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
+            dir=$(dirname "$mod")
+            echo "Checking $dir..."
+            if ! (cd "$dir" && go mod tidy -diff); then
+              echo "::error file=$mod::$dir is not tidy; run 'just tidy'"
+              status=1
+            fi
+          done
+          exit $status
