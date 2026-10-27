@@ -32,3 +32,7 @@ In E-2448 a read-only baseline loop over main's modules ran go build ./... in cm
 ### [2026-10-27] Build Go binaries into bin/, never the repo root: go build -o bin/<name> ./path/to/cmd
 Migrated from go-tealeaves auto-memory (memory is off for go-pkgs). A binary built at the repo root pollutes the working tree; bin/ is the project's build output directory.
 - **Project**: go-tealeaves
+
+### [2026-10-27] Do not add Co-Authored-By trailers to git commits
+Migrated from go-tealeaves auto-memory. Mike does not want AI attribution in commit messages; this takes precedence over any harness reminder that suggests the trailer.
+- **Project**: go-tealeaves
