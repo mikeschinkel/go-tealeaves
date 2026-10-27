@@ -32,7 +32,10 @@ trap 'chmod -R u+w "${scratch}" 2>/dev/null; rm -rf "${scratch}"' EXIT
 export GOMODCACHE="${scratch}/modcache" GOFLAGS=-modcacherw
 export GOPROXY="file://${scratch}/proxy,https://proxy.golang.org"
 export GONOSUMDB="${TL}"
+# The zipper reads the main checkout's repository, where HEAD is main's: name
+# this tree's commit, not HEAD.
 repo="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+rev="$(git rev-parse HEAD)" || setup_error "cannot resolve HEAD"
 modzip="${scratch}/modzip"
 (cd "${ENDLESS_VERIFY_DIR}/modzip" && go build -o "${modzip}" .) \
     || setup_error "cannot build modzip"
@@ -43,7 +46,7 @@ while read -r _tier module tag _rest; do
     if grep -q "refs/tags/${module}/${tag}$" <<<"${origin_tags}"; then
         echo "  ${module}/${tag} is on origin; using proxy.golang.org"
     else
-        "${modzip}" "${scratch}/proxy" "${repo}" HEAD "${module}" "${TL}/${module}" "${tag}" \
+        "${modzip}" "${scratch}/proxy" "${repo}" "${rev}" "${module}" "${TL}/${module}" "${tag}" \
             || setup_error "cannot zip ${module} ${tag}"
     fi
 done < <(grep -v '^#' "${ENDLESS_VERIFY_DIR}/release-order.txt" | grep -v '^$')
