@@ -24,3 +24,7 @@ In E-2448 the spawn handoff said to write verify.sh sourcing .endless/tasks/_har
 ### [2026-10-27] A land-or-drop-main task copies main's changes, so main must be cleared before worktree land, not after
 In E-2448 the snapshot was copied onto wip/E-2448 (the session may not write to main), and I handed Mike a clear-main command to run after landing. worktree land refuses while main has uncommitted user changes, so it failed. Hand the clear command as a guarded pre-land step: git diff --quiet wip/<id> -- <paths> (proves main matches the snapshot), then git rm -qf the new files / git restore the dropped ones, then endless worktree land.
 - **Project**: go-tealeaves
+
+### [2026-10-27] Never run go build ./... against another checkout to get a baseline: in a single-main module it writes a binary into that tree
+In E-2448 a read-only baseline loop over main's modules ran go build ./... in cmd/tlcli, which saved a tlcli binary into main's checkout, breaking the task's no-writes-to-main exclusion. Use go build -o /dev/null ./... (or go vet only) for baselines.
+- **Project**: go-tealeaves
