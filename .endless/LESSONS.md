@@ -28,3 +28,7 @@ In E-2448 the snapshot was copied onto wip/E-2448 (the session may not write to 
 ### [2026-10-27] Never run go build ./... against another checkout to get a baseline: in a single-main module it writes a binary into that tree
 In E-2448 a read-only baseline loop over main's modules ran go build ./... in cmd/tlcli, which saved a tlcli binary into main's checkout, breaking the task's no-writes-to-main exclusion. Use go build -o /dev/null ./... (or go vet only) for baselines.
 - **Project**: go-tealeaves
+
+### [2026-10-27] Build Go binaries into bin/, never the repo root: go build -o bin/<name> ./path/to/cmd
+Migrated from go-tealeaves auto-memory (memory is off for go-pkgs). A binary built at the repo root pollutes the working tree; bin/ is the project's build output directory.
+- **Project**: go-tealeaves
