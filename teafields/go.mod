@@ -4,8 +4,9 @@ go 1.25.5
 
 require (
 	github.com/charmbracelet/x/ansi v0.11.6
-	github.com/mikeschinkel/go-dt v0.7.0
-	github.com/mikeschinkel/go-tealeaves/teautils v0.2.0
+	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20260406091427-a791e22d5143
+	github.com/mikeschinkel/go-dt v0.6.1
+	github.com/mikeschinkel/go-tealeaves/teautils v0.5.4
 	golang.org/x/term v0.40.0
 )
 
@@ -13,12 +14,12 @@ require (
 	github.com/aymanbagabas/go-udiff v0.4.1 // indirect
 	github.com/charmbracelet/ultraviolet v0.0.0-20260223171050-89c142e4aa73 // indirect
 	github.com/charmbracelet/x/exp/golden v0.0.0-20251109135125-8916d276318f // indirect
-	github.com/charmbracelet/x/exp/teatest/v2 v2.0.0-20260406091427-a791e22d5143 // indirect
 	github.com/charmbracelet/x/termios v0.1.1 // indirect
 	github.com/charmbracelet/x/windows v0.2.2 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
-	github.com/mikeschinkel/go-dt/dtx v0.2.1 // indirect
+	github.com/mikeschinkel/go-dt/dtx v0.2.2 // indirect
+	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.0 // indirect
 )
 
 require (
@@ -35,5 +36,3 @@ require (
 	golang.org/x/sync v0.20.0 // indirect
 	golang.org/x/sys v0.42.0 // indirect
 )
-
-replace github.com/mikeschinkel/go-dt => /Users/mikeschinkel/Projects/go-pkgs/go-dt
