@@ -40,3 +40,7 @@ Migrated from go-tealeaves auto-memory. Mike does not want AI attribution in com
 ### [2026-10-27] When replacing hardcoded hex colors, map to an existing named color constant unless the exact shade is significant
 Migrated from go-tealeaves auto-memory. Most hex values in example/demo code are arbitrary ('some cyan'); minting a constant for each bloats the palette with near-duplicates. Add a new constant only for a color with real semantic meaning (brand, accessibility-tested shade, design token).
 - **Project**: go-tealeaves
+
+### [2026-10-27] teautils types are not tea.Models: group them as Foundations on the site, not Components
+Migrated from go-tealeaves auto-memory. teautils provides helpers (key registry, palette, etc.), not Bubble Tea models; teahelp's HelpVisorModel is a separate module and is a full tea.Model.
+- **Project**: go-tealeaves
