@@ -2,18 +2,26 @@
 modules := "teacolor teacrumbs teadiff teafields teagrid teaguide teahelp teahilite tealayout teamodal teanotify teapane teastatus teatext teatree teautils"
 
 # Example modules (each is an independent Go module)
-examples := "teadiff/examples/splitdiff teafields/examples/simple teafields/examples/demo teagrid/examples/filtering teagrid/examples/panning teagrid/examples/scrolling teagrid/examples/simplest teagrid/examples/sorting tealayout/examples/multipane teamodal/examples/choices teamodal/examples/editlist teamodal/examples/multiselect teamodal/examples/various teamodal/examples/vertical teanotify/examples/simple teastatus/examples/statusbar teatext/examples/editor teatree/examples/drilldown teatree/examples/filetree teautils/examples/keyhelp teautils/examples/theming teaguide/example"
+examples := "teadiff/examples/splitdiff teafields/examples/simple teafields/examples/demo teagrid/examples/filtering teagrid/examples/panning teagrid/examples/scrolling teagrid/examples/simplest teagrid/examples/sorting tealayout/examples/multipane teamodal/examples/choices teamodal/examples/editlist teamodal/examples/multiselect teamodal/examples/various teamodal/examples/vertical teanotify/examples/simple teastatus/examples/statusbar teatext/examples/editor teatree/examples/drilldown teatree/examples/filetree teautils/examples/keyhelp teautils/examples/theming teaguide/examples/guide"
+
+# Every directory holding a go.mod: the publishable modules plus their test and example modules
+gomods := `find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' -exec dirname {} \; | sort | tr '\n' ' '`
 
 # Show available recipes
 help:
     @just --list
 
-# Build color-viewer to ./bin/
+# Write a go.work over every module, so local builds use the code on disk (go.work is not committed)
+work:
+    rm -f go.work go.work.sum
+    GOWORK="$PWD/go.work" go work init {{gomods}}
+
+# Build tlcli to ./bin/
 build:
-    @echo "Building color-viewer..."
+    @echo "Building tlcli..."
     @mkdir -p bin
-    cd cmd/color-viewer && go build -o ../../bin/color-viewer .
-    @echo "Built to ./bin/color-viewer"
+    cd cmd/tlcli && go build -o ../../bin/tlcli .
+    @echo "Built to ./bin/tlcli"
 
 # Run tests across all modules
 test:
@@ -24,18 +32,12 @@ test:
     done
     echo "All tests passed!"
 
-# Run go mod tidy across all modules and examples
+# Run go mod tidy in every module as CI sees it: against each go.mod's requires, not go.work
 tidy:
     #!/usr/bin/env bash
-    for mod in {{modules}}; do
+    for mod in {{gomods}}; do
         echo "Tidying $mod..."
-        (cd "$mod" && go mod tidy) || exit 1
-    done
-    echo "Tidying cmd/color-viewer..."
-    (cd cmd/color-viewer && go mod tidy) || exit 1
-    for ex in {{examples}}; do
-        echo "Tidying $ex..."
-        (cd "$ex" && go mod tidy) || exit 1
+        (cd "$mod" && GOWORK=off go mod tidy) || exit 1
     done
     echo "All modules tidied!"
 
@@ -73,7 +75,7 @@ clean:
     for mod in {{modules}}; do
         (cd "$mod" && go clean)
     done
-    (cd cmd/color-viewer && go clean)
+    (cd cmd/tlcli && go clean)
     echo "Clean complete!"
 
 # Build all example programs
