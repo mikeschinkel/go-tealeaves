@@ -68,3 +68,7 @@ Migrated from go-tealeaves auto-memory. Keeps the 16 component icons visually co
 ### [2026-10-27] PageTitle's iconMap is keyed by page slug, not module name
 Migrated from go-tealeaves auto-memory. Keying by module name left component pages without icons; renaming a page slug means updating its iconMap key.
 - **Project**: go-tealeaves
+
+### [2026-10-27] GitHub Pages for the site must have Source set to GitHub Actions
+Migrated from go-tealeaves auto-memory. With the default Jekyll source, Pages runs a failing Jekyll build alongside the Astro workflow.
+- **Project**: go-tealeaves
