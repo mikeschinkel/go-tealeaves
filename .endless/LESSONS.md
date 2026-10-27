@@ -60,3 +60,7 @@ Migrated from go-tealeaves auto-memory. A card that is itself a link cannot cont
 ### [2026-10-27] No inline <script> in MDX pages: put client-side JS in a separate Astro component
 Migrated from go-tealeaves auto-memory. CompFilter and SysFilter on the home page are the pattern.
 - **Project**: go-tealeaves
+
+### [2026-10-27] Site SVG icons use cyan stroke #67e8f9, stroke-width 2, fill none
+Migrated from go-tealeaves auto-memory. Keeps the 16 component icons visually consistent.
+- **Project**: go-tealeaves
