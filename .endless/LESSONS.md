@@ -44,3 +44,7 @@ Migrated from go-tealeaves auto-memory. Most hex values in example/demo code are
 ### [2026-10-27] teautils types are not tea.Models: group them as Foundations on the site, not Components
 Migrated from go-tealeaves auto-memory. teautils provides helpers (key registry, palette, etc.), not Bubble Tea models; teahelp's HelpVisorModel is a separate module and is a full tea.Model.
 - **Project**: go-tealeaves
+
+### [2026-10-27] Component doc pages follow one template: an info line with Module, Type and Install, then Quick Example, Features, API Reference
+Migrated from go-tealeaves auto-memory. Match existing pages in site/src/content/docs/components/.
+- **Project**: go-tealeaves
