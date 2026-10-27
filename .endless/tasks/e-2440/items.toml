@@ -88,3 +88,8 @@ kind = "deliverable"
 statement = "just build no longer references the deleted cmd/color-viewer: the recipe is fixed or removed"
 verify = "just build exits 0, or the build recipe is gone from the justfile"
 detail = "Found in E-2448: E-619 deleted cmd/color-viewer but the justfile build recipe still cds into it"
+
+[[item]]
+id = "P18"
+kind = "deliverable"
+statement = "site/examples, which imports every module, has no replace and requires each module at its published or proposed tag (Mike's choice, since P3's one-replace rule has no single module to point at)"
