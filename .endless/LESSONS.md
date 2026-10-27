@@ -36,3 +36,7 @@ Migrated from go-tealeaves auto-memory (memory is off for go-pkgs). A binary bui
 ### [2026-10-27] Do not add Co-Authored-By trailers to git commits
 Migrated from go-tealeaves auto-memory. Mike does not want AI attribution in commit messages; this takes precedence over any harness reminder that suggests the trailer.
 - **Project**: go-tealeaves
+
+### [2026-10-27] When replacing hardcoded hex colors, map to an existing named color constant unless the exact shade is significant
+Migrated from go-tealeaves auto-memory. Most hex values in example/demo code are arbitrary ('some cyan'); minting a constant for each bloats the palette with near-duplicates. Add a new constant only for a color with real semantic meaning (brand, accessibility-tested shade, design token).
+- **Project**: go-tealeaves
