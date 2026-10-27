@@ -21,10 +21,12 @@ Thank you for your interest in contributing to go-tealeaves!
 
 ## Multi-Module Structure
 
-This repo contains 15 independent Go modules (one per package). When making changes:
+This repo contains independent Go modules: one per package, `cmd/tlcli`, and the example modules beside them. When making changes:
 
+- Run `just work` once to create a local `go.work`, so every module builds from the code on disk. `go.work` is not committed; see [Local Development](README.md#local-development) for why.
 - Only modify `go.mod`/`go.sum` in the package you're changing.
-- Run `just tidy` to ensure all modules are consistent.
+- Never add a `replace` to a publishable module's `go.mod`; require a published version instead.
+- Run `just tidy` to ensure all modules are consistent. CI checks every module with `GOWORK=off`, so check yours the same way: `cd <module> && GOWORK=off go test ./...`.
 - If your change spans multiple packages, note that `teautils` is foundational — most other packages depend on it.
 
 ## Code Style

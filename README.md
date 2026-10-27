@@ -75,7 +75,7 @@ cd teagrid/examples/simplest && go run .
 
 ## Architecture Notes
 
-This is a multi-module Go repository. Each package is a separate Go module with its own `go.mod`. Examples are also independent modules that reference their parent package via local `replace` directives.
+This is a multi-module Go repository. Each package is a separate Go module with its own `go.mod`. Examples are also independent modules; each `<module>/examples` module references its parent package through one local `replace` directive. See [Local Development](#local-development).
 
 ### Key Patterns
 
@@ -113,12 +113,33 @@ teatext -> teautils
 - Go 1.25+
 - [Bubble Tea v2](https://charm.land/bubbletea/v2) ecosystem (bubbletea, lipgloss, bubbles)
 
-## Development
+## Local Development
+
+Each publishable module (every `tea*` package and `cmd/tlcli`) requires **published** versions of go-dt, go-diffutils and its sibling go-tealeaves modules, and carries no `replace` directive. A consumer never sees a replace, only the require, so a replace would let a wrong or unpublished require go unnoticed. Each `<module>/examples` module keeps exactly one `replace`, pointing at the module it exercises, so the examples build against the commit's code rather than its last tag.
+
+To build every module from the code on disk, create a Go workspace:
+
+```bash
+just work
+```
+
+`just work` writes a `go.work` listing every directory that holds a `go.mod`, so it needs no edit when a module is added. Re-run it after adding one.
+
+`go.work` is not committed (it is in `.gitignore`). A committed one makes every local build read the code on disk instead of each `go.mod`'s requires, which hides a require of a version that was never published, and it goes stale as modules come and go. CI builds and tests with `GOWORK=off`, against the versions each `go.mod` requires, so a module that needs a sibling's unreleased change fails in CI until that sibling is tagged and required. To see what CI sees locally, prefix a command with `GOWORK=off`:
+
+```bash
+cd teagrid && GOWORK=off go test ./...
+```
+
+Other recipes:
 
 ```bash
 just test            # Run tests across all modules
-just tidy            # Run go mod tidy across all modules
+just vet             # Run go vet across all modules
+just tidy            # Run go mod tidy in every module, with GOWORK=off as CI does
 ```
+
+CI fails when any `go.mod` is not tidy.
 
 ## Contributing
 
