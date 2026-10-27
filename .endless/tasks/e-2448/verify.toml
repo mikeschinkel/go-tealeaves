@@ -1,0 +1,12 @@
+# Verification suite for E-2448 — land or drop main's uncommitted changes.
+# DO NOT EDIT unless you ARE E-2448.
+#
+# go-tealeaves has no _harness.sh, so the one check is a self-contained sh
+# script emitting TAP.
+schema = 1
+task   = "E-2448"
+
+[[check]]
+runner  = "sh"
+command = "sh \"$ENDLESS_VERIFY_DIR\"/landed.sh"
+format  = "tap"
