@@ -53,3 +53,10 @@ statement = "Does not write to the main checkout"
 id = "P10"
 kind = "exclusion"
 statement = "Does not use git stash"
+
+[[item]]
+id = "P11"
+kind = "deliverable"
+statement = ".gitignore ignores Endless's per-worktree files (.endless/worktrees/, tmp/, logs/, worktree.json, worktree.lock), as endless project init writes in sibling repos"
+verify = "git check-ignore matches each path"
+detail = "Without it main always showed .endless/worktrees/ untracked, so main could never read clean"
