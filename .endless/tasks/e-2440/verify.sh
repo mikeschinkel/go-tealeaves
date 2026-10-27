@@ -1,0 +1,165 @@
+#!/usr/bin/env bash
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2440 and records what was true when E-2440
+# landed. Edit it only if you ARE E-2440. If your change breaks an
+# assertion here, leave it alone — see .endless/tasks/CLAUDE.md.
+source "$(dirname "${BASH_SOURCE[0]}")/../_harness.sh"
+
+set -u
+
+# Every module is checked as CI sees it: against its go.mod's requires, with
+# no go.work. A gotest check cannot reach a nested module (endless E-2438),
+# so each one is a `cd <dir> && go ...`.
+export GOWORK=off
+
+ROOT="$(git -C "${ENDLESS_VERIFY_DIR}" rev-parse --show-toplevel)" \
+    || setup_error "cannot find the repository root"
+cd "${ROOT}" || setup_error "cannot cd to ${ROOT}"
+
+TL=github.com/mikeschinkel/go-tealeaves
+PUBLISHABLE=(teacolor teacrumbs teadiff teafields teagrid teaguide teahelp teahilite
+    tealayout teamodal teanotify teapane teastatus teatext teatree teautils cmd/tlcli)
+mapfile -t ALL_MODULES < <(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' \
+    | sed 's|^\./||; s|/go.mod$||' | sort)
+
+# Requires name the tags in release-order.txt, which Mike makes after this
+# lands. Until a tag is on origin, serve that module from a file proxy zipped
+# from HEAD exactly as proxy.golang.org will zip the tag, so go.sum is checked
+# against the hash the real tag will have. A tag already on origin comes from
+# proxy.golang.org instead, so after tagging this checks the real thing.
+scratch=$(mktemp -d) || setup_error "cannot make a scratch directory"
+trap 'chmod -R u+w "${scratch}" 2>/dev/null; rm -rf "${scratch}"' EXIT
+export GOMODCACHE="${scratch}/modcache" GOFLAGS=-modcacherw
+export GOPROXY="file://${scratch}/proxy,https://proxy.golang.org"
+export GONOSUMDB="${TL}"
+repo="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+modzip="${scratch}/modzip"
+(cd "${ENDLESS_VERIFY_DIR}/modzip" && go build -o "${modzip}" .) \
+    || setup_error "cannot build modzip"
+origin_tags=$(git ls-remote --tags origin 2>/dev/null) || setup_error "cannot list origin's tags"
+declare -A PROPOSED=()
+while read -r _tier module tag _rest; do
+    PROPOSED[${module}]=${tag}
+    if grep -q "refs/tags/${module}/${tag}$" <<<"${origin_tags}"; then
+        echo "  ${module}/${tag} is on origin; using proxy.golang.org"
+    else
+        "${modzip}" "${scratch}/proxy" "${repo}" HEAD "${module}" "${TL}/${module}" "${tag}" \
+            || setup_error "cannot zip ${module} ${tag}"
+    fi
+done < <(grep -v '^#' "${ENDLESS_VERIFY_DIR}/release-order.txt" | grep -v '^$')
+
+# replaces prints one "old => new" line per replace directive in a go.mod
+replaces() {
+    go mod edit -json "$1/go.mod" | jq -r '.Replace // [] | .[] | "\(.Old.Path) => \(.New.Path)"'
+}
+
+section "Fail fast: every module vets and tests against its requires (P4)"
+for dir in "${ALL_MODULES[@]}"; do
+    if out=$(cd "${dir}" && go vet ./... 2>&1 && go test -race ./... 2>&1); then
+        report_pass "${dir}: go vet and go test -race pass with GOWORK=off"
+    else
+        report_fail "${dir}: go vet and go test -race pass with GOWORK=off" "exit 0" "${out}"
+    fi
+done
+if (( FAIL_COUNT > 0 )); then
+    summary
+fi
+
+section "Publishable modules carry no replace (P1)"
+for dir in "${PUBLISHABLE[@]}"; do
+    assert_eq "${dir}/go.mod has no replace directive" "" "$(replaces "${dir}")"
+done
+
+section "Every require of Mike's modules names a published or proposed version (P2)"
+for dir in "${ALL_MODULES[@]}"; do
+    while read -r path version; do
+        [[ -z "${path}" ]] && continue
+        if [[ "${path}" == github.com/mikeschinkel/go-dt ]]; then
+            newest=$(printf '%s\n%s\n' v0.6.1 "${version}" | sort -V | tail -n 1)
+            assert_eq "${dir} requires go-dt ${version} (>= v0.6.1)" "${version}" "${newest}"
+        fi
+        module=${path#"${TL}/"}
+        if [[ "${module}" != "${path}" && -n "${PROPOSED[${module}]:-}" \
+            && "${PROPOSED[${module}]}" == "${version}" ]]; then
+            report_pass "${dir} requires ${module} ${version}, the proposed tag"
+        elif curl -sf -o /dev/null "https://proxy.golang.org/${path}/@v/${version}.info"; then
+            report_pass "${dir} requires ${path#github.com/mikeschinkel/} ${version}, which is published"
+        else
+            report_fail "${dir} requires only published or proposed versions" \
+                "${path} ${version} published or in release-order.txt" "unpublished"
+        fi
+    done < <(go mod edit -json "${dir}/go.mod" \
+        | jq -r '.Require // [] | .[] | select(.Path | startswith("github.com/mikeschinkel/")) | "\(.Path) \(.Version)"')
+done
+
+section "Example modules keep one replace, to the module they exercise (P3)"
+for dir in "${ALL_MODULES[@]}"; do
+    [[ "${dir}" == */examples && "${dir}" != site/examples ]] || continue
+    module=${dir%/examples}
+    assert_eq "${dir} replaces ${module} only" "${TL}/${module} => ../" "$(replaces "${dir}")"
+done
+# site/examples exercises every module, so Mike chose no replace: the docs
+# samples build against released code, as a reader's app would.
+assert_eq "site/examples has no replace" "" "$(replaces site/examples)"
+
+section "Every go.mod is tidy as CI sees it (P5)"
+for dir in "${ALL_MODULES[@]}"; do
+    if out=$(cd "${dir}" && go mod tidy -diff 2>&1); then
+        report_pass "${dir}: go mod tidy -diff reports nothing"
+    else
+        report_fail "${dir}: go mod tidy -diff reports nothing" "no diff" "${out}"
+    fi
+done
+
+section "go.work is not tracked (P7)"
+assert_eq "git tracks neither go.work nor go.work.sum" "" "$(git ls-files go.work go.work.sum)"
+assert_eq ".gitignore ignores go.work and go.work.sum" "go.work go.work.sum" \
+    "$(git check-ignore go.work go.work.sum | tr '\n' ' ' | sed 's/ $//')"
+
+section "just work writes a go.work over every module (P8)"
+tree="${scratch}/tree"
+mkdir -p "${tree}" && git archive HEAD | tar -x -C "${tree}" || setup_error "cannot export HEAD"
+# A module just work has never heard of must still land in go.work
+mkdir -p "${tree}/newmod" && printf 'module example.com/newmod\n\ngo 1.25.3\n' >"${tree}/newmod/go.mod"
+if out=$(cd "${tree}" && GOWORK= just work 2>&1); then
+    listed=$(cd "${tree}" && GOWORK="${tree}/go.work" go work edit -json | jq -r '.Use[].DiskPath' | sed 's|^\./||' | sort)
+    expected=$(cd "${tree}" && find . -name go.mod -not -path './.endless/*' | sed 's|^\./||; s|/go.mod$||' | sort)
+    assert_eq "go.work uses every directory holding a go.mod" "${expected}" "${listed}"
+else
+    report_fail "just work succeeds" "exit 0" "${out}"
+fi
+
+section "just build builds, without the deleted cmd/color-viewer (P17)"
+justfile=$(cat justfile)
+assert_not_contains "the justfile no longer names cmd/color-viewer" "color-viewer" "${justfile}"
+if out=$(cd "${tree}" && rm -f go.work && just build 2>&1); then
+    assert_eq "just build writes bin/tlcli" "yes" "$([[ -x "${tree}/bin/tlcli" ]] && echo yes || echo no)"
+else
+    report_fail "just build exits 0" "exit 0" "${out}"
+fi
+
+section "README and CONTRIBUTING document local development (P9)"
+readme=$(cat README.md)
+assert_contains "README has a Local Development section" "## Local Development" "${readme}"
+assert_contains "README tells you to run just work" "just work" "${readme}"
+assert_contains "README says why go.work is not committed" "\`go.work\` is not committed" "${readme}"
+assert_contains "README explains GOWORK=off" "GOWORK=off" "${readme}"
+assert_contains "CONTRIBUTING tells you to run just work" "just work" "$(cat CONTRIBUTING.md)"
+
+section "test.yml runs without go.work, vets and tests every module, and checks tidiness (P10)"
+testyml=$(cat .github/workflows/test.yml)
+assert_contains "test.yml sets GOWORK off" "GOWORK: 'off'" "${testyml}"
+assert_contains "test.yml finds every module from its go.mod" "find . -name go.mod" "${testyml}"
+assert_contains "test.yml vets and tests each module" "go vet ./... && go test -race ./..." "${testyml}"
+assert_contains "test.yml checks every go.mod is tidy" "go mod tidy -diff" "${testyml}"
+
+section "go-tealeaves carries Endless's harness (P11)"
+for f in _harness.sh _guard.sh; do
+    assert_eq ".endless/tasks/${f} is present" "yes" "$([[ -f .endless/tasks/${f} ]] && echo yes || echo no)"
+done
+
+section "Scope: no module's Go code changed (P13–P16)"
+assert_eq "no .go file outside .endless differs from main" "" \
+    "$(git diff --name-only "$(git merge-base main HEAD)" HEAD -- '*.go' ':(exclude).endless')"
+
+summary
