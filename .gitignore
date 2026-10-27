@@ -25,3 +25,10 @@ go.work.sum
 
 # h2 agent artifacts
 .h2-audit-report.md
+
+# endless (managed by `endless project init`)
+.endless/worktrees/
+.endless/tmp/
+.endless/worktree.json
+.endless/worktree.lock
+.endless/logs/
