@@ -2,50 +2,29 @@ module github.com/mikeschinkel/go-tealeaves/site/examples
 
 go 1.25.7
 
-replace (
-	github.com/mikeschinkel/go-diffutils => ../../../go-diffutils
-	github.com/mikeschinkel/go-dt => ../../../go-dt
-	github.com/mikeschinkel/go-tealeaves/teacolor => ../../teacolor
-	github.com/mikeschinkel/go-tealeaves/teacrumbs => ../../teacrumbs
-	github.com/mikeschinkel/go-tealeaves/teadiff => ../../teadiff
-	github.com/mikeschinkel/go-tealeaves/teafields => ../../teafields
-	github.com/mikeschinkel/go-tealeaves/teagrid => ../../teagrid
-	github.com/mikeschinkel/go-tealeaves/teaguide => ../../teaguide
-	github.com/mikeschinkel/go-tealeaves/teahelp => ../../teahelp
-	github.com/mikeschinkel/go-tealeaves/teahilite => ../../teahilite
-	github.com/mikeschinkel/go-tealeaves/tealayout => ../../tealayout
-	github.com/mikeschinkel/go-tealeaves/teamodal => ../../teamodal
-	github.com/mikeschinkel/go-tealeaves/teanotify => ../../teanotify
-	github.com/mikeschinkel/go-tealeaves/teapane => ../../teapane
-	github.com/mikeschinkel/go-tealeaves/teastatus => ../../teastatus
-	github.com/mikeschinkel/go-tealeaves/teatext => ../../teatext
-	github.com/mikeschinkel/go-tealeaves/teatree => ../../teatree
-	github.com/mikeschinkel/go-tealeaves/teautils => ../../teautils
-)
-
 require (
 	charm.land/bubbles/v2 v2.1.0
 	charm.land/bubbletea/v2 v2.0.2
 	charm.land/lipgloss/v2 v2.0.2
 	github.com/charmbracelet/x/ansi v0.11.6
-	github.com/mikeschinkel/go-diffutils v0.0.0
-	github.com/mikeschinkel/go-dt v0.7.0
-	github.com/mikeschinkel/go-tealeaves/teacolor v0.0.0
-	github.com/mikeschinkel/go-tealeaves/teacrumbs v0.0.0
-	github.com/mikeschinkel/go-tealeaves/teadiff v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teafields v0.0.0
-	github.com/mikeschinkel/go-tealeaves/teagrid v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teaguide v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teahelp v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teahilite v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/tealayout v0.0.0
-	github.com/mikeschinkel/go-tealeaves/teamodal v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teanotify v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teapane v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teastatus v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teatext v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teatree v0.0.0-00010101000000-000000000000
-	github.com/mikeschinkel/go-tealeaves/teautils v0.2.0
+	github.com/mikeschinkel/go-diffutils v0.1.0
+	github.com/mikeschinkel/go-dt v0.6.1
+	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.0
+	github.com/mikeschinkel/go-tealeaves/teacrumbs v0.2.3
+	github.com/mikeschinkel/go-tealeaves/teadiff v0.1.3
+	github.com/mikeschinkel/go-tealeaves/teafields v0.2.2
+	github.com/mikeschinkel/go-tealeaves/teagrid v0.7.2
+	github.com/mikeschinkel/go-tealeaves/teaguide v0.1.3
+	github.com/mikeschinkel/go-tealeaves/teahelp v0.2.4
+	github.com/mikeschinkel/go-tealeaves/teahilite v0.1.0
+	github.com/mikeschinkel/go-tealeaves/tealayout v0.2.2
+	github.com/mikeschinkel/go-tealeaves/teamodal v0.7.1
+	github.com/mikeschinkel/go-tealeaves/teanotify v0.5.4
+	github.com/mikeschinkel/go-tealeaves/teapane v0.1.1
+	github.com/mikeschinkel/go-tealeaves/teastatus v0.6.3
+	github.com/mikeschinkel/go-tealeaves/teatext v0.1.3
+	github.com/mikeschinkel/go-tealeaves/teatree v0.7.2
+	github.com/mikeschinkel/go-tealeaves/teautils v0.5.4
 )
 
 require (
@@ -61,7 +40,7 @@ require (
 	github.com/dlclark/regexp2 v1.11.5 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.0 // indirect
 	github.com/mattn/go-runewidth v0.0.22 // indirect
-	github.com/mikeschinkel/go-dt/dtx v0.2.1 // indirect
+	github.com/mikeschinkel/go-dt/dtx v0.2.2 // indirect
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e // indirect
