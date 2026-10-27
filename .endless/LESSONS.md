@@ -48,3 +48,7 @@ Migrated from go-tealeaves auto-memory. teautils provides helpers (key registry,
 ### [2026-10-27] Component doc pages follow one template: an info line with Module, Type and Install, then Quick Example, Features, API Reference
 Migrated from go-tealeaves auto-memory. Match existing pages in site/src/content/docs/components/.
 - **Project**: go-tealeaves
+
+### [2026-10-27] The docs site builds with Bun (cd site && bun run build), not npm; on arm64 run npm install --force once for rollup's platform binary, then use bun
+Migrated from go-tealeaves auto-memory.
+- **Project**: go-tealeaves
