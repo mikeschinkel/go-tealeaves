@@ -93,3 +93,8 @@ detail = "Found in E-2448: E-619 deleted cmd/color-viewer but the justfile build
 id = "P18"
 kind = "deliverable"
 statement = "site/examples, which imports every module, has no replace and requires each module at its published or proposed tag (Mike's choice, since P3's one-replace rule has no single module to point at)"
+
+[[item]]
+id = "P19"
+kind = "deliverable"
+statement = "just tidy runs GOWORK=off go mod tidy over every go.mod; just clean no longer references cmd/color-viewer; build-examples points at teaguide/examples/guide"
