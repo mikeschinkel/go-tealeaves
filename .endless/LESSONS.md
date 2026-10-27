@@ -20,3 +20,7 @@ dirties a worktree.
 ### [2026-10-27] A task's verify suite is a verify.toml (an sh check running a self-contained TAP script) unless there is a substantive reason it must be a verify.sh on the shared harness
 In E-2448 the spawn handoff said to write verify.sh sourcing .endless/tasks/_harness.sh, and go-tealeaves had no harness, so I copied _harness.sh/_guard.sh in and filed it as grown work. Mike corrected: Endless moved to verify.toml because verify.sh needed support scripts copied into every repo. go-dt E-2375 and go-cfgstore E-2206 show the pattern: verify.toml with one [[check]] runner=sh, format=tap, command running a landed.sh next to it. Prefer it even when a handoff template names verify.sh.
 - **Project**: go-tealeaves
+
+### [2026-10-27] A land-or-drop-main task copies main's changes, so main must be cleared before worktree land, not after
+In E-2448 the snapshot was copied onto wip/E-2448 (the session may not write to main), and I handed Mike a clear-main command to run after landing. worktree land refuses while main has uncommitted user changes, so it failed. Hand the clear command as a guarded pre-land step: git diff --quiet wip/<id> -- <paths> (proves main matches the snapshot), then git rm -qf the new files / git restore the dropped ones, then endless worktree land.
+- **Project**: go-tealeaves
