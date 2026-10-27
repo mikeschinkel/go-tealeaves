@@ -1,0 +1,22 @@
+# Lessons Learned
+
+A capture log of corrections, newest last. Entries are appended by
+`endless lesson write`, which commits this file on the main checkout as it
+writes — so recording a lesson never waits on a task landing, and never
+dirties a worktree.
+
+## Format
+
+```
+### [YYYY-MM-DD] One-line summary
+<the lesson — what went wrong, why, and the rule that replaces it>
+- **Project**: <project>
+```
+
+---
+
+## Entries
+
+### [2026-10-27] A task's verify suite is a verify.toml (an sh check running a self-contained TAP script) unless there is a substantive reason it must be a verify.sh on the shared harness
+In E-2448 the spawn handoff said to write verify.sh sourcing .endless/tasks/_harness.sh, and go-tealeaves had no harness, so I copied _harness.sh/_guard.sh in and filed it as grown work. Mike corrected: Endless moved to verify.toml because verify.sh needed support scripts copied into every repo. go-dt E-2375 and go-cfgstore E-2206 show the pattern: verify.toml with one [[check]] runner=sh, format=tap, command running a landed.sh next to it. Prefer it even when a handoff template names verify.sh.
+- **Project**: go-tealeaves
