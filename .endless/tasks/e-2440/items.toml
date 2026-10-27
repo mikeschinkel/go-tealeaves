@@ -98,3 +98,8 @@ statement = "site/examples, which imports every module, has no replace and requi
 id = "P19"
 kind = "deliverable"
 statement = "just tidy runs GOWORK=off go mod tidy over every go.mod; just clean no longer references cmd/color-viewer; build-examples points at teaguide/examples/guide"
+
+[[item]]
+id = "P20"
+kind = "deliverable"
+statement = "The verify suite serves untagged proposed versions from a file GOPROXY zipped from the commit under test, so go.sum hashes are proven to match what the real tags will produce"
