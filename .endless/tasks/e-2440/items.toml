@@ -81,3 +81,10 @@ statement = "Does not change go-dt, go-diffutils, go-cliutil or any other repo"
 id = "P16"
 kind = "exclusion"
 statement = "Does not land the uncommitted work in go-tealeaves' main checkout (E-2448)"
+
+[[item]]
+id = "P17"
+kind = "deliverable"
+statement = "just build no longer references the deleted cmd/color-viewer: the recipe is fixed or removed"
+verify = "just build exits 0, or the build recipe is gone from the justfile"
+detail = "Found in E-2448: E-619 deleted cmd/color-viewer but the justfile build recipe still cds into it"
