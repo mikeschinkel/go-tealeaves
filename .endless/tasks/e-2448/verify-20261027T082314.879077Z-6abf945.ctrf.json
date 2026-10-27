@@ -1,0 +1,94 @@
+{
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 0,
+      "stop": 0
+    },
+    "tests": [
+      {
+        "name": "snapshot branch wip/E-2448 exists",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "snapshot is one commit on main's HEAD at filing",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "snapshot commit message",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "snapshot changes exactly main's four uncommitted files",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".h2/recommendations/commit-and-tag-tealeaves.md landed byte-identical to the snapshot",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "docs/research-2026-06-23-bubble-tea-notes-editor.md landed byte-identical to the snapshot",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "docs/text-editor-prompt.md landed byte-identical to the snapshot",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "snapshot's teautils/go.mod differs from its base (the drop was a real choice)",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "branch leaves teautils/go.mod as main has it",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": "only docs/, .h2/, .endless/ and .gitignore change (no Go module)",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".endless/worktrees/e-0/x is ignored",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".endless/worktree.json is ignored",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".endless/worktree.lock is ignored",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".endless/tmp/x is ignored",
+        "status": "passed",
+        "duration": 0
+      },
+      {
+        "name": ".endless/logs/x is ignored",
+        "status": "passed",
+        "duration": 0
+      }
+    ]
+  }
+}
