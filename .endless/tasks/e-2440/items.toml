@@ -103,3 +103,8 @@ statement = "just tidy runs GOWORK=off go mod tidy over every go.mod; just clean
 id = "P20"
 kind = "deliverable"
 statement = "The verify suite serves untagged proposed versions from a file GOPROXY zipped from the commit under test, so go.sum hashes are proven to match what the real tags will produce"
+
+[[item]]
+id = "P21"
+kind = "deliverable"
+statement = ".endless/tasks/CLAUDE.md is copied from Endless alongside the harness"
