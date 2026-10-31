@@ -396,11 +396,7 @@ func exMatchesAny(patterns []string, value string) bool {
 
 func exBuildPackageDoc(pkg exListedPackage, filterRules exSourceFilter) (exPackageDoc, error) {
 	fset := token.NewFileSet()
-	filter := func(info fs.FileInfo) bool {
-		return filterRules.allowFileName(info.Name())
-	}
-
-	parsed, err := parser.ParseDir(fset, pkg.Dir, filter, parser.ParseComments)
+	parsed, err := exParseDir(fset, pkg.Dir, filterRules)
 	if err != nil {
 		return exPackageDoc{}, fmt.Errorf("parse dir: %w", err)
 	}
@@ -408,8 +404,10 @@ func exBuildPackageDoc(pkg exListedPackage, filterRules exSourceFilter) (exPacka
 		return exPackageDoc{}, nil
 	}
 
-	astPkg := exPickASTPackage(parsed, pkg.Name)
-	docPkg := doc.New(astPkg, pkg.ImportPath, 0)
+	docPkg, err := doc.NewFromFiles(fset, exPickPackageFiles(parsed, pkg.Name), pkg.ImportPath)
+	if err != nil {
+		return exPackageDoc{}, fmt.Errorf("build package doc: %w", err)
+	}
 
 	result := exPackageDoc{
 		Consts: exCollectValues(fset, docPkg.Consts),
@@ -428,9 +426,31 @@ func exBuildPackageDoc(pkg exListedPackage, filterRules exSourceFilter) (exPacka
 	return result, nil
 }
 
-func exPickASTPackage(pkgs map[string]*ast.Package, preferred string) *ast.Package {
-	if p, ok := pkgs[preferred]; ok {
-		return p
+// exParseDir parses the .go files in dir that filterRules allows, grouped by
+// package name, as the deprecated parser.ParseDir did.
+func exParseDir(fset *token.FileSet, dir string, filterRules exSourceFilter) (map[string][]*ast.File, error) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	pkgs := make(map[string][]*ast.File)
+	for _, entry := range entries {
+		name := entry.Name()
+		if entry.IsDir() || !strings.HasSuffix(name, ".go") || !filterRules.allowFileName(name) {
+			continue
+		}
+		file, err := parser.ParseFile(fset, filepath.Join(dir, name), nil, parser.ParseComments)
+		if err != nil {
+			return nil, err
+		}
+		pkgs[file.Name.Name] = append(pkgs[file.Name.Name], file)
+	}
+	return pkgs, nil
+}
+
+func exPickPackageFiles(pkgs map[string][]*ast.File, preferred string) []*ast.File {
+	if files, ok := pkgs[preferred]; ok {
+		return files
 	}
 	names := make([]string, 0, len(pkgs))
 	for name := range pkgs {

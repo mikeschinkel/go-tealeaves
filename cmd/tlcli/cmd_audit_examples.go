@@ -392,7 +392,7 @@ func parseMDXBlocks(srcDir string) []mdxBlock {
 		if openErr != nil {
 			return nil
 		}
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 
 		scanner := bufio.NewScanner(f)
 		lineNum := 0
@@ -472,7 +472,7 @@ func parseSourceComments(srcDir string) map[string]sourceRef {
 		if openErr != nil {
 			return nil
 		}
-		defer f.Close()
+		defer func() { _ = f.Close() }()
 
 		scanner := bufio.NewScanner(f)
 		for scanner.Scan() {

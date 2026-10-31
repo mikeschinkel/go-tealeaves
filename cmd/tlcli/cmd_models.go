@@ -79,9 +79,9 @@ Examples:
 	// Print table
 	w := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
 	if checkRe != nil {
-		fmt.Fprintln(w, "PACKAGE\tTYPE\tCHECK")
+		_, _ = fmt.Fprintln(w, "PACKAGE\tTYPE\tCHECK")
 	} else {
-		fmt.Fprintln(w, "PACKAGE\tTYPE")
+		_, _ = fmt.Fprintln(w, "PACKAGE\tTYPE")
 	}
 
 	var violations []componentInfo
@@ -92,12 +92,16 @@ Examples:
 				status = "FAIL"
 				violations = append(violations, c)
 			}
-			fmt.Fprintf(w, "%s\t%s\t%s\n", c.pkg, c.typeName, status)
+			_, _ = fmt.Fprintf(w, "%s\t%s\t%s\n", c.pkg, c.typeName, status)
 		} else {
-			fmt.Fprintf(w, "%s\t%s\n", c.pkg, c.typeName)
+			_, _ = fmt.Fprintf(w, "%s\t%s\n", c.pkg, c.typeName)
 		}
 	}
-	w.Flush()
+	// tabwriter buffers every row, so a write error surfaces here
+	err = w.Flush()
+	if err != nil {
+		return fmt.Errorf("write table: %w", err)
+	}
 
 	if len(violations) > 0 {
 		fmt.Fprintf(os.Stderr, "\n%d naming violation(s) found:\n", len(violations))

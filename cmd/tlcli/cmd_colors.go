@@ -91,7 +91,7 @@ const sampleWidth = 11
 func buildHeader() string {
 	var sb strings.Builder
 
-	sb.WriteString(fmt.Sprintf("%-8s", "BG #"))
+	_, _ = fmt.Fprintf(&sb, "%-8s", "BG #")
 	for _, label := range fgLabels {
 		header := fmt.Sprintf("fg:%s", label)
 		pad := sampleWidth - len(header)
@@ -111,7 +111,7 @@ func buildColorContent() string {
 	for bg := 0; bg < 256; bg++ {
 		bgColor := lipgloss.Color(fmt.Sprintf("%d", bg))
 
-		sb.WriteString(fmt.Sprintf("%-8d", bg))
+		_, _ = fmt.Fprintf(&sb, "%-8d", bg)
 
 		for _, fg := range fgColors {
 			fgColor := lipgloss.Color(fmt.Sprintf("%d", fg))

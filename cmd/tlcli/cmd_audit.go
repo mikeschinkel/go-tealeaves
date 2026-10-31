@@ -412,7 +412,7 @@ func collectExports(dir string, re *regexp.Regexp) []string {
 				seen[trimmed] = true
 			}
 		}
-		f.Close()
+		_ = f.Close()
 	}
 	result := make([]string, 0, len(seen))
 	for line := range seen {
