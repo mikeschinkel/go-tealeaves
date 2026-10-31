@@ -82,8 +82,8 @@ for dir in "${PUBLISHABLE[@]}"; do
     assert_eq "${dir}/go.mod has no replace directive" "" "$(replaces "${dir}")"
 done
 
-section "Every require of Mike's modules names a published or proposed version (P2)"
-for dir in "${ALL_MODULES[@]}"; do
+section "Publishable modules require only published or proposed versions (P2)"
+for dir in "${PUBLISHABLE[@]}"; do
     while read -r path version; do
         [[ -z "${path}" ]] && continue
         if [[ "${path}" == github.com/mikeschinkel/go-dt ]]; then
@@ -104,15 +104,36 @@ for dir in "${ALL_MODULES[@]}"; do
         | jq -r '.Require // [] | .[] | select(.Path | startswith("github.com/mikeschinkel/")) | "\(.Path) \(.Version)"')
 done
 
-section "Example modules keep one replace, to the module they exercise (P3)"
+section "Example modules replace every in-repo module they build against (P3, ED-1643)"
+EXAMPLES=()
 for dir in "${ALL_MODULES[@]}"; do
-    [[ "${dir}" == */examples && "${dir}" != site/examples ]] || continue
-    module=${dir%/examples}
-    assert_eq "${dir} replaces ${module} only" "${TL}/${module} => ../" "$(replaces "${dir}")"
+    [[ "${dir}" == */examples ]] && EXAMPLES+=("${dir}")
 done
-# site/examples exercises every module, so Mike chose no replace: the docs
-# samples build against released code, as a reader's app would.
-assert_eq "site/examples has no replace" "" "$(replaces site/examples)"
+for dir in "${EXAMPLES[@]}"; do
+    own=${dir%/examples}
+    expected=$(go mod edit -json "${dir}/go.mod" \
+        | jq -r --arg tl "${TL}/" '.Require // [] | .[] | select(.Path | startswith($tl)) | .Path' \
+        | while read -r path; do
+            module=${path#"${TL}/"}
+            if [[ "${module}" == "${own}" ]]; then echo "${path} => ../"; else echo "${path} => ../../${module}"; fi
+        done | sort)
+    assert_eq "${dir} replaces each go-tealeaves module it requires, and nothing else" \
+        "${expected}" "$(replaces "${dir}" | sort)"
+    stray=$(go mod edit -json "${dir}/go.mod" \
+        | jq -r --arg tl "${TL}/" '.Require // [] | .[] | select(.Path | startswith("github.com/mikeschinkel/") and (startswith($tl) | not)) | "\(.Path) \(.Version)"' \
+        | while read -r path version; do
+            curl -sf -o /dev/null "https://proxy.golang.org/${path}/@v/${version}.info" || echo "${path} ${version}"
+        done)
+    assert_eq "${dir} requires its out-of-repo modules at published versions" "" "${stray}"
+    # With no proposed tag reachable, an example module still builds: it waits on no tag
+    if out=$(cd "${dir}" && GOPROXY=https://proxy.golang.org GONOSUMDB= GOMODCACHE="${scratch}/modcache-public" \
+        go mod tidy -diff 2>&1 && GOPROXY=https://proxy.golang.org GONOSUMDB= \
+        GOMODCACHE="${scratch}/modcache-public" go vet ./... 2>&1); then
+        report_pass "${dir} is tidy and vets against published modules alone"
+    else
+        report_fail "${dir} is tidy and vets against published modules alone" "exit 0" "${out}"
+    fi
+done
 
 section "Every go.mod is tidy as CI sees it (P5)"
 for dir in "${ALL_MODULES[@]}"; do

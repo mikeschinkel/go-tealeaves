@@ -75,7 +75,7 @@ cd teagrid/examples/simplest && go run .
 
 ## Architecture Notes
 
-This is a multi-module Go repository. Each package is a separate Go module with its own `go.mod`. Examples are also independent modules; each `<module>/examples` module references its parent package through one local `replace` directive. See [Local Development](#local-development).
+This is a multi-module Go repository. Each package is a separate Go module with its own `go.mod`. Examples are also independent modules, which compile against the repo's own code through local `replace` directives. See [Local Development](#local-development).
 
 ### Key Patterns
 
@@ -115,7 +115,7 @@ teatext -> teautils
 
 ## Local Development
 
-Each publishable module (every `tea*` package and `cmd/tlcli`) requires **published** versions of go-dt, go-diffutils and its sibling go-tealeaves modules, and carries no `replace` directive. A consumer never sees a replace, only the require, so a replace would let a wrong or unpublished require go unnoticed. Each `<module>/examples` module keeps exactly one `replace`, pointing at the module it exercises, so the examples build against the commit's code rather than its last tag.
+Each publishable module (every `tea*` package and `cmd/tlcli`) requires **published** versions of go-dt, go-diffutils and its sibling go-tealeaves modules, and carries no `replace` directive. A consumer never sees a replace, only the require, so a replace would let a wrong or unpublished require go unnoticed. The example modules (`site/examples`, which keeps every example on the website compilable, and each `<module>/examples`) are neither apps nor packages anyone requires. So each one replaces every go-tealeaves module it builds against and compiles the commit's code, never waiting on a tag. See ED-1643.
 
 To build every module from the code on disk, create a Go workspace:
 
