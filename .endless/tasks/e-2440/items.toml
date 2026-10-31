@@ -113,3 +113,8 @@ statement = "go-pkgs baseline: every go.mod says go 1.27.0, CI sets up Go 1.27 a
 id = "P23"
 kind = "deliverable"
 statement = "cmd/tlcli's module path becomes github.com/mikeschinkel/go-tealeaves/cmd/tlcli to match its cmd/tlcli/vX.Y.Z tags, and its golang.org/x/tools rises to v0.52.0 so tlcli models works under Go 1.27"
+
+[[item]]
+id = "P24"
+kind = "deliverable"
+statement = "ED-1643 records why example modules replace every in-repo module, and go-tealeaves' CLAUDE.md states the publishable vs example module rules"
