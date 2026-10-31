@@ -113,3 +113,8 @@ statement = ".endless/tasks/CLAUDE.md is copied from Endless alongside the harne
 id = "P22"
 kind = "deliverable"
 statement = "go-pkgs baseline: every go.mod says go 1.27.0, CI sets up Go 1.27 and lints every module with golangci-lint v2.15.0, just lint pins v2.15.0, and every module lints clean (lint-only fixes in teagrid/filter.go, cmd/tlcli and the examples)"
+
+[[item]]
+id = "P23"
+kind = "deliverable"
+statement = "cmd/tlcli's module path becomes github.com/mikeschinkel/go-tealeaves/cmd/tlcli to match its cmd/tlcli/vX.Y.Z tags, and its golang.org/x/tools rises to v0.52.0 so tlcli models works under Go 1.27"
