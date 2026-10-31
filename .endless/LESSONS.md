@@ -76,3 +76,7 @@ Migrated from go-tealeaves auto-memory. With the default Jekyll source, Pages ru
 ### [2026-10-27] go-tealeaves type renames ship without deprecated aliases; Go has no generic type aliases anyway
 Migrated from go-tealeaves auto-memory. ConfirmModel, GridModel, StatusBarModel, TreeModel[T] and TextSnipModel renames removed the old names outright (and teagrid's deprecated New()); TreeModel[T] could not have had an alias.
 - **Project**: go-tealeaves
+
+### [2026-10-31] site/examples exists only to keep the website's examples compiling
+In go-tealeaves E-2440, I treated site/examples like a consumer app and had it require every module at a published or proposed tag, with no replace. That coupled docs CI to tagging. Mike corrected this: site/examples exists only to ensure the examples published on the website are maintained and compile, so a reader never gets one that doesn't build. It is not an app and not a reusable package. Decide its go.mod shape, and that of similar check-only modules, from that purpose: it should compile against the code the site documents, not against a release.
+- **Project**: go-tealeaves
