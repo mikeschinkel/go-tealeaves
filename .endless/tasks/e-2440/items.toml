@@ -15,7 +15,7 @@ statement = "Every publishable module (each tea* module and cmd/tlcli) requiring
 [[item]]
 id = "P3"
 kind = "deliverable"
-statement = "Each test or example module (each <module>/examples, site/examples, test/ if it has a go.mod) has exactly one replace directive, pointing at the module it exercises"
+statement = "Each example module (site/examples and each <module>/examples) replaces every go-tealeaves module in its build, direct or indirect, and requires only out-of-repo modules at published versions, so it compiles the commit's code and waits on no tag (ED-1643)"
 
 [[item]]
 id = "P4"
