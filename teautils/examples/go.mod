@@ -37,3 +37,13 @@ require (
 	golang.org/x/sys v0.42.0 // indirect
 	golang.org/x/term v0.40.0 // indirect
 )
+
+replace github.com/mikeschinkel/go-tealeaves/teagrid => ../../teagrid
+
+replace github.com/mikeschinkel/go-tealeaves/teahelp => ../../teahelp
+
+replace github.com/mikeschinkel/go-tealeaves/teamodal => ../../teamodal
+
+replace github.com/mikeschinkel/go-tealeaves/teastatus => ../../teastatus
+
+replace github.com/mikeschinkel/go-tealeaves/teacolor => ../../teacolor

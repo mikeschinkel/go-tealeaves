@@ -34,3 +34,9 @@ require (
 	golang.org/x/sys v0.42.0 // indirect
 	golang.org/x/term v0.40.0 // indirect
 )
+
+replace github.com/mikeschinkel/go-tealeaves/teacolor => ../../teacolor
+
+replace github.com/mikeschinkel/go-tealeaves/teafields => ../../teafields
+
+replace github.com/mikeschinkel/go-tealeaves/teautils => ../../teautils

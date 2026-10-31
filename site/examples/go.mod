@@ -52,3 +52,35 @@ require (
 	golang.org/x/sys v0.42.0 // indirect
 	golang.org/x/term v0.40.0 // indirect
 )
+
+replace github.com/mikeschinkel/go-tealeaves/teacolor => ../../teacolor
+
+replace github.com/mikeschinkel/go-tealeaves/teacrumbs => ../../teacrumbs
+
+replace github.com/mikeschinkel/go-tealeaves/teadiff => ../../teadiff
+
+replace github.com/mikeschinkel/go-tealeaves/teafields => ../../teafields
+
+replace github.com/mikeschinkel/go-tealeaves/teagrid => ../../teagrid
+
+replace github.com/mikeschinkel/go-tealeaves/teaguide => ../../teaguide
+
+replace github.com/mikeschinkel/go-tealeaves/teahelp => ../../teahelp
+
+replace github.com/mikeschinkel/go-tealeaves/teahilite => ../../teahilite
+
+replace github.com/mikeschinkel/go-tealeaves/tealayout => ../../tealayout
+
+replace github.com/mikeschinkel/go-tealeaves/teamodal => ../../teamodal
+
+replace github.com/mikeschinkel/go-tealeaves/teanotify => ../../teanotify
+
+replace github.com/mikeschinkel/go-tealeaves/teapane => ../../teapane
+
+replace github.com/mikeschinkel/go-tealeaves/teastatus => ../../teastatus
+
+replace github.com/mikeschinkel/go-tealeaves/teatext => ../../teatext
+
+replace github.com/mikeschinkel/go-tealeaves/teatree => ../../teatree
+
+replace github.com/mikeschinkel/go-tealeaves/teautils => ../../teautils
