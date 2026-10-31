@@ -153,7 +153,7 @@ func (m model) View() tea.View {
 	baseView.WriteString("  q - Quit\n\n")
 
 	if m.statusMsg != "" {
-		baseView.WriteString(fmt.Sprintf("Status: %s\n\n", m.statusMsg))
+		_, _ = fmt.Fprintf(&baseView, "Status: %s\n\n", m.statusMsg)
 	}
 
 	baseView.WriteString("Current Tasks:\n")
@@ -162,7 +162,7 @@ func (m model) View() tea.View {
 		if t.IsActive() {
 			marker = "> "
 		}
-		baseView.WriteString(fmt.Sprintf("%s%s\n", marker, t.Label()))
+		_, _ = fmt.Fprintf(&baseView, "%s%s\n", marker, t.Label())
 	}
 
 	view = baseView.String()

@@ -128,7 +128,7 @@ func (m model) View() tea.View {
 
 	// Show focused node info
 	if focused := m.tree.FocusedNode(); focused != nil {
-		b.WriteString(fmt.Sprintf("Focused: %s", focused.Name()))
+		_, _ = fmt.Fprintf(&b, "Focused: %s", focused.Name())
 	}
 	b.WriteString("\n")
 	b.WriteString(helpStyle.Render("↑↓: navigate | →: expand | ←: collapse | Space: toggle | e: expand all | c: collapse all | q: quit"))

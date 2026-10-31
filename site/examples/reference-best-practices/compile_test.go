@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	tea "charm.land/bubbletea/v2"
 	"charm.land/bubbles/v2/viewport"
+	tea "charm.land/bubbletea/v2"
 	lipgloss "charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/mikeschinkel/go-tealeaves/teamodal"
@@ -17,15 +17,13 @@ import (
 // bpModel is a minimal model used for best-practices examples that require
 // Logger, width fields, and child components.
 type bpModel struct {
-	Logger          *slog.Logger
-	terminalWidth   int
+	Logger           *slog.Logger
+	terminalWidth    int
 	treeContentWidth int
-	treeTotalWidth  int
-	contextViewport viewport.Model
-	modal           teamodal.ConfirmModel
-	diffViewport    *viewport.Model
-	treePane        bpTreePane
-	childModel      bpChildModel
+	treeTotalWidth   int
+	contextViewport  viewport.Model
+	modal            teamodal.ConfirmModel
+	treePane         bpTreePane
 }
 
 // bpTreePane is a minimal stand-in for a tree pane component.

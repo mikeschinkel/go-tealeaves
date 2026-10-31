@@ -31,25 +31,26 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	var modal tea.Model
 
 	// Let active modal handle message first
-	if m.currentModal == "confirm" {
+	switch m.currentModal {
+	case "confirm":
 		modal, cmd = m.confirmDialog.Update(msg)
 		if cmd != nil {
 			m.confirmDialog = modal.(teamodal.ConfirmModel)
 			return m, cmd
 		}
-	} else if m.currentModal == "alert" {
+	case "alert":
 		modal, cmd = m.alertDialog.Update(msg)
 		if cmd != nil {
 			m.alertDialog = modal.(teamodal.ConfirmModel)
 			return m, cmd
 		}
-	} else if m.currentModal == "multiline" {
+	case "multiline":
 		modal, cmd = m.multilineDialog.Update(msg)
 		if cmd != nil {
 			m.multilineDialog = modal.(teamodal.ConfirmModel)
 			return m, cmd
 		}
-	} else if m.currentModal == "styled" {
+	case "styled":
 		modal, cmd = m.styledDialog.Update(msg)
 		if cmd != nil {
 			m.styledDialog = modal.(teamodal.ConfirmModel)

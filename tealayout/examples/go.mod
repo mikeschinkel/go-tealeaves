@@ -8,7 +8,7 @@ require (
 	charm.land/bubbletea/v2 v2.0.2
 	charm.land/lipgloss/v2 v2.0.2
 	github.com/charmbracelet/colorprofile v0.4.3
-	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.0
+	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.1
 	github.com/mikeschinkel/go-tealeaves/tealayout v0.2.2
 	github.com/mikeschinkel/go-tealeaves/teapane v0.1.1
 	github.com/mikeschinkel/go-tealeaves/teautils v0.5.4

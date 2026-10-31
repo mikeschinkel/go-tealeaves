@@ -256,11 +256,11 @@ func (m model) View() tea.View {
 	bg.WriteString("\n")
 	bg.WriteString(titleStyle.Render("  teaguide Example — Project Deployment Workflow"))
 	bg.WriteString("\n\n")
-	bg.WriteString(fmt.Sprintf("  Current State: %s", stateStyle.Render(m.state.String())))
+	_, _ = fmt.Fprintf(&bg, "  Current State: %s", stateStyle.Render(m.state.String()))
 	bg.WriteString("\n\n")
 
 	if m.status != "" {
-		bg.WriteString(fmt.Sprintf("  %s", statusStyle.Render(m.status)))
+		_, _ = fmt.Fprintf(&bg, "  %s", statusStyle.Render(m.status))
 		bg.WriteString("\n\n")
 	}
 

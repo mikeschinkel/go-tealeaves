@@ -137,7 +137,7 @@ func (m model) View() tea.View {
 
 	hint := m.theme.System.TextMuted.Render("Press [t] to toggle dark/light theme")
 
-	body.WriteString(fmt.Sprintf("\n  %s  %s\n\n", title, hint))
+	_, _ = fmt.Fprintf(&body, "\n  %s  %s\n\n", title, hint)
 	body.WriteString(m.grid.View().Content)
 
 	// Fill remaining height to push status bar to bottom

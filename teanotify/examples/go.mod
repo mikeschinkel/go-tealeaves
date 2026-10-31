@@ -24,7 +24,7 @@ require (
 	github.com/mattn/go-runewidth v0.0.22 // indirect
 	github.com/mikeschinkel/go-dt v0.6.1 // indirect
 	github.com/mikeschinkel/go-dt/dtx v0.2.2 // indirect
-	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.0 // indirect
+	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.1 // indirect
 	github.com/mikeschinkel/go-tealeaves/teautils v0.5.4 // indirect
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect

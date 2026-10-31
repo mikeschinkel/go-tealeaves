@@ -175,7 +175,7 @@ func (m model) View() tea.View {
 		if label == "" {
 			label = km.Binding.Help().Desc
 		}
-		b.WriteString(fmt.Sprintf("  [%s] %s\n", display, label))
+		_, _ = fmt.Fprintf(&b, "  [%s] %s\n", display, label)
 	}
 
 	// Show categories
@@ -184,7 +184,7 @@ func (m model) View() tea.View {
 	sorted := teautils.GetSortedCategories(byCategory, []string{"Navigation", "Actions", "System"})
 	for _, cat := range sorted {
 		keys := byCategory[cat]
-		b.WriteString(fmt.Sprintf("  %s: %d keys\n", cat, len(keys)))
+		_, _ = fmt.Fprintf(&b, "  %s: %d keys\n", cat, len(keys))
 	}
 
 	b.WriteString("\n")

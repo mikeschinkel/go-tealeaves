@@ -22,9 +22,9 @@ type model struct {
 var (
 	selectedStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("10")).Bold(true) // Bright green
 	borderStyle   = lipgloss.NewStyle().
-		Border(lipgloss.RoundedBorder()).
-		BorderForeground(lipgloss.Color("240")).
-		Padding(1, 2)
+			Border(lipgloss.RoundedBorder()).
+			BorderForeground(lipgloss.Color("240")).
+			Padding(1, 2)
 )
 
 func main() {
@@ -138,14 +138,14 @@ func (m model) View() tea.View {
 	} else {
 		fieldText = "Select Fruit"
 	}
-	content.WriteString(fmt.Sprintf("Fruit Selected: %s %s", fieldSymbol, fieldText))
+	_, _ = fmt.Fprintf(&content, "Fruit Selected: %s %s", fieldSymbol, fieldText)
 
 	// Apply border sized to fill screen
-	baseView := content.String()
+	var baseView string
 	if m.screenWidth > 0 && m.screenHeight > 0 {
 		// Size the border to fill the screen
 		baseView = borderStyle.
-			Width(m.screenWidth - 4). // -4 for border and padding
+			Width(m.screenWidth - 4).   // -4 for border and padding
 			Height(m.screenHeight - 4). // -4 for border and padding
 			Render(content.String())
 	} else {

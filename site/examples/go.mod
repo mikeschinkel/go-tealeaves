@@ -1,6 +1,6 @@
 module github.com/mikeschinkel/go-tealeaves/site/examples
 
-go 1.25.7
+go 1.27.0
 
 require (
 	charm.land/bubbles/v2 v2.1.0
@@ -9,14 +9,14 @@ require (
 	github.com/charmbracelet/x/ansi v0.11.6
 	github.com/mikeschinkel/go-diffutils v0.1.0
 	github.com/mikeschinkel/go-dt v0.6.1
-	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.0
+	github.com/mikeschinkel/go-tealeaves/teacolor v0.1.1
 	github.com/mikeschinkel/go-tealeaves/teacrumbs v0.2.3
 	github.com/mikeschinkel/go-tealeaves/teadiff v0.1.3
 	github.com/mikeschinkel/go-tealeaves/teafields v0.2.2
 	github.com/mikeschinkel/go-tealeaves/teagrid v0.7.2
 	github.com/mikeschinkel/go-tealeaves/teaguide v0.1.3
 	github.com/mikeschinkel/go-tealeaves/teahelp v0.2.4
-	github.com/mikeschinkel/go-tealeaves/teahilite v0.1.0
+	github.com/mikeschinkel/go-tealeaves/teahilite v0.1.1
 	github.com/mikeschinkel/go-tealeaves/tealayout v0.2.2
 	github.com/mikeschinkel/go-tealeaves/teamodal v0.7.1
 	github.com/mikeschinkel/go-tealeaves/teanotify v0.5.4

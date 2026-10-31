@@ -130,7 +130,7 @@ func (m model) View() tea.View {
 	content.WriteString("  a - Add more indicators\n")
 	content.WriteString("  r - Reset to defaults\n")
 	content.WriteString("  q - Quit\n\n")
-	content.WriteString(fmt.Sprintf("Current mode: %s\n", m.mode))
+	_, _ = fmt.Fprintf(&content, "Current mode: %s\n", m.mode)
 
 	// Pad to fill screen (leave room for status bar)
 	lines := strings.Split(content.String(), "\n")

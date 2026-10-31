@@ -76,7 +76,7 @@ func (m model) View() tea.View {
 	baseView.WriteString("  q - Quit\n\n")
 
 	if m.statusMsg != "" {
-		baseView.WriteString(fmt.Sprintf("Status: %s\n", m.statusMsg))
+		_, _ = fmt.Fprintf(&baseView, "Status: %s\n", m.statusMsg)
 	}
 
 	view = baseView.String()

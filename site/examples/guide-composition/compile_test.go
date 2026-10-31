@@ -9,9 +9,9 @@ import (
 	tea "charm.land/bubbletea/v2"
 	dt "github.com/mikeschinkel/go-dt"
 	"github.com/mikeschinkel/go-tealeaves/teafields"
+	"github.com/mikeschinkel/go-tealeaves/teamodal"
 	"github.com/mikeschinkel/go-tealeaves/teanotify"
 	"github.com/mikeschinkel/go-tealeaves/teastatus"
-	"github.com/mikeschinkel/go-tealeaves/teamodal"
 	"github.com/mikeschinkel/go-tealeaves/teatree"
 )
 
@@ -24,7 +24,6 @@ type compModel struct {
 	tree         teatree.TreeModel[teatree.File]
 	width        int
 	height       int
-	result       string
 }
 
 func newCompModel() compModel {
