@@ -1,6 +1,6 @@
 module github.com/mikeschinkel/go-tealeaves/teahilite
 
-go 1.25.7
+go 1.27.0
 
 require github.com/alecthomas/chroma/v2 v2.17.2
 

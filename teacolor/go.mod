@@ -1,6 +1,6 @@
 module github.com/mikeschinkel/go-tealeaves/teacolor
 
-go 1.25.5
+go 1.27.0
 
 require charm.land/lipgloss/v2 v2.0.0
 
