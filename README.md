@@ -110,7 +110,7 @@ teatext -> teautils
 
 ## Requirements
 
-- Go 1.25+
+- Go 1.27+
 - [Bubble Tea v2](https://charm.land/bubbletea/v2) ecosystem (bubbletea, lipgloss, bubbles)
 
 ## Local Development

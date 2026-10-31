@@ -1,20 +1,25 @@
 # Tags E-2440 proposes, in the order to make them. A module's requires on
 # siblings name these tags, so tag each tier only after the tier above it.
-# Every module's code is unchanged since its last tag (only go.mod and go.sum
-# differ), so its exported API is unchanged and every tag is a patch.
+# No exported API changed in any module: go.mod and go.sum changed in all,
+# plus lint-only internal fixes in teagrid and cmd/tlcli. So every tag is a
+# patch. Each go.mod now says go 1.27.0 (the go-pkgs baseline), so each
+# tag also asks its consumers for Go 1.27.
 #
 # tier  module     tag      previous  reason
-1  teautils   v0.5.4   v0.5.3   patch: go.mod requires go-dt v0.6.1 and dtx v0.2.2, not unpublished go-dt v0.7.0; no replace
-2  teacrumbs  v0.2.3   v0.2.2   patch: go.mod requires teautils v0.5.4, not unpublished v0.0.0; no replace
-2  teadiff    v0.1.3   v0.1.2   patch: go.mod requires go-diffutils v0.1.0 and teautils v0.5.4, not unpublished v0.0.0; no replace
-2  teafields  v0.2.2   v0.2.1   patch: go.mod requires go-dt v0.6.1, not unpublished v0.7.0, and teautils v0.5.4; no replace
-2  teagrid    v0.7.2   v0.7.1   patch: go.mod requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
-2  teaguide   v0.1.3   v0.1.2   patch: go.mod requires teautils v0.5.4, not unpublished v0.0.0; no replace
-2  teahelp    v0.2.4   v0.2.3   patch: go.mod requires teautils v0.5.4, not unpublished v0.0.0, and go-dt v0.6.1; no replace
-2  teamodal   v0.7.1   v0.7.0   patch: go.mod requires go-dt v0.6.1, not unpublished v0.7.0, and teautils v0.5.4; no replace
-2  teanotify  v0.5.4   v0.5.3   patch: go.mod requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
-2  teastatus  v0.6.3   v0.6.2   patch: go.mod requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
-2  teatext    v0.1.3   v0.1.2   patch: go.mod requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
-3  tealayout  v0.2.2   v0.2.1   patch: go.mod requires teacrumbs v0.2.3, not unpublished v0.0.0; no replace
-3  teatree    v0.7.2   v0.7.1   patch: go.mod requires go-dt v0.6.1, not unpublished v0.7.0, and teafields v0.2.2; no replace
-4  teapane    v0.1.1   v0.1.0   patch: go.mod requires tealayout v0.2.2, not unpublished v0.0.0; no replace
+0  teacolor   v0.1.1   v0.1.0   patch: go 1.27.0; go.sum gains its /go.mod hashes
+0  teahilite  v0.1.1   v0.1.0   patch: go 1.27.0
+0  cmd/tlcli  v0.1.1   v0.1.0   patch: module path becomes go-tealeaves/cmd/tlcli to match its tag prefix (v0.1.0 cannot be installed); go 1.27.0; x/tools v0.52.0; lint fixes
+1  teautils   v0.5.4   v0.5.3   patch: go 1.27.0; requires go-dt v0.6.1 (not unpublished v0.7.0), dtx v0.2.2, teacolor v0.1.1; no replace
+2  teacrumbs  v0.2.3   v0.2.2   patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0; no replace
+2  teadiff    v0.1.3   v0.1.2   patch: go 1.27.0; requires go-diffutils v0.1.0 and teautils v0.5.4, not unpublished v0.0.0; no replace
+2  teafields  v0.2.2   v0.2.1   patch: go 1.27.0; requires go-dt v0.6.1, not unpublished v0.7.0, and teautils v0.5.4; no replace
+2  teagrid    v0.7.2   v0.7.1   patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0); internal QF1012 lint fix in filter.go
+2  teaguide   v0.1.3   v0.1.2   patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0; no replace
+2  teahelp    v0.2.4   v0.2.3   patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0, and go-dt v0.6.1; no replace
+2  teamodal   v0.7.1   v0.7.0   patch: go 1.27.0; requires go-dt v0.6.1, not unpublished v0.7.0, and teautils v0.5.4; no replace
+2  teanotify  v0.5.4   v0.5.3   patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
+2  teastatus  v0.6.3   v0.6.2   patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
+2  teatext    v0.1.3   v0.1.2   patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)
+3  tealayout  v0.2.2   v0.2.1   patch: go 1.27.0; requires teacrumbs v0.2.3, not unpublished v0.0.0; no replace
+3  teatree    v0.7.2   v0.7.1   patch: go 1.27.0; requires go-dt v0.6.1, not unpublished v0.7.0, and teafields v0.2.2; no replace
+4  teapane    v0.1.1   v0.1.0   patch: go 1.27.0; requires tealayout v0.2.2, not unpublished v0.0.0; no replace

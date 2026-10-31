@@ -56,12 +56,12 @@ vet:
     echo "All modules vetted!"
 
 # Linter tool
-linter := "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.2"
+linter := "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0"
 
-# Run golangci-lint across all modules
+# Run golangci-lint in every module, examples and cmd/tlcli included
 lint:
     #!/usr/bin/env bash
-    for mod in {{modules}}; do
+    for mod in {{gomods}}; do
         echo "Linting $mod..."
         (cd "$mod" && go run {{linter}} run ./... --timeout=5m) || exit 1
     done

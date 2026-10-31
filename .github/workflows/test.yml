@@ -7,7 +7,7 @@ on:
     branches: [ main, dev ]
 
 env:
-  GO_VERSION: '1.25'
+  GO_VERSION: '1.27'
   # Build against each go.mod's requires, never a local go.work (see README,
   # Local Development), so an unpublished dependency fails here.
   GOWORK: 'off'
@@ -68,5 +68,37 @@ jobs:
               echo "::error file=$mod::$dir is not tidy; run 'just tidy'"
               status=1
             fi
+          done
+          exit $status
+
+  # Every module lints clean with the pinned golangci-lint
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: '**/go.sum'
+
+      - name: Install golangci-lint
+        run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+
+      - name: Lint every module
+        run: |
+          status=0
+          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
+            dir=$(dirname "$mod")
+            echo "::group::$dir"
+            if ! (cd "$dir" && golangci-lint run ./... --timeout=5m); then
+              echo "::error file=$mod::$dir has lint issues; run 'just lint'"
+              status=1
+            fi
+            echo "::endgroup::"
           done
           exit $status

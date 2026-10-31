@@ -56,12 +56,21 @@ replaces() {
     go mod edit -json "$1/go.mod" | jq -r '.Replace // [] | .[] | "\(.Old.Path) => \(.New.Path)"'
 }
 
-section "Fail fast: every module vets and tests against its requires (P4)"
+GOBIN="${scratch}/bin" go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 \
+    || setup_error "cannot install golangci-lint v2.15.0"
+lint="${scratch}/bin/golangci-lint"
+
+section "Fail fast: every module vets, tests and lints against its requires (P4, baseline)"
 for dir in "${ALL_MODULES[@]}"; do
     if out=$(cd "${dir}" && go vet ./... 2>&1 && go test -race ./... 2>&1); then
         report_pass "${dir}: go vet and go test -race pass with GOWORK=off"
     else
         report_fail "${dir}: go vet and go test -race pass with GOWORK=off" "exit 0" "${out}"
+    fi
+    if out=$(cd "${dir}" && "${lint}" run ./... 2>&1); then
+        report_pass "${dir}: golangci-lint v2.15.0 reports no issues"
+    else
+        report_fail "${dir}: golangci-lint v2.15.0 reports no issues" "0 issues" "${out}"
     fi
 done
 if (( FAIL_COUNT > 0 )); then
@@ -155,14 +164,33 @@ assert_contains "test.yml sets GOWORK off" "GOWORK: 'off'" "${testyml}"
 assert_contains "test.yml finds every module from its go.mod" "find . -name go.mod" "${testyml}"
 assert_contains "test.yml vets and tests each module" "go vet ./... && go test -race ./..." "${testyml}"
 assert_contains "test.yml checks every go.mod is tidy" "go mod tidy -diff" "${testyml}"
+assert_contains "test.yml lints every module" "golangci-lint run ./..." "${testyml}"
 
 section "go-tealeaves carries Endless's harness (P11)"
 for f in _harness.sh _guard.sh; do
     assert_eq ".endless/tasks/${f} is present" "yes" "$([[ -f .endless/tasks/${f} ]] && echo yes || echo no)"
 done
 
-section "Scope: no module's Go code changed (P13–P16)"
-assert_eq "no .go file outside .endless differs from main" "" \
-    "$(git diff --name-only "$(git merge-base main HEAD)" HEAD -- '*.go' ':(exclude).endless')"
+section "go-pkgs baseline: Go 1.27 and golangci-lint v2.15.0"
+for dir in "${ALL_MODULES[@]}"; do
+    assert_eq "${dir}/go.mod says go 1.27.0 with no toolchain line" "1.27.0 " \
+        "$(go mod edit -json "${dir}/go.mod" | jq -r '"\(.Go) \(.Toolchain // "")"')"
+done
+assert_contains "CI sets up Go 1.27" "GO_VERSION: '1.27'" "${testyml}"
+assert_contains "CI pins golangci-lint v2.15.0" "golangci-lint@v2.15.0" "${testyml}"
+assert_contains "just lint pins golangci-lint v2.15.0" "golangci-lint@v2.15.0" "${justfile}"
+assert_contains "just lint covers every module" "for mod in {{gomods}}" \
+    "$(sed -n '/^lint:/,/^$/p' justfile)"
+
+section "cmd/tlcli's module path matches its tag prefix"
+assert_eq "cmd/tlcli is module ${TL}/cmd/tlcli" "${TL}/cmd/tlcli" \
+    "$(go mod edit -json cmd/tlcli/go.mod | jq -r '.Module.Path')"
+
+section "Scope: the only Go changes outside examples are lint fixes (P13–P16)"
+assert_eq "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's" \
+    "$(printf '%s\n' cmd/tlcli/cmd_audit.go cmd/tlcli/cmd_audit_examples.go cmd/tlcli/cmd_colors.go \
+        cmd/tlcli/cmd_exports.go cmd/tlcli/cmd_models.go teagrid/filter.go)" \
+    "$(git diff --name-only "$(git merge-base main HEAD)" HEAD -- '*.go' ':(exclude).endless' \
+        ':(exclude)*/examples/*' ':(exclude)site/*')"
 
 summary
