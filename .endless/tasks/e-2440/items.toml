@@ -10,7 +10,7 @@ statement = "No publishable module's go.mod (each tea* module and cmd/tlcli) con
 [[item]]
 id = "P2"
 kind = "deliverable"
-statement = "Every go.mod requiring go-dt requires v0.6.1 or a later published tag, and no go.mod requires a version of any module that is not published"
+statement = "Every publishable module (each tea* module and cmd/tlcli) requiring go-dt requires v0.6.1 or a later published tag, and no publishable module requires a version of any module that is not published"
 
 [[item]]
 id = "P3"
