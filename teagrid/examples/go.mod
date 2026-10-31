@@ -1,6 +1,6 @@
 module github.com/mikeschinkel/go-tealeaves/teagrid/examples
 
-go 1.25.7
+go 1.27.0
 
 replace github.com/mikeschinkel/go-tealeaves/teagrid => ../
 

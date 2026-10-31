@@ -110,7 +110,7 @@ func filterFuncFuzzy(input FilterFuncInput) bool {
 			value = cv.Data
 		}
 
-		builder.WriteString(fmt.Sprint(value))
+		_, _ = fmt.Fprint(&builder, value)
 		builder.WriteByte(' ')
 	}
 
