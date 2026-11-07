@@ -120,7 +120,7 @@ contains = "golangci-lint run ./..."
 
 [[check]]
 name   = "the repo carries none of the deprecated shell harness"
-sh     = "ls .endless/tasks/_harness.sh .endless/tasks/_guard.sh .endless/tasks/CLAUDE.md 2>/dev/null"
+sh     = "for f in _harness.sh _guard.sh CLAUDE.md; do if test -e .endless/tasks/$f; then echo $f; fi; done"
 equals = ""
 
 [[check]]
