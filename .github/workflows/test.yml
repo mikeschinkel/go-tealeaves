@@ -5,6 +5,49 @@ on:
     branches: [ main, dev ]
   pull_request:
     branches: [ main, dev ]
+  # Run by hand from the Actions tab, or by .endless/tasks/e-2440/release.sh
+  # through `gh workflow run test.yml -f modules="..."`
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Module to test; all tests every module'
+        type: choice
+        default: all
+        options:
+          - all
+          - cmd/tlcli
+          - site/examples
+          - teacolor
+          - teacrumbs
+          - teadiff
+          - teadiff/examples
+          - teafields
+          - teafields/examples
+          - teagrid
+          - teagrid/examples
+          - teaguide
+          - teaguide/examples
+          - teahelp
+          - teahilite
+          - tealayout
+          - tealayout/examples
+          - teamodal
+          - teamodal/examples
+          - teanotify
+          - teanotify/examples
+          - teapane
+          - teastatus
+          - teastatus/examples
+          - teatext
+          - teatext/examples
+          - teatree
+          - teatree/examples
+          - teautils
+          - teautils/examples
+      modules:
+        description: 'Or several module dirs, space-separated; overrides the dropdown'
+        type: string
+        default: ''
 
 env:
   GO_VERSION: '1.27'
@@ -13,11 +56,66 @@ env:
   GOWORK: 'off'
 
 jobs:
-  # Vet and test every module: each publishable module, cmd/tlcli, and every
-  # example module, found from the go.mod files present
+  # Decide which modules the other jobs run on: the form's choice when run by
+  # hand, otherwise every directory holding a go.mod
+  select:
+    name: Select Modules
+    runs-on: ubuntu-latest
+    outputs:
+      modules: ${{ steps.pick.outputs.modules }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # The dropdown is a fixed list, so a module added or removed without
+      # updating it fails here rather than going missing from the form
+      - name: Check the form lists every module
+        run: |
+          want=$(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' \
+            | sed 's|^\./||; s|/go.mod$||' | sort)
+          got=$(yq '.on.workflow_dispatch.inputs.module.options[]' .github/workflows/test.yml | grep -vx all | sort)
+          if [ "$want" != "$got" ]; then
+            echo "::error file=.github/workflows/test.yml::the module dropdown's options differ from the go.mod dirs"
+            diff <(echo "$got") <(echo "$want")
+            exit 1
+          fi
+
+      - name: Pick the modules to test
+        id: pick
+        env:
+          MODULE: ${{ inputs.module }}
+          MODULES: ${{ inputs.modules }}
+        run: |
+          all=$(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' \
+            | sed 's|^\./||; s|/go.mod$||' | sort)
+          if [ -n "$MODULES" ]; then
+            list=$MODULES
+          elif [ -n "$MODULE" ] && [ "$MODULE" != all ]; then
+            list=$MODULE
+          else
+            list=all
+          fi
+          if [ "$list" = all ]; then
+            list=$all
+          fi
+          for mod in $list; do
+            if ! grep -qx "$mod" <<<"$all"; then
+              echo "::error::$mod is not a directory holding a go.mod"
+              exit 1
+            fi
+          done
+          list=$(echo $list)
+          echo "modules=$list" >>"$GITHUB_OUTPUT"
+          echo "Testing: \`$list\`" >>"$GITHUB_STEP_SUMMARY"
+
+  # Vet and test each selected module
   test:
     name: Vet and Test
+    needs: select
     runs-on: ubuntu-latest
+    env:
+      MODULES: ${{ needs.select.outputs.modules }}
 
     steps:
       - name: Checkout code
@@ -29,24 +127,26 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: '**/go.sum'
 
-      - name: Vet and test every module
+      - name: Vet and test each module
         run: |
           status=0
-          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
-            dir=$(dirname "$mod")
+          for dir in $MODULES; do
             echo "::group::$dir"
             if ! (cd "$dir" && go vet ./... && go test -race ./...); then
-              echo "::error file=$mod::$dir failed go vet or go test"
+              echo "::error file=$dir/go.mod::$dir failed go vet or go test"
               status=1
             fi
             echo "::endgroup::"
           done
           exit $status
 
-  # Every go.mod must be tidy as committed; CI checks, it does not tidy for you
+  # Each selected go.mod must be tidy as committed; CI checks, it does not tidy for you
   tidy:
     name: go.mod Tidy
+    needs: select
     runs-on: ubuntu-latest
+    env:
+      MODULES: ${{ needs.select.outputs.modules }}
 
     steps:
       - name: Checkout code
@@ -58,23 +158,25 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: '**/go.sum'
 
-      - name: Check every module is tidy
+      - name: Check each module is tidy
         run: |
           status=0
-          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
-            dir=$(dirname "$mod")
+          for dir in $MODULES; do
             echo "Checking $dir..."
             if ! (cd "$dir" && go mod tidy -diff); then
-              echo "::error file=$mod::$dir is not tidy; run 'just tidy'"
+              echo "::error file=$dir/go.mod::$dir is not tidy; run 'just tidy'"
               status=1
             fi
           done
           exit $status
 
-  # Every module lints clean with the pinned golangci-lint
+  # Each selected module lints clean with the pinned golangci-lint
   lint:
     name: Lint
+    needs: select
     runs-on: ubuntu-latest
+    env:
+      MODULES: ${{ needs.select.outputs.modules }}
 
     steps:
       - name: Checkout code
@@ -89,14 +191,13 @@ jobs:
       - name: Install golangci-lint
         run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
 
-      - name: Lint every module
+      - name: Lint each module
         run: |
           status=0
-          for mod in $(find . -name go.mod -not -path './.endless/*' -not -path '*/node_modules/*' | sort); do
-            dir=$(dirname "$mod")
+          for dir in $MODULES; do
             echo "::group::$dir"
             if ! (cd "$dir" && golangci-lint run ./... --timeout=5m); then
-              echo "::error file=$mod::$dir has lint issues; run 'just lint'"
+              echo "::error file=$dir/go.mod::$dir has lint issues; run 'just lint'"
               status=1
             fi
             echo "::endgroup::"

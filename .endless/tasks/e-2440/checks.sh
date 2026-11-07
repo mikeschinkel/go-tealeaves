@@ -99,7 +99,7 @@ examples() {
             published "${path}" "${version}" || fail "${dir} requires unpublished ${path} ${version}"
         done < <(go mod edit -json "${dir}/go.mod" \
             | jq -r --arg tl "${TL}/" '.Require // [] | .[] | select(.Path | startswith("github.com/mikeschinkel/") and (startswith($tl) | not)) | "\(.Path) \(.Version)"')
-        out=$(cd "${dir}" && export GOPROXY=https://proxy.golang.org GONOSUMDB= \
+        out=$(cd "${dir}" && export GOPROXY=https://proxy.golang.org GONOSUMDB='' \
             GOMODCACHE="${SCRATCH}/modcache-public" && go mod tidy -diff 2>&1 && go vet ./... 2>&1) \
             || fail "${dir} is not tidy or does not vet against published modules alone"$'\n'"${out}"
     done
@@ -119,7 +119,7 @@ just_work() {
     local tree="${SCRATCH}/work-tree" out listed expected
     rm -rf "${tree}" && cp -R "${TREE}" "${tree}"
     mkdir -p "${tree}/newmod" && printf 'module example.com/newmod\n\ngo 1.27.0\n' >"${tree}/newmod/go.mod"
-    if ! out=$(cd "${tree}" && GOWORK= just work 2>&1); then
+    if ! out=$(cd "${tree}" && GOWORK='' just work 2>&1); then
         fail "just work failed"$'\n'"${out}"
         return
     fi
@@ -133,6 +133,79 @@ just_build() {
     local out
     out=$(cd "${TREE}" && rm -f go.work && just build 2>&1) || { fail "just build failed"$'\n'"${out}"; return; }
     [[ -x "${TREE}/bin/tlcli" ]] || fail "just build did not write bin/tlcli"
+}
+
+# dispatch_form: test.yml's dropdown lists every module dir, and its select
+# step picks the dropdown's module, the text field's modules over it, every
+# module for "all" or no input, and refuses a dir with no go.mod (P25)
+dispatch_form() {
+    local want got pick out
+    want=$(printf '%s\n' "${ALL_MODULES[@]}")
+    got=$(yq '.on.workflow_dispatch.inputs.module.options[]' .github/workflows/test.yml | grep -vx all | sort)
+    [[ "${got}" == "${want}" ]] || fail "the dropdown lists"$'\n'"${got}"$'\n'"want"$'\n'"${want}"
+    pick="${SCRATCH}/pick.sh"
+    yq '.jobs.select.steps[] | select(.id == "pick") | .run' .github/workflows/test.yml >"${pick}"
+    out="${SCRATCH}/pick.out"
+    # pick_case MODULE MODULES WANT: the select step outputs WANT
+    pick_case() {
+        : >"${out}"
+        GITHUB_OUTPUT="${out}" GITHUB_STEP_SUMMARY=/dev/null MODULE=$1 MODULES=$2 bash "${pick}" >/dev/null 2>&1 \
+            || { fail "select with module='$1' modules='$2' failed"; return; }
+        [[ "$(cat "${out}")" == "modules=$3" ]] || fail "select with module='$1' modules='$2' gave $(cat "${out}"), want modules=$3"
+    }
+    pick_case "" "" "${ALL_MODULES[*]}"
+    pick_case all "" "${ALL_MODULES[*]}"
+    pick_case teagrid "" "teagrid"
+    pick_case teagrid "teautils cmd/tlcli" "teautils cmd/tlcli"
+    pick_case all "all" "${ALL_MODULES[*]}"
+    : >"${out}"
+    if GITHUB_OUTPUT="${out}" GITHUB_STEP_SUMMARY=/dev/null MODULE=all MODULES=nosuchmod bash "${pick}" >/dev/null 2>&1; then
+        fail "select accepted nosuchmod, which holds no go.mod"
+    fi
+    for job in test tidy lint; do
+        [[ "$(yq ".jobs.${job}.needs" .github/workflows/test.yml)" == select ]] || fail "job ${job} does not need select"
+        yq ".jobs.${job}.steps[-1].run" .github/workflows/test.yml | grep -q 'for dir in \$MODULES' \
+            || fail "job ${job} does not loop over the selected modules"
+    done
+}
+
+# release_dry_run: release.sh --dry-run pushes main, then per tier tests the
+# tier on Actions, releases each tag at the pushed commit with its notes, and
+# waits for the proxy; then tests every module (P26)
+release_dry_run() {
+    local out want sha
+    bash -n "${ENDLESS_VERIFY_DIR}/release.sh" || fail "release.sh has a syntax error"
+    out=$("${ENDLESS_VERIFY_DIR}/release.sh" --dry-run 2>&1) || { fail "release.sh --dry-run failed"$'\n'"${out}"; return; }
+    sha=$(git -C "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")" rev-parse main)
+    want="$(grep -v '^#' "${ENDLESS_VERIFY_DIR}/release-order.txt" | awk 'NF {print $2" "$3}')"
+    # The order of the steps the dry run prints, reduced to one line each
+    got=$(grep -Eo '\$ git push origin main|gh workflow run test.yml --ref main -f modules="[^"]*"|gh release create [^ ]+ --target [0-9a-f]+|proxy.golang.org/[^ ]+\.info' <<<"${out}")
+    [[ "$(head -n 1 <<<"${got}")" == '$ git push origin main' ]] || fail "the dry run does not push main first"
+    [[ "$(tail -n 1 <<<"${got}")" == 'gh workflow run test.yml --ref main -f modules="all"' ]] || fail "the dry run does not end by testing every module"
+    while read -r module tag; do
+        grep -q "gh release create ${module}/${tag} --target ${sha}" <<<"${got}" \
+            || fail "the dry run does not release ${module}/${tag} at ${sha}"
+        grep -q -- "--notes-file ${ENDLESS_VERIFY_DIR}/release-notes/${module}.md" <<<"${out}" \
+            || fail "the dry run does not use release-notes/${module}.md for ${module}"
+        # A tier's tag comes after the test run that names its module, and before its proxy poll
+        awk -v m="${module}" -v t="${tag}" '
+            /gh workflow run/ && $0 ~ ("[\" ]" m "[\" ]") { tested = NR }
+            index($0, "gh release create " m "/" t " ") { released = NR }
+            index($0, "go-tealeaves/" m "/@v/" t ".info") { polled = NR }
+            END { exit !(tested && released > tested && polled > released) }' <<<"${got}" \
+            || fail "the dry run does not test, then release, then poll ${module}/${tag} in that order"
+    done <<<"${want}"
+}
+
+# release_notes: every proposed tag has non-empty notes that mark code with
+# backticks (P27)
+release_notes() {
+    local module
+    for module in "${!PROPOSED[@]}"; do
+        local f="${ENDLESS_VERIFY_DIR}/release-notes/${module}.md"
+        [[ -s "${f}" ]] || { fail "release-notes/${module}.md is missing or empty"; continue; }
+        grep -q '`' "${f}" || fail "release-notes/${module}.md marks no code with backticks"
+    done
 }
 
 # go_version: every go.mod says go 1.27.0 with no toolchain line (baseline)

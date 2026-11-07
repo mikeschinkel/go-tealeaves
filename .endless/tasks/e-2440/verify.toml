@@ -157,3 +157,20 @@ equals = "github.com/mikeschinkel/go-tealeaves/cmd/tlcli"
 name   = "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's"
 sh     = "git diff --name-only \"$(git merge-base main HEAD)\" HEAD -- '*.go' ':(exclude).endless' ':(exclude)*/examples/*' ':(exclude)site/*' | tr '\\n' ' '"
 equals = "cmd/tlcli/cmd_audit.go cmd/tlcli/cmd_audit_examples.go cmd/tlcli/cmd_colors.go cmd/tlcli/cmd_exports.go cmd/tlcli/cmd_models.go teagrid/filter.go "
+
+[[check]]
+name = "test.yml's form lists every module and selects what it is given (P25)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" dispatch_form"
+
+[[check]]
+name = "release.sh --dry-run pushes, then tests, releases and polls each tier in order (P26)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" release_dry_run"
+
+[[check]]
+name   = "release.sh passes shellcheck (P26)"
+sh     = "shellcheck -S warning \"$ENDLESS_VERIFY_DIR/release.sh\""
+equals = ""
+
+[[check]]
+name = "every proposed tag has release notes that mark code with backticks (P27)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" release_notes"

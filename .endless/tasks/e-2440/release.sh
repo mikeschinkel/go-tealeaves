@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+# release.sh releases go-tealeaves' modules tier by tier, testing each tier on
+# GitHub Actions before tagging it.
+#
+# Usage: release.sh [--dry-run] [--from-tier N]
+#
+# Run it from the main checkout, on main, in a tmux pane: it takes a while and
+# reports as it goes. It reads release-order.txt (tier, module, tag) and
+# release-notes/<module>.md beside itself, and:
+#
+#   1. pushes main to origin
+#   2. for each tier, from --from-tier (default 0):
+#        a. runs test.yml on Actions for the tier's modules, through its
+#           workflow_dispatch form, and waits for it to pass. Tier N's
+#           modules require tier N-1's tags, so this proves a consumer can
+#           build them now that those tags are published.
+#        b. creates each module's tag and GitHub release at the pushed commit
+#        c. polls until proxy.golang.org serves every tag in the tier
+#   3. runs test.yml on Actions for every module and waits for it to pass
+#
+# The test.yml run that pushing main starts fails until the last tier is
+# tagged, because the modules require tags that don't exist yet. That is
+# expected; step 3 is the run that has to pass.
+#
+# Any failure stops the script with what failed, the failing log's tail, and
+# the --from-tier to resume from. A tag that already exists is not recreated,
+# so resuming from a tier that was partly released is safe.
+#
+# --dry-run prints what each step would do and changes nothing.
+#
+# Written for E-2440; to reuse it, update release-order.txt and
+# release-notes/ for the new tags.
+
+set -euo pipefail
+
+TL=github.com/mikeschinkel/go-tealeaves
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+POLL_SECONDS=15
+PROXY_TIMEOUT_SECONDS=1200
+
+dry_run=no
+from_tier=0
+
+say() {
+    printf '\n\033[1m[%s] %s\033[0m\n' "$(date +%H:%M:%S)" "$*"
+}
+
+# die prints why the release stopped and how to go on, then exits
+die() {
+    printf '\n\033[1;31mRELEASE STOPPED:\033[0m %s\n' "$1" >&2
+    shift
+    local line
+    for line in "$@"; do
+        printf '  %s\n' "${line}" >&2
+    done
+    exit 1
+}
+
+# run prints a command that changes something, and runs it unless --dry-run
+run() {
+    printf '  $ %s\n' "$*"
+    if [[ "${dry_run}" == no ]]; then
+        "$@"
+    fi
+}
+
+usage() {
+    sed -n '4,5p' "${BASH_SOURCE[0]}" | sed 's/^# //'
+    exit 2
+}
+
+while (($# > 0)); do
+    case "$1" in
+    --dry-run) dry_run=yes ;;
+    --from-tier)
+        [[ $# -ge 2 && "$2" =~ ^[0-9]+$ ]] || usage
+        from_tier=$2
+        shift
+        ;;
+    *) usage ;;
+    esac
+    shift
+done
+
+# --- Preflight -------------------------------------------------------------
+
+for tool in gh git jq curl; do
+    command -v "${tool}" >/dev/null || die "${tool} is not installed."
+done
+if [[ "${dry_run}" == no ]]; then
+    gh auth status >/dev/null 2>&1 || die "gh is not logged in." "Run: gh auth login"
+fi
+
+ROOT="$(git -C "${HERE}" rev-parse --path-format=absolute --git-common-dir)"
+ROOT="$(dirname "${ROOT}")"
+cd "${ROOT}"
+
+branch="$(git symbolic-ref --short HEAD)"
+[[ "${branch}" == main ]] || die "the main checkout (${ROOT}) is on ${branch}, not main."
+dirty="$(git status --porcelain --untracked-files=no -- . ':(exclude).endless')"
+[[ -z "${dirty}" ]] || die "the main checkout has uncommitted changes:" "${dirty}"
+
+# TIERS[i] holds "module tag" pairs for tier i, space-separated
+declare -a TIERS=()
+last_tier=0
+while read -r tier module tag _rest; do
+    [[ -z "${tier}" || "${tier}" == \#* ]] && continue
+    notes="${HERE}/release-notes/${module}.md"
+    [[ -f "${notes}" ]] || die "release notes for ${module} ${tag} are missing." "Write ${notes}"
+    TIERS[tier]="${TIERS[tier]:-} ${module}:${tag}"
+    if ((tier > last_tier)); then
+        last_tier=${tier}
+    fi
+done <"${HERE}/release-order.txt"
+# --from-tier one past the last tier skips to the final test of every module
+((from_tier <= last_tier + 1)) || die "--from-tier ${from_tier} is past the last tier, ${last_tier}."
+
+# --- Helpers ---------------------------------------------------------------
+
+# tag_exists reports whether origin has a tag
+tag_exists() {
+    git ls-remote --exit-code --tags origin "refs/tags/$1" >/dev/null 2>&1
+}
+
+# published reports whether proxy.golang.org serves a module at a version
+published() {
+    curl -sf -o /dev/null "https://proxy.golang.org/${TL}/$1/@v/$2.info"
+}
+
+# test_on_actions runs test.yml for the given module dirs ("all" for every
+# module) and waits for it, stopping the release if it fails
+test_on_actions() {
+    local what=$1 modules=$2 resume=$3
+    local out id url head conclusion
+
+    say "Testing ${what} on GitHub Actions: ${modules}"
+    if [[ "${dry_run}" == yes ]]; then
+        printf '  $ gh workflow run test.yml --ref main -f modules="%s"\n' "${modules}"
+        printf '  $ gh run watch <run> --exit-status\n'
+        return
+    fi
+    out="$(gh workflow run test.yml --ref main -f modules="${modules}" 2>&1)" \
+        || die "gh could not start test.yml." "${out}" \
+        "test.yml must be on origin/main with its workflow_dispatch form."
+    id="$(grep -Eo 'actions/runs/[0-9]+' <<<"${out}" | grep -Eo '[0-9]+$' | tail -n 1 || true)"
+    if [[ -z "${id}" ]]; then
+        # Older gh prints no URL: take the newest dispatch run of test.yml
+        sleep 5
+        id="$(gh run list --workflow test.yml --event workflow_dispatch --branch main \
+            --limit 1 --json databaseId --jq '.[0].databaseId')"
+    fi
+    url="$(gh run view "${id}" --json url --jq .url)"
+    echo "  run: ${url}"
+    head="$(gh run view "${id}" --json headSha --jq .headSha)"
+    [[ "${head}" == "${SHA}" ]] || die "the test run is testing ${head}, not the pushed commit ${SHA}." \
+        "Someone pushed to main during the release. Check main, then resume:" "${resume}"
+
+    gh run watch "${id}" --exit-status --interval "${POLL_SECONDS}" || true
+    conclusion="$(gh run view "${id}" --json conclusion --jq .conclusion)"
+    if [[ "${conclusion}" != success ]]; then
+        echo "  Last lines of the failing jobs' logs:" >&2
+        gh run view "${id}" --log-failed 2>/dev/null | tail -n 60 | sed 's/^/    /' >&2 || true
+        die "${what} did not pass on GitHub Actions (${conclusion})." \
+            "Run: ${url}" \
+            "This tier's tags are created only after it passes." \
+            "Fix it on a task branch, land it, then resume (it pushes the new main):" \
+            "${resume}"
+    fi
+    echo "  passed"
+}
+
+# --- Release ---------------------------------------------------------------
+
+say "Pushing main to origin"
+run git push origin main
+SHA="$(git rev-parse main)"
+if [[ "${dry_run}" == no ]]; then
+    [[ "$(git rev-parse origin/main)" == "${SHA}" ]] || die "origin/main is not ${SHA} after the push."
+fi
+echo "  releasing commit ${SHA}"
+echo "  (the test.yml run this push starts fails until every tier is tagged; step 3 is the one that must pass)"
+
+for ((tier = from_tier; tier <= last_tier; tier++)); do
+    pairs="${TIERS[tier]:-}"
+    [[ -n "${pairs}" ]] || continue
+    resume="${BASH_SOURCE[0]} --from-tier ${tier}"
+    modules=""
+    for pair in ${pairs}; do
+        modules+=" ${pair%%:*}"
+    done
+    modules="${modules# }"
+
+    test_on_actions "tier ${tier}" "${modules}" "${resume}"
+
+    say "Releasing tier ${tier}"
+    for pair in ${pairs}; do
+        module=${pair%%:*}
+        tag=${pair##*:}
+        if tag_exists "${module}/${tag}"; then
+            echo "  ${module}/${tag} already exists on origin; not recreating it"
+            continue
+        fi
+        run gh release create "${module}/${tag}" --target "${SHA}" --latest=false \
+            --title "${module} ${tag}" --notes-file "${HERE}/release-notes/${module}.md" \
+            || die "gh could not create ${module}/${tag}." \
+            "The tags before it in tier ${tier} exist; they are not recreated on resume:" "${resume}"
+    done
+
+    say "Waiting for proxy.golang.org to serve tier ${tier}"
+    for pair in ${pairs}; do
+        module=${pair%%:*}
+        tag=${pair##*:}
+        if [[ "${dry_run}" == yes ]]; then
+            echo "  $ curl https://proxy.golang.org/${TL}/${module}/@v/${tag}.info (until it answers)"
+            continue
+        fi
+        waited=0
+        until published "${module}" "${tag}"; do
+            ((waited < PROXY_TIMEOUT_SECONDS)) || die "proxy.golang.org still does not serve ${module} ${tag} after ${PROXY_TIMEOUT_SECONDS}s." \
+                "Check https://proxy.golang.org/${TL}/${module}/@v/list and the tag on GitHub, then resume:" \
+                "${resume}"
+            sleep "${POLL_SECONDS}"
+            waited=$((waited + POLL_SECONDS))
+        done
+        echo "  ${module} ${tag} is published"
+    done
+done
+
+test_on_actions "every module" "all" "${BASH_SOURCE[0]} --from-tier $((last_tier + 1))   # every tag exists; this reruns only the final test"
+
+say "Released every tier of release-order.txt at ${SHA}"
