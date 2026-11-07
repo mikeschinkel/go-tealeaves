@@ -125,3 +125,9 @@ id = "P26"
 kind = "deliverable"
 statement = ".endless/tasks/e-2440/release.sh, run in a tmux pane, pushes main, then for each tier of release-order.txt tests the tier's modules on GitHub Actions through test.yml's form, creates each tag and its GitHub release with gh, and polls until proxy.golang.org serves it; after the last tier it tests every module on Actions; on any failure it prints what failed, the failing log tail and how to resume (--from-tier), and stops; --dry-run prints the plan and changes nothing"
 verify = ".endless/tasks/e-2440/verify.toml"
+
+[[item]]
+id = "P27"
+kind = "deliverable"
+statement = "Each proposed tag has release notes in .endless/tasks/e-2440/release-notes/, in active voice with backticks for code, which release.sh uses as the GitHub release body"
+verify = ".endless/tasks/e-2440/verify.toml"
