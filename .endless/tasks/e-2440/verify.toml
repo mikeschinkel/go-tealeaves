@@ -152,10 +152,12 @@ name   = "cmd/tlcli's module path matches its tag prefix"
 sh     = "go mod edit -json cmd/tlcli/go.mod | jq -r .Module.Path"
 equals = "github.com/mikeschinkel/go-tealeaves/cmd/tlcli"
 
-# Scope (P13–P16): the only Go changes outside examples are lint fixes
+# Scope (P13–P16): the only Go changes outside examples are lint fixes,
+# diffed from the parent of E-2440's first commit, which still holds once
+# E-2440 has landed
 [[check]]
 name   = "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's"
-sh     = "git diff --name-only \"$(git merge-base main HEAD)\" HEAD -- '*.go' ':(exclude).endless' ':(exclude)*/examples/*' ':(exclude)site/*' | tr '\\n' ' '"
+sh     = "git diff --name-only \"$(git log --reverse --format=%H --grep '^E-2440:' | head -n 1)^\" HEAD -- '*.go' ':(exclude).endless' ':(exclude)*/examples/*' ':(exclude)site/*' | tr '\\n' ' '"
 equals = "cmd/tlcli/cmd_audit.go cmd/tlcli/cmd_audit_examples.go cmd/tlcli/cmd_colors.go cmd/tlcli/cmd_exports.go cmd/tlcli/cmd_models.go teagrid/filter.go "
 
 [[check]]
