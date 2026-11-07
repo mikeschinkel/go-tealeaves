@@ -84,3 +84,7 @@ In go-tealeaves E-2440, I treated site/examples like a consumer app and had it r
 ### [2026-11-07] Mike tagging by hand and running a Release workflow are the same thing for now
 In go-tealeaves E-2440, I flagged a conflict between the plan (Mike tags by hand, no Release workflow added) and go-pkgs CLAUDE.md (tags come from the repo's generated Release workflow). Mike said that, currently, him tagging by hand and running the Release workflow mean one and the same thing. Don't raise those two as conflicting while that holds.
 - **Project**: go-tealeaves
+
+### [2026-11-07] Task verification uses verify.toml; the shell harness is deprecated
+While reconciling E-2440 (go-tealeaves), I had copied Endless's .endless/tasks/_harness.sh, _guard.sh and CLAUDE.md into the repo because the plan's P11 asked for the harness, and I wrote the task's suite as verify.sh. Mike said the harness and its rules file are deprecated: all task verification moving forward uses verify.toml. Write a task's checks as verify.toml, and don't copy the shell harness into a repo, even when an older plan item asks for it.
+- **Project**: go-tealeaves
