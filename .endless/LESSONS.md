@@ -80,3 +80,7 @@ Migrated from go-tealeaves auto-memory. ConfirmModel, GridModel, StatusBarModel,
 ### [2026-10-31] site/examples exists only to keep the website's examples compiling
 In go-tealeaves E-2440, I treated site/examples like a consumer app and had it require every module at a published or proposed tag, with no replace. That coupled docs CI to tagging. Mike corrected this: site/examples exists only to ensure the examples published on the website are maintained and compile, so a reader never gets one that doesn't build. It is not an app and not a reusable package. Decide its go.mod shape, and that of similar check-only modules, from that purpose: it should compile against the code the site documents, not against a release.
 - **Project**: go-tealeaves
+
+### [2026-11-07] Mike tagging by hand and running a Release workflow are the same thing for now
+In go-tealeaves E-2440, I flagged a conflict between the plan (Mike tags by hand, no Release workflow added) and go-pkgs CLAUDE.md (tags come from the repo's generated Release workflow). Mike said that, currently, him tagging by hand and running the Release workflow mean one and the same thing. Don't raise those two as conflicting while that holds.
+- **Project**: go-tealeaves
