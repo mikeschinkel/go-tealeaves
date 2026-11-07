@@ -100,11 +100,6 @@ kind = "deliverable"
 statement = "The verify suite serves untagged proposed versions from a file GOPROXY zipped from the commit under test, so go.sum hashes are proven to match what the real tags will produce"
 
 [[item]]
-id = "P21"
-kind = "deliverable"
-statement = ".endless/tasks/CLAUDE.md is copied from Endless alongside the harness"
-
-[[item]]
 id = "P22"
 kind = "deliverable"
 statement = "go-pkgs baseline: every go.mod says go 1.27.0, CI sets up Go 1.27 and lints every module with golangci-lint v2.15.0, just lint pins v2.15.0, and every module lints clean (lint-only fixes in teagrid/filter.go, cmd/tlcli and the examples)"
