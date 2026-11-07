@@ -10,11 +10,11 @@ source "${ENDLESS_VERIFY_DIR}/env.sh"
 mkdir -p "${SCRATCH}"
 
 # Requires name the tags in release-order.txt, which Mike makes after this
-# lands. Until a tag is on origin, serve that module from a file proxy zipped
-# from this commit exactly as proxy.golang.org will zip the tag, so go.sum is
-# checked against the hash the real tag will have. A tag already on origin
-# comes from proxy.golang.org instead, so after tagging this checks the real
-# thing.
+# lands. Until proxy.golang.org serves a tag, serve that module from a file
+# proxy zipped from this commit exactly as proxy.golang.org will zip the tag,
+# so go.sum is checked against the hash the real tag will have. A published
+# tag comes from proxy.golang.org instead, so after tagging this checks the
+# real thing.
 #
 # The zipper reads the main checkout's repository, where HEAD is main's: name
 # this tree's commit, not HEAD.
@@ -22,11 +22,10 @@ repo="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
 rev="$(git rev-parse HEAD)"
 modzip="${SCRATCH}/modzip"
 (cd "${ENDLESS_VERIFY_DIR}/modzip" && go build -o "${modzip}" .)
-origin_tags=$(git ls-remote --tags origin)
 for module in "${!PROPOSED[@]}"; do
     tag=${PROPOSED[${module}]}
-    if grep -q "refs/tags/${module}/${tag}$" <<<"${origin_tags}"; then
-        echo "${module}/${tag} is on origin; using proxy.golang.org"
+    if curl -sf -o /dev/null "https://proxy.golang.org/${TL}/${module}/@v/${tag}.info"; then
+        echo "${module} ${tag} is published; using proxy.golang.org"
     else
         "${modzip}" "${SCRATCH}/proxy" "${repo}" "${rev}" "${module}" "${TL}/${module}" "${tag}"
     fi
