@@ -1,0 +1,253 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1794088885364,
+      "stop": 1794089011553
+    },
+    "tests": [
+      {
+        "name": "every module vets and passes go test -race with GOWORK=off (P4)",
+        "status": "passed",
+        "duration": 64295,
+        "labels": {
+          "check": "every module vets and passes go test -race with GOWORK=off (P4)"
+        }
+      },
+      {
+        "name": "every module lints clean with golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 45356,
+        "labels": {
+          "check": "every module lints clean with golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "publishable modules carry no replace (P1)",
+        "status": "passed",
+        "duration": 160,
+        "labels": {
+          "check": "publishable modules carry no replace (P1)"
+        }
+      },
+      {
+        "name": "publishable modules require only published or proposed versions, go-dt \u003e= v0.6.1 (P2)",
+        "status": "passed",
+        "duration": 2065,
+        "labels": {
+          "check": "publishable modules require only published or proposed versions, go-dt \u003e= v0.6.1 (P2)"
+        }
+      },
+      {
+        "name": "example modules replace every in-repo module and build with no tag (P3, ED-1643)",
+        "status": "passed",
+        "duration": 9904,
+        "labels": {
+          "check": "example modules replace every in-repo module and build with no tag (P3, ED-1643)"
+        }
+      },
+      {
+        "name": "every go.mod is tidy as CI sees it (P5)",
+        "status": "passed",
+        "duration": 2227,
+        "labels": {
+          "check": "every go.mod is tidy as CI sees it (P5)"
+        }
+      },
+      {
+        "name": "git tracks neither go.work nor go.work.sum (P7)",
+        "status": "passed",
+        "duration": 15,
+        "labels": {
+          "check": "git tracks neither go.work nor go.work.sum (P7)"
+        }
+      },
+      {
+        "name": ".gitignore ignores go.work and go.work.sum (P7)",
+        "status": "passed",
+        "duration": 26,
+        "labels": {
+          "check": ".gitignore ignores go.work and go.work.sum (P7)"
+        }
+      },
+      {
+        "name": "just work writes a go.work over every module (P8)",
+        "status": "passed",
+        "duration": 948,
+        "labels": {
+          "check": "just work writes a go.work over every module (P8)"
+        }
+      },
+      {
+        "name": "the justfile no longer names cmd/color-viewer (P17)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "the justfile no longer names cmd/color-viewer (P17)"
+        }
+      },
+      {
+        "name": "just build writes bin/tlcli (P17)",
+        "status": "passed",
+        "duration": 876,
+        "labels": {
+          "check": "just build writes bin/tlcli (P17)"
+        }
+      },
+      {
+        "name": "README has a Local Development section (P9)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "README has a Local Development section (P9)"
+        }
+      },
+      {
+        "name": "README tells you to run just work (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "README tells you to run just work (P9)"
+        }
+      },
+      {
+        "name": "README says why go.work is not committed (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "README says why go.work is not committed (P9)"
+        }
+      },
+      {
+        "name": "README explains GOWORK=off (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "README explains GOWORK=off (P9)"
+        }
+      },
+      {
+        "name": "CONTRIBUTING tells you to run just work (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "CONTRIBUTING tells you to run just work (P9)"
+        }
+      },
+      {
+        "name": "test.yml sets GOWORK off (P10)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "test.yml sets GOWORK off (P10)"
+        }
+      },
+      {
+        "name": "test.yml finds every module from its go.mod (P10)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "test.yml finds every module from its go.mod (P10)"
+        }
+      },
+      {
+        "name": "test.yml vets and tests each module (P10)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "test.yml vets and tests each module (P10)"
+        }
+      },
+      {
+        "name": "test.yml checks every go.mod is tidy (P10)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "test.yml checks every go.mod is tidy (P10)"
+        }
+      },
+      {
+        "name": "test.yml lints every module (P10)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "test.yml lints every module (P10)"
+        }
+      },
+      {
+        "name": "the repo carries none of the deprecated shell harness",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "the repo carries none of the deprecated shell harness"
+        }
+      },
+      {
+        "name": "every go.mod says go 1.27.0 with no toolchain line (baseline)",
+        "status": "passed",
+        "duration": 187,
+        "labels": {
+          "check": "every go.mod says go 1.27.0 with no toolchain line (baseline)"
+        }
+      },
+      {
+        "name": "CI sets up Go 1.27 (baseline)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "CI sets up Go 1.27 (baseline)"
+        }
+      },
+      {
+        "name": "CI pins golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "CI pins golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "just lint pins golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "just lint pins golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "just lint covers every module (baseline)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "just lint covers every module (baseline)"
+        }
+      },
+      {
+        "name": "cmd/tlcli's module path matches its tag prefix",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "cmd/tlcli's module path matches its tag prefix"
+        }
+      },
+      {
+        "name": "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's",
+        "status": "passed",
+        "duration": 51,
+        "labels": {
+          "check": "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's"
+        }
+      }
+    ]
+  }
+}
