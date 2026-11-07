@@ -1,0 +1,159 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2440 and records what was true when E-2440
+# landed. Edit it only if you ARE E-2440. If your change breaks a check
+# here, leave it alone.
+#
+# E-2440 makes every publishable go-tealeaves module require only published
+# (or proposed, see release-order.txt) versions with no replace, makes each
+# example module replace every in-repo module it builds against (ED-1643),
+# untracks go.work in favour of `just work`, and brings the repo to the
+# go-pkgs baseline (Go 1.27, golangci-lint v2.15.0).
+#
+# Checks run in sh, at the worktree root. checks.sh holds the ones that loop
+# over modules; env.sh sets GOWORK=off and a file proxy serving the proposed
+# tags zipped from this commit, which setup.sh builds. The gotest runner is
+# not used: every module must run with that environment.
+
+schema = 1
+task   = "E-2440"
+
+setup    = ["bash \"$ENDLESS_VERIFY_DIR/setup.sh\""]
+teardown = ["chmod -R u+w \"$HOME/e-2440\" 2>/dev/null; rm -rf \"$HOME/e-2440\""]
+
+# Fail fast: the project's own tests, as CI runs them (P4)
+[[check]]
+name = "every module vets and passes go test -race with GOWORK=off (P4)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" vet_test"
+
+[[check]]
+name = "every module lints clean with golangci-lint v2.15.0 (baseline)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" lint"
+
+[[check]]
+name = "publishable modules carry no replace (P1)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" no_replace"
+
+[[check]]
+name = "publishable modules require only published or proposed versions, go-dt >= v0.6.1 (P2)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" published_requires"
+
+[[check]]
+name = "example modules replace every in-repo module and build with no tag (P3, ED-1643)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" examples"
+
+[[check]]
+name = "every go.mod is tidy as CI sees it (P5)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" tidy"
+
+[[check]]
+name   = "git tracks neither go.work nor go.work.sum (P7)"
+sh     = "git ls-files go.work go.work.sum"
+equals = ""
+
+[[check]]
+name   = ".gitignore ignores go.work and go.work.sum (P7)"
+sh     = "git check-ignore go.work go.work.sum | tr '\\n' ' '"
+equals = "go.work go.work.sum "
+
+[[check]]
+name = "just work writes a go.work over every module (P8)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" just_work"
+
+[[check]]
+name         = "the justfile no longer names cmd/color-viewer (P17)"
+sh           = "cat justfile"
+not_contains = "color-viewer"
+
+[[check]]
+name = "just build writes bin/tlcli (P17)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" just_build"
+
+[[check]]
+name     = "README has a Local Development section (P9)"
+sh       = "cat README.md"
+contains = "## Local Development"
+
+[[check]]
+name     = "README tells you to run just work (P9)"
+sh       = "cat README.md"
+contains = "just work"
+
+[[check]]
+name     = "README says why go.work is not committed (P9)"
+sh       = "cat README.md"
+contains = "`go.work` is not committed"
+
+[[check]]
+name     = "README explains GOWORK=off (P9)"
+sh       = "cat README.md"
+contains = "GOWORK=off"
+
+[[check]]
+name     = "CONTRIBUTING tells you to run just work (P9)"
+sh       = "cat CONTRIBUTING.md"
+contains = "just work"
+
+[[check]]
+name     = "test.yml sets GOWORK off (P10)"
+sh       = "cat .github/workflows/test.yml"
+contains = "GOWORK: 'off'"
+
+[[check]]
+name     = "test.yml finds every module from its go.mod (P10)"
+sh       = "cat .github/workflows/test.yml"
+contains = "find . -name go.mod"
+
+[[check]]
+name     = "test.yml vets and tests each module (P10)"
+sh       = "cat .github/workflows/test.yml"
+contains = "go vet ./... && go test -race ./..."
+
+[[check]]
+name     = "test.yml checks every go.mod is tidy (P10)"
+sh       = "cat .github/workflows/test.yml"
+contains = "go mod tidy -diff"
+
+[[check]]
+name     = "test.yml lints every module (P10)"
+sh       = "cat .github/workflows/test.yml"
+contains = "golangci-lint run ./..."
+
+[[check]]
+name   = "the repo carries none of the deprecated shell harness"
+sh     = "ls .endless/tasks/_harness.sh .endless/tasks/_guard.sh .endless/tasks/CLAUDE.md 2>/dev/null"
+equals = ""
+
+[[check]]
+name = "every go.mod says go 1.27.0 with no toolchain line (baseline)"
+sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" go_version"
+
+[[check]]
+name     = "CI sets up Go 1.27 (baseline)"
+sh       = "cat .github/workflows/test.yml"
+contains = "GO_VERSION: '1.27'"
+
+[[check]]
+name     = "CI pins golangci-lint v2.15.0 (baseline)"
+sh       = "cat .github/workflows/test.yml"
+contains = "golangci-lint@v2.15.0"
+
+[[check]]
+name     = "just lint pins golangci-lint v2.15.0 (baseline)"
+sh       = "cat justfile"
+contains = "golangci-lint@v2.15.0"
+
+[[check]]
+name     = "just lint covers every module (baseline)"
+sh       = "sed -n '/^lint:/,/^$/p' justfile"
+contains = "for mod in {{gomods}}"
+
+[[check]]
+name   = "cmd/tlcli's module path matches its tag prefix"
+sh     = "go mod edit -json cmd/tlcli/go.mod | jq -r .Module.Path"
+equals = "github.com/mikeschinkel/go-tealeaves/cmd/tlcli"
+
+# Scope (P13–P16): the only Go changes outside examples are lint fixes
+[[check]]
+name   = "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's"
+sh     = "git diff --name-only \"$(git merge-base main HEAD)\" HEAD -- '*.go' ':(exclude).endless' ':(exclude)*/examples/*' ':(exclude)site/*' | tr '\\n' ' '"
+equals = "cmd/tlcli/cmd_audit.go cmd/tlcli/cmd_audit_examples.go cmd/tlcli/cmd_colors.go cmd/tlcli/cmd_exports.go cmd/tlcli/cmd_models.go teagrid/filter.go "
