@@ -113,3 +113,9 @@ statement = "cmd/tlcli's module path becomes github.com/mikeschinkel/go-tealeave
 id = "P24"
 kind = "deliverable"
 statement = "ED-1643 records why example modules replace every in-repo module, and go-tealeaves' CLAUDE.md states the publishable vs example module rules"
+
+[[item]]
+id = "P25"
+kind = "deliverable"
+statement = "test.yml takes a workflow_dispatch form: a module dropdown (all, or one module dir) and an optional modules text field (space-separated dirs) that overrides it; vet, test, tidy and lint run on the selected modules only, and a check fails the run when the dropdown's options differ from the repo's go.mod dirs"
+verify = ".endless/tasks/e-2440/verify.toml"
