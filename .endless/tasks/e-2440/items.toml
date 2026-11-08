@@ -129,5 +129,5 @@ verify = ".endless/tasks/e-2440/verify.toml"
 [[item]]
 id = "P27"
 kind = "deliverable"
-statement = "Each proposed tag has release notes in .endless/tasks/e-2440/release-notes/, in active voice with backticks for code, which release.sh uses as the GitHub release body"
+statement = "release.json gives every proposed tag release notes in active voice with backticks for code, each claim checked against the git history and against what go get and go build do at the previous tag"
 verify = ".endless/tasks/e-2440/verify.toml"
