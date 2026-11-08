@@ -88,3 +88,7 @@ In go-tealeaves E-2440, I flagged a conflict between the plan (Mike tags by hand
 ### [2026-11-07] Task verification uses verify.toml; the shell harness is deprecated
 While reconciling E-2440 (go-tealeaves), I had copied Endless's .endless/tasks/_harness.sh, _guard.sh and CLAUDE.md into the repo because the plan's P11 asked for the harness, and I wrote the task's suite as verify.sh. Mike said the harness and its rules file are deprecated: all task verification moving forward uses verify.toml. Write a task's checks as verify.toml, and don't copy the shell harness into a repo, even when an older plan item asks for it.
 - **Project**: go-tealeaves
+
+### [2026-11-07] Review what I write before handing it over; don't ask Mike to skim it
+On E-2440 (go-tealeaves) I wrote release notes for 17 module tags and asked Mike to skim them before releasing. Mike said he assumed I would do that review: the work is too complex for him to take in without the context I have, and building that context would take time he wants to avoid. So I check every claim in content I generate (here, each note against the git history and the published versions) and report what I verified, instead of handing the review to him.
+- **Project**: go-tealeaves
