@@ -2,11 +2,18 @@
 # release.sh releases go-tealeaves' modules tier by tier, testing each tier on
 # GitHub Actions before tagging it.
 #
-# Usage: release.sh [--dry-run] [--from-tier N]
+# Usage: release.sh [--dry-run] [--from-tier N] [--file release.json]
 #
-# Run it from the main checkout, on main, in a tmux pane: it takes a while and
-# reports as it goes. It reads release-order.txt (tier, module, tag) and
-# release-notes/<module>.md beside itself, and:
+# Run it in a tmux pane: it takes a while and reports as it goes. It works on
+# the main checkout of the repo it sits in, which must be on main. It reads the
+# tags to make from a JSON file, release.json beside itself by default:
+#
+#   { "module_root": "github.com/<owner>/<repo>",
+#     "releases": [ { "tier": 0, "module": "teacolor", "tag": "v0.1.1",
+#                     "notes": ["Markdown line", ...] }, ... ] }
+#
+# Other keys are ignored. notes, joined with newlines, is the GitHub release
+# body. To release again, edit the JSON, not this script. It:
 #
 #   1. pushes main to origin
 #   2. for each tier, from --from-tier (default 0):
@@ -28,18 +35,21 @@
 #
 # --dry-run prints what each step would do and changes nothing.
 #
-# Written for E-2440; to reuse it, update release-order.txt and
-# release-notes/ for the new tags.
+# gh authenticates from your keychain: the script unsets GH_TOKEN,
+# GITHUB_TOKEN and their enterprise forms, which gh would otherwise prefer.
 
 set -euo pipefail
 
-TL=github.com/mikeschinkel/go-tealeaves
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 POLL_SECONDS=15
 PROXY_TIMEOUT_SECONDS=1200
 
 dry_run=no
 from_tier=0
+file="${HERE}/release.json"
+
+# Use the gh login in the keychain, never a token from the environment
+unset GH_TOKEN GITHUB_TOKEN GH_ENTERPRISE_TOKEN GITHUB_ENTERPRISE_TOKEN
 
 say() {
     printf '\n\033[1m[%s] %s\033[0m\n' "$(date +%H:%M:%S)" "$*"
@@ -65,7 +75,7 @@ run() {
 }
 
 usage() {
-    sed -n '4,5p' "${BASH_SOURCE[0]}" | sed 's/^# //'
+    sed -n '5p' "${BASH_SOURCE[0]}" | sed 's/^# //'
     exit 2
 }
 
@@ -75,6 +85,11 @@ while (($# > 0)); do
     --from-tier)
         [[ $# -ge 2 && "$2" =~ ^[0-9]+$ ]] || usage
         from_tier=$2
+        shift
+        ;;
+    --file)
+        [[ $# -ge 2 ]] || usage
+        file=$2
         shift
         ;;
     *) usage ;;
@@ -100,18 +115,39 @@ branch="$(git symbolic-ref --short HEAD)"
 dirty="$(git status --porcelain --untracked-files=no -- . ':(exclude).endless')"
 [[ -z "${dirty}" ]] || die "the main checkout has uncommitted changes:" "${dirty}"
 
-# TIERS[i] holds "module tag" pairs for tier i, space-separated
+[[ -f "${file}" ]] || die "${file} does not exist."
+jq -e . "${file}" >/dev/null 2>&1 || die "${file} is not valid JSON."
+TL="$(jq -r '.module_root // empty' "${file}")"
+[[ -n "${TL}" ]] || die "${file} has no module_root."
+bad="$(jq -r '.releases // [] | to_entries[] | .value as $r
+    | select(($r.tier | type) != "number" or ($r.module | type) != "string"
+        or ($r.tag | type) != "string" or ($r.notes | type) != "array" or ($r.notes | length) == 0)
+    | "releases[\(.key)] (\($r.module // "no module"))"' "${file}")"
+[[ -z "${bad}" ]] || die "${file} has releases missing a numeric tier, a module, a tag or notes:" "${bad}"
+[[ "$(jq '.releases | length' "${file}")" -gt 0 ]] || die "${file} lists no releases."
+
+# again is the command that resumes this release
+again="${BASH_SOURCE[0]}"
+if [[ "${file}" != "${HERE}/release.json" ]]; then
+    again+=" --file ${file}"
+fi
+
+# NOTES holds each release's body, one file per module, written from the JSON
+NOTES="$(mktemp -d)"
+trap 'rm -rf "${NOTES}"' EXIT
+
+# TIERS[i] holds "module:tag" pairs for tier i, space-separated
 declare -a TIERS=()
 last_tier=0
-while read -r tier module tag _rest; do
-    [[ -z "${tier}" || "${tier}" == \#* ]] && continue
-    notes="${HERE}/release-notes/${module}.md"
-    [[ -f "${notes}" ]] || die "release notes for ${module} ${tag} are missing." "Write ${notes}"
+while IFS=$'\t' read -r tier module tag; do
+    mkdir -p "${NOTES}/$(dirname "${module}")"
+    jq -r --arg m "${module}" '.releases[] | select(.module == $m) | .notes | join("\n")' \
+        "${file}" >"${NOTES}/${module}.md"
     TIERS[tier]="${TIERS[tier]:-} ${module}:${tag}"
     if ((tier > last_tier)); then
         last_tier=${tier}
     fi
-done <"${HERE}/release-order.txt"
+done < <(jq -r '.releases[] | [.tier, .module, .tag] | @tsv' "${file}")
 # --from-tier one past the last tier skips to the final test of every module
 ((from_tier <= last_tier + 1)) || die "--from-tier ${from_tier} is past the last tier, ${last_tier}."
 
@@ -183,7 +219,7 @@ echo "  (the test.yml run this push starts fails until every tier is tagged; ste
 for ((tier = from_tier; tier <= last_tier; tier++)); do
     pairs="${TIERS[tier]:-}"
     [[ -n "${pairs}" ]] || continue
-    resume="${BASH_SOURCE[0]} --from-tier ${tier}"
+    resume="${again} --from-tier ${tier}"
     modules=""
     for pair in ${pairs}; do
         modules+=" ${pair%%:*}"
@@ -200,8 +236,11 @@ for ((tier = from_tier; tier <= last_tier; tier++)); do
             echo "  ${module}/${tag} already exists on origin; not recreating it"
             continue
         fi
+        if [[ "${dry_run}" == yes ]]; then
+            sed 's/^/      | /' "${NOTES}/${module}.md"
+        fi
         run gh release create "${module}/${tag}" --target "${SHA}" --latest=false \
-            --title "${module} ${tag}" --notes-file "${HERE}/release-notes/${module}.md" \
+            --title "${module} ${tag}" --notes-file "${NOTES}/${module}.md" \
             || die "gh could not create ${module}/${tag}." \
             "The tags before it in tier ${tier} exist; they are not recreated on resume:" "${resume}"
     done
@@ -226,6 +265,6 @@ for ((tier = from_tier; tier <= last_tier; tier++)); do
     done
 done
 
-test_on_actions "every module" "all" "${BASH_SOURCE[0]} --from-tier $((last_tier + 1))   # every tag exists; this reruns only the final test"
+test_on_actions "every module" "all" "${again} --from-tier $((last_tier + 1))   # every tag exists; this reruns only the final test"
 
-say "Released every tier of release-order.txt at ${SHA}"
+say "Released every tier of ${file} at ${SHA}"

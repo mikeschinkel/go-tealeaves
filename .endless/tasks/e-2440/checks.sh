@@ -173,11 +173,11 @@ dispatch_form() {
 # tier on Actions, releases each tag at the pushed commit with its notes, and
 # waits for the proxy; then tests every module (P26)
 release_dry_run() {
-    local out want sha
+    local out want sha got first
     bash -n "${ENDLESS_VERIFY_DIR}/release.sh" || fail "release.sh has a syntax error"
     out=$("${ENDLESS_VERIFY_DIR}/release.sh" --dry-run 2>&1) || { fail "release.sh --dry-run failed"$'\n'"${out}"; return; }
     sha=$(git -C "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")" rev-parse main)
-    want="$(grep -v '^#' "${ENDLESS_VERIFY_DIR}/release-order.txt" | awk 'NF {print $2" "$3}')"
+    want="$(jq -r '.releases[] | "\(.module) \(.tag)"' "${ENDLESS_VERIFY_DIR}/release.json")"
     # The order of the steps the dry run prints, reduced to one line each
     got=$(grep -Eo '\$ git push origin main|gh workflow run test.yml --ref main -f modules="[^"]*"|gh release create [^ ]+ --target [0-9a-f]+|proxy.golang.org/[^ ]+\.info' <<<"${out}")
     [[ "$(head -n 1 <<<"${got}")" == '$ git push origin main' ]] || fail "the dry run does not push main first"
@@ -185,8 +185,10 @@ release_dry_run() {
     while read -r module tag; do
         grep -q "gh release create ${module}/${tag} --target ${sha}" <<<"${got}" \
             || fail "the dry run does not release ${module}/${tag} at ${sha}"
-        grep -q -- "--notes-file ${ENDLESS_VERIFY_DIR}/release-notes/${module}.md" <<<"${out}" \
-            || fail "the dry run does not use release-notes/${module}.md for ${module}"
+        first=$(jq -r --arg m "${module}" '.releases[] | select(.module == $m) | .notes[0]' \
+            "${ENDLESS_VERIFY_DIR}/release.json")
+        grep -qF -- "| ${first}" <<<"${out}" \
+            || fail "the dry run does not show release.json's notes for ${module}"
         # A tier's tag comes after the test run that names its module, and before its proxy poll
         awk -v m="${module}" -v t="${tag}" '
             /gh workflow run/ && $0 ~ ("[\" ]" m "[\" ]") { tested = NR }
@@ -197,15 +199,18 @@ release_dry_run() {
     done <<<"${want}"
 }
 
-# release_notes: every proposed tag has non-empty notes that mark code with
-# backticks (P27)
+# release_notes: every release in release.json has a tier, a module holding a
+# go.mod, a tag, and notes that mark code with backticks (P27)
 release_notes() {
-    local module
-    for module in "${!PROPOSED[@]}"; do
-        local f="${ENDLESS_VERIFY_DIR}/release-notes/${module}.md"
-        [[ -s "${f}" ]] || { fail "release-notes/${module}.md is missing or empty"; continue; }
-        grep -q '`' "${f}" || fail "release-notes/${module}.md marks no code with backticks"
+    local f="${ENDLESS_VERIFY_DIR}/release.json" module bad
+    bad=$(jq -r '.releases[] | select((.tier | type) != "number" or (.tag | type) != "string"
+        or (.notes | type) != "array" or (.notes | length) == 0
+        or ((.notes | join("\n")) | contains("`") | not)) | .module' "${f}")
+    [[ -z "${bad}" ]] || fail "release.json entries lacking a tier, a tag or notes with backticks: ${bad}"
+    for module in $(jq -r '.releases[].module' "${f}"); do
+        [[ -f "${module}/go.mod" ]] || fail "release.json releases ${module}, which holds no go.mod"
     done
+    [[ "$(jq -r .module_root "${f}")" == "${TL}" ]] || fail "release.json's module_root is not ${TL}"
 }
 
 # go_version: every go.mod says go 1.27.0 with no toolchain line (baseline)

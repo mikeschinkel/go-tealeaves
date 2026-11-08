@@ -176,3 +176,8 @@ equals = ""
 [[check]]
 name = "every proposed tag has release notes that mark code with backticks (P27)"
 sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" release_notes"
+
+[[check]]
+name   = "no built tlcli binary is tracked, and go build's output there is ignored"
+sh     = "git ls-files cmd/tlcli/tlcli; git check-ignore -q cmd/tlcli/tlcli || echo not-ignored"
+equals = ""

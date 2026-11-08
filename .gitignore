@@ -1,5 +1,7 @@
 # Build artifacts
 bin/
+# go build in cmd/tlcli writes its binary there
+/cmd/tlcli/tlcli
 !site/bin/
 *.exe
 *.test

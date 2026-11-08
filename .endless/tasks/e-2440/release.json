@@ -1,0 +1,237 @@
+{
+  "_about": [
+    "Tags release.sh makes, tier by tier. A tier's modules require tags from the tiers before it,",
+    "so release.sh tags a tier only after the tiers before it are published.",
+    "Each entry: tier, module (its directory), tag, previous tag, why (patch or minor, and what",
+    "changed), and notes: the GitHub release body as Markdown lines, joined with newlines.",
+    "E-2440: no exported API changed in any module, so every tag is a patch."
+  ],
+  "module_root": "github.com/mikeschinkel/go-tealeaves",
+  "releases": [
+    {
+      "tier": 0,
+      "module": "teacolor",
+      "tag": "v0.1.1",
+      "previous": "v0.1.0",
+      "why": "patch: go 1.27.0; go.sum gains its /go.mod hashes",
+      "notes": [
+        "- Adds the `/go.mod` hashes its `go.sum` lacked, as `go mod tidy` now writes them.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 0,
+      "module": "teahilite",
+      "tag": "v0.1.1",
+      "previous": "v0.1.0",
+      "why": "patch: go 1.27.0",
+      "notes": [
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 0,
+      "module": "cmd/tlcli",
+      "tag": "v0.1.1",
+      "previous": "v0.1.0",
+      "why": "patch: module path becomes go-tealeaves/cmd/tlcli to match its tag prefix (v0.1.0 cannot be installed); go 1.27.0; x/tools v0.52.0; lint fixes",
+      "notes": [
+        "- Fixes `go install github.com/mikeschinkel/go-tealeaves/cmd/tlcli@latest`: the module path becomes `github.com/mikeschinkel/go-tealeaves/cmd/tlcli` to match its `cmd/tlcli/` tags. `v0.1.0` declared `github.com/mikeschinkel/go-tealeaves/tlcli`, so Go refused to install it.",
+        "- Raises `golang.org/x/tools` to `v0.52.0`, so `tlcli models` works under Go 1.27.",
+        "- Replaces the deprecated `parser.ParseDir` and `ast.Package` in `tlcli exports` with per-file parsing and `doc.NewFromFiles`; its output is unchanged.",
+        "- Reports a failed table write in `tlcli models` instead of ignoring it.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "tlcli is a development tool for this repo; it exports no API."
+      ]
+    },
+    {
+      "tier": 1,
+      "module": "teautils",
+      "tag": "v0.5.4",
+      "previous": "v0.5.3",
+      "why": "patch: go 1.27.0; requires go-dt v0.6.1, dtx v0.2.2, teacolor v0.1.1; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.5.3` required `teacolor v0.0.0`, which was ever published. It now requires `teacolor v0.1.1` and `go-dt/dtx v0.2.2` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teacrumbs",
+      "tag": "v0.2.3",
+      "previous": "v0.2.2",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.2.2` required `teautils v0.0.0`, which was ever published. It now requires `teautils v0.5.4` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teadiff",
+      "tag": "v0.1.3",
+      "previous": "v0.1.2",
+      "why": "patch: go 1.27.0; requires go-diffutils v0.1.0 and teautils v0.5.4, not unpublished v0.0.0; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.1.2` required `go-diffutils v0.0.0`, which was ever published. It now requires `go-diffutils v0.1.0` and `teautils v0.5.4` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teafields",
+      "tag": "v0.2.2",
+      "previous": "v0.2.1",
+      "why": "patch: go 1.27.0; requires go-dt v0.6.1 and teautils v0.5.4; no replace",
+      "notes": [
+        "- Fixes the build: `v0.2.1` required `go-dt v0.7.0` and `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against `go-dt v0.7.0` (`undefined: dt.ErrFileDoesNotExist`). It now requires `go-dt v0.6.1`, `go-dt/dtx v0.2.2` and `teautils v0.5.4`, which build together.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teagrid",
+      "tag": "v0.7.2",
+      "previous": "v0.7.1",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0); internal QF1012 lint fix in filter.go",
+      "notes": [
+        "- Fixes the build: `v0.7.1` required `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against the `go-dt` it resolves (`undefined: dt.ErrFileDoesNotExist`). It now requires `teautils v0.5.4`, `go-dt v0.6.1` and `go-dt/dtx v0.2.2`, which build together.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "- Writes filter values with `fmt.Fprint` instead of `WriteString(fmt.Sprint(...))`, a lint fix that changes no behavior.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teaguide",
+      "tag": "v0.1.3",
+      "previous": "v0.1.2",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.1.2` required `teautils v0.0.0`, which was ever published. It now requires `teautils v0.5.4` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teahelp",
+      "tag": "v0.2.4",
+      "previous": "v0.2.3",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4, not unpublished v0.0.0, and go-dt v0.6.1; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.2.3` required `teautils v0.0.0`, which was ever published. It now requires `teautils v0.5.4` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teamodal",
+      "tag": "v0.7.1",
+      "previous": "v0.7.0",
+      "why": "patch: go 1.27.0; requires go-dt v0.6.1 and teautils v0.5.4; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.7.0` required `teautils v0.0.0`, which was ever published. It now requires `teautils v0.5.4` and `go-dt v0.6.1` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teanotify",
+      "tag": "v0.5.4",
+      "previous": "v0.5.3",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)",
+      "notes": [
+        "- Fixes the build: `v0.5.3` required `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against the `go-dt` it resolves (`undefined: dt.ErrFileDoesNotExist`). It now requires `teautils v0.5.4`, `go-dt v0.6.1` and `go-dt/dtx v0.2.2`, which build together.",
+        "- Requires `go-colorful v1.4.0` and `go-runewidth v0.0.22`, matching the other components.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teastatus",
+      "tag": "v0.6.3",
+      "previous": "v0.6.2",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)",
+      "notes": [
+        "- Fixes the build: `v0.6.2` required `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against the `go-dt` it resolves (`undefined: dt.ErrFileDoesNotExist`). It now requires `teautils v0.5.4`, `go-dt v0.6.1` and `go-dt/dtx v0.2.2`, which build together.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 2,
+      "module": "teatext",
+      "tag": "v0.1.3",
+      "previous": "v0.1.2",
+      "why": "patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)",
+      "notes": [
+        "- Fixes the build: `v0.1.2` required `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against the `go-dt` it resolves (`undefined: dt.ErrFileDoesNotExist`). It now requires `teautils v0.5.4`, `go-dt v0.6.1` and `go-dt/dtx v0.2.2`, which build together.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 3,
+      "module": "tealayout",
+      "tag": "v0.2.2",
+      "previous": "v0.2.1",
+      "why": "patch: go 1.27.0; requires teacrumbs v0.2.3, not unpublished v0.0.0; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.2.1` required `teacrumbs v0.0.0`, which was ever published. It now requires `teacrumbs v0.2.3` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 3,
+      "module": "teatree",
+      "tag": "v0.7.2",
+      "previous": "v0.7.1",
+      "why": "patch: go 1.27.0; requires go-dt v0.6.1 and teafields v0.2.2; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.7.1` required `teafields v0.0.0`, which was ever published. It now requires `teafields v0.2.2`, `teautils v0.5.4` and `go-dt v0.6.1` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    },
+    {
+      "tier": 4,
+      "module": "teapane",
+      "tag": "v0.1.1",
+      "previous": "v0.1.0",
+      "why": "patch: go 1.27.0; requires tealayout v0.2.2, not unpublished v0.0.0; no replace",
+      "notes": [
+        "- Fixes `go get`: `v0.1.0` required `tealayout v0.0.0`, which was ever published. It now requires `tealayout v0.2.2` and carries no `replace` directive.",
+        "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
+        "",
+        "No exported API changed."
+      ]
+    }
+  ]
+}

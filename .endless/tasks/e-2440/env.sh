@@ -1,3 +1,4 @@
+# shellcheck shell=bash disable=SC2034  # sourced; its variables are used by setup.sh and checks.sh
 # ── DO NOT EDIT ─────────────────────────────────────────────────────
 # Part of E-2440's verify.toml suite. Edit it only if you ARE E-2440.
 #
@@ -28,8 +29,8 @@ export GONOSUMDB="${TL}"
 LINT="${SCRATCH}/bin/golangci-lint"
 TREE="${SCRATCH}/tree"
 
-# PROPOSED maps each module to the tag release-order.txt proposes for it
+# PROPOSED maps each module to the tag release.json proposes for it
 declare -A PROPOSED=()
-while read -r _tier module tag _rest; do
+while IFS=$'\t' read -r module tag; do
     PROPOSED[${module}]=${tag}
-done < <(grep -v '^#' "${ENDLESS_VERIFY_DIR}/release-order.txt" | grep -v '^$')
+done < <(jq -r '.releases[] | [.module, .tag] | @tsv' "${ENDLESS_VERIFY_DIR}/release.json")

@@ -9,7 +9,7 @@ source "${ENDLESS_VERIFY_DIR}/env.sh"
 
 mkdir -p "${SCRATCH}"
 
-# Requires name the tags in release-order.txt, which Mike makes after this
+# Requires name the tags in release.json, which Mike makes after this
 # lands. Until proxy.golang.org serves a tag, serve that module from a file
 # proxy zipped from this commit exactly as proxy.golang.org will zip the tag,
 # so go.sum is checked against the hash the real tag will have. A published
