@@ -123,7 +123,7 @@ verify = ".endless/tasks/e-2440/verify.toml"
 [[item]]
 id = "P26"
 kind = "deliverable"
-statement = ".endless/tasks/e-2440/release.sh, run in a tmux pane, pushes main, then for each tier of release-order.txt tests the tier's modules on GitHub Actions through test.yml's form, creates each tag and its GitHub release with gh, and polls until proxy.golang.org serves it; after the last tier it tests every module on Actions; on any failure it prints what failed, the failing log tail and how to resume (--from-tier), and stops; --dry-run prints the plan and changes nothing"
+statement = ".endless/tasks/e-2440/release.sh, run in a tmux pane, reads its tags, tiers and release notes from a JSON file (release.json beside it by default, --file to name another), unsets GH_TOKEN and GITHUB_TOKEN so gh uses the keychain login, pushes main, then for each tier tests the tier's modules on GitHub Actions through test.yml's form, creates each tag and its GitHub release with gh, and polls until proxy.golang.org serves it; after the last tier it tests every module on Actions; on any failure it prints what failed, the failing log tail and how to resume (--from-tier), and stops; --dry-run prints the plan and each release's notes and changes nothing"
 verify = ".endless/tasks/e-2440/verify.toml"
 
 [[item]]
