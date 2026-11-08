@@ -15,7 +15,10 @@
 # Other keys are ignored. notes, joined with newlines, is the GitHub release
 # body. To release again, edit the JSON, not this script. It:
 #
-#   1. pushes main to origin
+#   1. pushes main to origin behind an empty "[skip ci]" commit, so the push
+#      starts no workflow: until the last tier is tagged, test.yml would fail
+#      on modules requiring tags that don't exist yet, and deploy-docs.yml
+#      would publish the site ahead of the release
 #   2. for each tier, from --from-tier (default 0):
 #        a. runs test.yml on Actions for the tier's modules, through its
 #           workflow_dispatch form, and waits for it to pass. Tier N's
@@ -24,10 +27,7 @@
 #        b. creates each module's tag and GitHub release at the pushed commit
 #        c. polls until proxy.golang.org serves every tag in the tier
 #   3. runs test.yml on Actions for every module and waits for it to pass
-#
-# The test.yml run that pushing main starts fails until the last tier is
-# tagged, because the modules require tags that don't exist yet. That is
-# expected; step 3 is the run that has to pass.
+#   4. runs deploy-docs.yml and waits for it to pass
 #
 # Any failure stops the script with what failed, the failing log's tail, and
 # the --from-tier to resume from. A tag that already exists is not recreated,
@@ -207,14 +207,22 @@ test_on_actions() {
 
 # --- Release ---------------------------------------------------------------
 
-say "Pushing main to origin"
-run git push origin main
+say "Pushing main to origin, starting no workflow"
+run git fetch -q origin main
+if [[ "$(git rev-parse main)" == "$(git rev-parse origin/main)" ]]; then
+    echo "  origin/main is already main; nothing to push"
+else
+    # GitHub starts no push workflow when the pushed head's message says [skip ci]
+    if ! git log -1 --format=%s main | grep -qF '[skip ci]'; then
+        run git commit -q --allow-empty -m "Release the tags in $(basename "${file}") [skip ci]"
+    fi
+    run git push origin main
+fi
 SHA="$(git rev-parse main)"
 if [[ "${dry_run}" == no ]]; then
     [[ "$(git rev-parse origin/main)" == "${SHA}" ]] || die "origin/main is not ${SHA} after the push."
 fi
 echo "  releasing commit ${SHA}"
-echo "  (the test.yml run this push starts fails until every tier is tagged; step 3 is the one that must pass)"
 
 for ((tier = from_tier; tier <= last_tier; tier++)); do
     pairs="${TIERS[tier]:-}"
@@ -266,5 +274,25 @@ for ((tier = from_tier; tier <= last_tier; tier++)); do
 done
 
 test_on_actions "every module" "all" "${again} --from-tier $((last_tier + 1))   # every tag exists; this reruns only the final test"
+
+say "Deploying the docs site"
+if [[ "${dry_run}" == yes ]]; then
+    printf '  $ gh workflow run deploy-docs.yml --ref main\n'
+    printf '  $ gh run watch <run> --exit-status\n'
+else
+    out="$(gh workflow run deploy-docs.yml --ref main 2>&1)" || die "gh could not start deploy-docs.yml." "${out}" \
+        "Every tag is released; only the docs are left. Run it from the Actions tab."
+    id="$(grep -Eo 'actions/runs/[0-9]+' <<<"${out}" | grep -Eo '[0-9]+$' | tail -n 1 || true)"
+    if [[ -z "${id}" ]]; then
+        sleep 5
+        id="$(gh run list --workflow deploy-docs.yml --event workflow_dispatch --branch main \
+            --limit 1 --json databaseId --jq '.[0].databaseId')"
+    fi
+    url="$(gh run view "${id}" --json url --jq .url)"
+    echo "  run: ${url}"
+    gh run watch "${id}" --exit-status --interval "${POLL_SECONDS}" \
+        || die "deploy-docs.yml failed." "Run: ${url}" \
+        "Every tag is released; only the docs are left. Fix the site, then rerun it from the Actions tab."
+fi
 
 say "Released every tier of ${file} at ${SHA}"

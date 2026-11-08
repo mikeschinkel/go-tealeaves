@@ -182,6 +182,12 @@ release_dry_run() {
     got=$(grep -Eo '\$ git push origin main|gh workflow run test.yml --ref main -f modules="[^"]*"|gh release create [^ ]+ --target [0-9a-f]+|proxy.golang.org/[^ ]+\.info' <<<"${out}")
     [[ "$(head -n 1 <<<"${got}")" == '$ git push origin main' ]] || fail "the dry run does not push main first"
     [[ "$(tail -n 1 <<<"${got}")" == 'gh workflow run test.yml --ref main -f modules="all"' ]] || fail "the dry run does not end by testing every module"
+    # The push carries an empty [skip ci] commit, and the docs deploy comes last
+    grep -n -e 'git commit -q --allow-empty -m Release .*\[skip ci\]' -e '\$ git push origin main' \
+        -e 'gh workflow run' <<<"${out}" | head -n 2 | grep -q 'skip ci' \
+        || fail "the dry run does not commit [skip ci] before pushing main"
+    [[ "$(grep -E 'gh workflow run' <<<"${out}" | tail -n 1)" == *"gh workflow run deploy-docs.yml --ref main" ]] \
+        || fail "the dry run does not deploy the docs last"
     while read -r module tag; do
         grep -q "gh release create ${module}/${tag} --target ${sha}" <<<"${got}" \
             || fail "the dry run does not release ${module}/${tag} at ${sha}"
