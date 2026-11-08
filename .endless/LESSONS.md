@@ -92,3 +92,7 @@ While reconciling E-2440 (go-tealeaves), I had copied Endless's .endless/tasks/_
 ### [2026-11-07] Review what I write before handing it over; don't ask Mike to skim it
 On E-2440 (go-tealeaves) I wrote release notes for 17 module tags and asked Mike to skim them before releasing. Mike said he assumed I would do that review: the work is too complex for him to take in without the context I have, and building that context would take time he wants to avoid. So I check every claim in content I generate (here, each note against the git history and the published versions) and report what I verified, instead of handing the review to him.
 - **Project**: go-tealeaves
+
+### [2026-11-07] Search existing tasks before proposing new ones
+On E-2440 (go-tealeaves), when Mike asked about splitting the task into archetype tasks, I proposed four tasks without first searching for existing ones. Mike asked whether I had searched endless and gomion first. I hadn't, and a search found that most of the ground was already covered: go-tealeaves E-2468 and E-2478, gomion E-2347/E-2212/E-2434, endless E-2445 and E-2326, and go-dt E-2499. Before proposing a new task, search with endless task search --all --plan in this project and in the related ones (endless and gomion for tooling and process, go-dt for go-pkgs archetypes), and build the proposal around what already exists.
+- **Project**: go-tealeaves
