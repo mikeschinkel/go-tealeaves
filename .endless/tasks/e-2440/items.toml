@@ -131,3 +131,9 @@ id = "P27"
 kind = "deliverable"
 statement = "release.json gives every proposed tag release notes in active voice with backticks for code, each claim checked against the git history and against what go get and go build do at the previous tag"
 verify = ".endless/tasks/e-2440/verify.toml"
+
+[[item]]
+id = "P28"
+kind = "deliverable"
+statement = "cmd/tlcli's built binary (cmd/tlcli/tlcli), committed by mistake in E-2440, is untracked and gitignored"
+verify = ".endless/tasks/e-2440/verify.toml"
