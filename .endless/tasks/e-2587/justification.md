@@ -1,0 +1,1 @@
+What the command does and what it's called are both open, and Mike doesn't want to assume the verb "release". The scope (Tea Leaves only, or shaped for gomion to take over) has to be drawn out with him before anything can be planned.
