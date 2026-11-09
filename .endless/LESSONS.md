@@ -96,3 +96,7 @@ On E-2440 (go-tealeaves) I wrote release notes for 17 module tags and asked Mike
 ### [2026-11-07] Search existing tasks before proposing new ones
 On E-2440 (go-tealeaves), when Mike asked about splitting the task into archetype tasks, I proposed four tasks without first searching for existing ones. Mike asked whether I had searched endless and gomion first. I hadn't, and a search found that most of the ground was already covered: go-tealeaves E-2468 and E-2478, gomion E-2347/E-2212/E-2434, endless E-2445 and E-2326, and go-dt E-2499. Before proposing a new task, search with endless task search --all --plan in this project and in the related ones (endless and gomion for tooling and process, go-dt for go-pkgs archetypes), and build the proposal around what already exists.
 - **Project**: go-tealeaves
+
+### [2026-11-09] Don't fix a proposed command's verb before it's designed
+While proposing a follow-up task for a tlcli command that would take over E-2440's release.sh, I named it `tlcli release`. Mike had me file it as a brainstorm instead, because 'release' as the verb, or the set of verbs, is not a foregone conclusion. When proposing a new CLI command whose shape isn't settled, describe what it would do and leave the name and verbs open, or file it as a brainstorm.
+- **Project**: go-tealeaves
