@@ -1,3 +1,7 @@
+# How to work this brainstorm
+
+Ask Mike these questions in prose in the chat, with the options, pros and cons and your recommendation as written here. Don't use the AskUserQuestion tool.
+
 # Open questions
 
 Terms used below:
