@@ -1,0 +1,1 @@
+teadiff/types.go holds CondensedBlock, a copy of gomion gomtui's type of the same name. go-diffutils is getting the shared type as ChangeBlockSummary, plus SummarizeChangeBlocks to build it from a DiffContent. teadiff already requires go-diffutils.
