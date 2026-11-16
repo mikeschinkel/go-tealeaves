@@ -1,0 +1,1 @@
+Decided with Mike on 2026-11-16: go-diffutils has no per-file wrapper, so teadiff keeps FileDiff (Path, Status, Blocks) and FileStatus as its render input; only the block type moves. RenderFileDiffs and DiffRenderer keep their shape. Requires a go-diffutils release that contains ChangeBlockSummary.
