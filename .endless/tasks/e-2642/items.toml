@@ -5,17 +5,17 @@
 [[item]]
 id = "P1"
 kind = "deliverable"
-statement = "tealayout exports Spec[K], Resolve, Render, NextFocus and PrevFocus, generic over an owner-defined comparable pane key"
+statement = "tealayout exports Layout[K], Resolve, Render, NextFocus and PrevFocus, generic over an owner-defined comparable pane key"
 
 [[item]]
 id = "P2"
 kind = "deliverable"
-statement = "Spec is a value with no pointer fields, built with value-returning With methods"
+statement = "Layout[K] is a value with no pointer fields, built with value-returning With methods"
 
 [[item]]
 id = "P3"
 kind = "deliverable"
-statement = "Resolve returns each visible pane's content rectangle from a Spec, a size and the owner's SizeHinter values, without changing anything"
+statement = "Resolve returns each visible pane's content rectangle from a Layout, a size and the owner's SizeHinter values, without changing anything"
 
 [[item]]
 id = "P4"
@@ -40,12 +40,12 @@ statement = "The solver functions in resolve.go keep their behaviour, and their 
 [[item]]
 id = "P8"
 kind = "deliverable"
-statement = "Element, NewElement, SetSizer, Focusable, Styler, ContentProvider, Pane, Layout, PaneLayout, FocusManager, VisibilityRotator and MarkDirty are gone from tealayout"
+statement = "Element, NewElement, SetSizer, Focusable, Styler, ContentProvider, Pane, PaneLayout, FocusManager, VisibilityRotator and MarkDirty are gone from tealayout, and the name Layout now means the value Layout[K]"
 
 [[item]]
 id = "P9"
 kind = "deliverable"
-statement = "TreeContentLayout and MultiPaneLayout are functions returning a Spec, and StackLayoutModel is a value type with only value receivers"
+statement = "TreeContentLayout and MultiPaneLayout are functions returning a Layout, and StackLayoutModel is a value type with only value receivers"
 
 [[item]]
 id = "P10"
@@ -60,7 +60,7 @@ statement = "teapane's PlainPane and StyledPane are value types with WithSize an
 [[item]]
 id = "P12"
 kind = "deliverable"
-statement = "doc.go and the tealayout and site examples show the owner pattern: layoutSpec from model fields, relayout at the end of Update, Render in View"
+statement = "doc.go and the tealayout and site examples show the owner pattern: a layout() method built from model fields, relayout at the end of Update, Render in View"
 
 [[item]]
 id = "P13"
