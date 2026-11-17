@@ -98,3 +98,8 @@ statement = "Alignment measures content by ANSI-aware display width rather than 
 id = "P19"
 kind = "deliverable"
 statement = "The tracked multipane example binary, built from the removed API, is deleted"
+
+[[item]]
+id = "P20"
+kind = "deliverable"
+statement = "The layout-engine page's optional-pane example collapses as described (Percent(25) beside Percent(75), not Flex(1)), and tlcli audit examples reports 0 issues"
