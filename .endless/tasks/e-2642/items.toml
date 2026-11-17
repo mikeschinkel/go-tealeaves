@@ -93,3 +93,8 @@ verify = "grep -rn 'func(w, h' teapane finds no content-callback parameter or fi
 id = "P18"
 kind = "deliverable"
 statement = "Alignment measures content by ANSI-aware display width rather than byte length"
+
+[[item]]
+id = "P19"
+kind = "deliverable"
+statement = "The tracked multipane example binary, built from the removed API, is deleted"
