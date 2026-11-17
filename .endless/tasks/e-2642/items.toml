@@ -82,3 +82,9 @@ statement = "Does not migrate gomion to the new API"
 id = "P16"
 kind = "exclusion"
 statement = "Does not keep deprecated aliases for the removed types or methods"
+
+[[item]]
+id = "P17"
+kind = "deliverable"
+statement = "teapane's ScrollPane is a value type holding only its scroll offset and line count, and no teapane type takes a content callback; the owner renders content and passes the string"
+verify = "grep -rn 'func(w, h' teapane finds no content-callback parameter or field, and ScrollPane has only value receivers"
