@@ -3,6 +3,12 @@
 #   endless task update E-2468 --items-file <copy>
 
 [[item]]
+id = "P10"
+kind = "deliverable"
+statement = ".endless/tasks/e-2468/release.sh checks each of teacolor, teautils, teacrumbs, teafields and tealayout at origin's main in dependency order with GOWORK=off tidy -diff and build, asks once to confirm, pushes teacolor/v0.1.1, teautils/v0.5.4, teacrumbs/v0.2.3, teafields/v0.2.2 and tealayout/v0.2.2, skips tags that exist, and stops at the first failure"
+verify = "read the script; shellcheck is clean; a rerun after all five exist pushes nothing"
+
+[[item]]
 id = "P1"
 kind = "deliverable"
 statement = "origin has the tags teacolor/v0.1.1, teautils/v0.5.4, teacrumbs/v0.2.3, teafields/v0.2.2 and tealayout/v0.2.2, each on a main commit"
@@ -11,7 +17,7 @@ verify = "git ls-remote --tags origin lists all five"
 [[item]]
 id = "P2"
 kind = "deliverable"
-statement = "Every publishable tea* module and cmd/tlcli passes go mod tidy -diff with GOWORK=off on main"
+statement = "Every publishable tea* module and cmd/tlcli passes go mod tidy -diff with GOWORK=off"
 verify = "for each tea* dir and cmd/tlcli: (cd $d && GOWORK=off go mod tidy -diff)"
 
 [[item]]
@@ -51,4 +57,4 @@ statement = "Does not make a root tag or any GitHub release; E-2642 makes root v
 [[item]]
 id = "P9"
 kind = "exclusion"
-statement = "Does not add a Release workflow; E-2478 does"
+statement = "Does not add a Release workflow or a tag-only mode to just release"
