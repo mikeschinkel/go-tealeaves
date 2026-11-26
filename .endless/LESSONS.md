@@ -100,3 +100,7 @@ On E-2440 (go-tealeaves), when Mike asked about splitting the task into archetyp
 ### [2026-11-09] Don't fix a proposed command's verb before it's designed
 While proposing a follow-up task for a tlcli command that would take over E-2440's release.sh, I named it `tlcli release`. Mike had me file it as a brainstorm instead, because 'release' as the verb, or the set of verbs, is not a foregone conclusion. When proposing a new CLI command whose shape isn't settled, describe what it would do and leave the name and verbs open, or file it as a brainstorm.
 - **Project**: go-tealeaves
+
+### [2026-11-26] Waiting on another task is not a cost to avoid
+On E-2642, verify failed because go.mod files required sibling versions that were never tagged. I recommended rewriting the requires on the task branch to dodge the dependency, and listed 'this task waits on another one' (E-2468, Release workflow publishing) as a major downside of publishing the tags properly. Mike objected: he has never made 'a task must not wait on another task' a requirement. When the clean fix belongs to another task, recommend it and record the dependency; don't weigh the wait heavily or work around it on the branch.
+- **Project**: go-tealeaves
