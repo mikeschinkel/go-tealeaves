@@ -104,3 +104,7 @@ While proposing a follow-up task for a tlcli command that would take over E-2440
 ### [2026-11-26] Waiting on another task is not a cost to avoid
 On E-2642, verify failed because go.mod files required sibling versions that were never tagged. I recommended rewriting the requires on the task branch to dodge the dependency, and listed 'this task waits on another one' (E-2468, Release workflow publishing) as a major downside of publishing the tags properly. Mike objected: he has never made 'a task must not wait on another task' a requirement. When the clean fix belongs to another task, recommend it and record the dependency; don't weigh the wait heavily or work around it on the branch.
 - **Project**: go-tealeaves
+
+### [2026-11-26] Don't accept a known-broken state to save a wait
+On E-2642, after Mike said a task waiting on another task is fine, I still proposed landing with tealayout unable to compile without go.work (it requires teacrumbs' WithSize rename, unreleased), calling it a 'remaining gap'. Mike pointed out that this is the same over-weighting of avoiding blockage. If correct code needs a sibling release first, order the work so the release happens first, even if that adds blocking or a split.
+- **Project**: go-tealeaves
