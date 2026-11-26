@@ -1,0 +1,7 @@
+E-2440 removed every replace from the publishable modules and fixed cmd/tlcli's module path; on main, every tea* module and cmd/tlcli now declares its directory's path and has no replace. What still fails is `go mod tidy` without go.work: main requires teacolor v0.1.1, teautils v0.5.4, teacrumbs v0.2.3, teafields v0.2.2 and tealayout v0.2.2, and none of those tags exist. Each is the next patch after that module's latest tag; the changes since are the Go 1.27 raise and requires, with no exported name removed.
+
+Mike chose (2026-11-26) to tag those versions by hand: the rule that tags come from the Release workflow is for the normal case, where the workflow also makes the GitHub release; here it is cleanup and no named release is wanted.
+
+The root tags v0.1.0-v0.5.2 were made when the root had only a go.work, so Go reads them as versions of a module with no packages. Mike chose to add a root module (option D): the root holds files that need versions (justfile, LICENSE, README.md), and a root version names a set of compatible module versions, so "tealeaves v2.0.0" can say teafoo v1.2.3 works with teabar v2.1.4. A module with no packages loses its requires to `go mod tidy`, so the root package blank-imports one package per tea* module. go-dt's Release workflow already offers a "root" module, so the generated workflow can release it.
+
+test/main_test.go sits outside every nested module and does not compile; a root go.mod would make `go test ./...` and `go vet ./...` at the root fail on it.
