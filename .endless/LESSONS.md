@@ -108,3 +108,7 @@ On E-2642, verify failed because go.mod files required sibling versions that wer
 ### [2026-11-26] Don't accept a known-broken state to save a wait
 On E-2642, after Mike said a task waiting on another task is fine, I still proposed landing with tealayout unable to compile without go.work (it requires teacrumbs' WithSize rename, unreleased), calling it a 'remaining gap'. Mike pointed out that this is the same over-weighting of avoiding blockage. If correct code needs a sibling release first, order the work so the release happens first, even if that adds blocking or a split.
 - **Project**: go-tealeaves
+
+### [2026-11-26] The hand-tagging rule is a guideline with a reason
+While planning E-2468 (go-tealeaves sibling versions required but never tagged), I ruled out tagging teacolor v0.1.1 etc. by hand because the go-pkgs CLAUDE.md says tags come from the Release workflow. Mike: that is a guideline for the normal case, and its reason is that the workflow also creates the GitHub release. When cleaning up existing disarray, and no named release is wanted, tagging by hand is fine. Weigh a guideline by its reason, not its wording.
+- **Project**: go-tealeaves
