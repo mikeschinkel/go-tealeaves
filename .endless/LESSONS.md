@@ -112,3 +112,7 @@ On E-2642, after Mike said a task waiting on another task is fine, I still propo
 ### [2026-11-26] The hand-tagging rule is a guideline with a reason
 While planning E-2468 (go-tealeaves sibling versions required but never tagged), I ruled out tagging teacolor v0.1.1 etc. by hand because the go-pkgs CLAUDE.md says tags come from the Release workflow. Mike: that is a guideline for the normal case, and its reason is that the workflow also creates the GitHub release. When cleaning up existing disarray, and no named release is wanted, tagging by hand is fine. Weigh a guideline by its reason, not its wording.
 - **Project**: go-tealeaves
+
+### [2026-11-26] Keep tagging and releasing bundled in the release recipe
+Planning E-2468 (hand-tagging five go-tealeaves module versions as cleanup), I recommended adding a --tag-only flag to the general 'just release' recipe so the one-off cleanup could reuse it. Mike rejected it: a tag-only mode decouples tagging from releasing, which defeats the point of having the recipe and workflow bundle them. Keep cleanup-only hand-tagging in a one-off task script, not in the general release path.
+- **Project**: go-tealeaves
