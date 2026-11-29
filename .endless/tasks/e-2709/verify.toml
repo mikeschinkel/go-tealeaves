@@ -1,0 +1,72 @@
+# E-2709 makes teatext build without cgo or X11 headers by moving its
+# clipboard to Bubble Tea's OSC 52 commands, and makes the teatest golden
+# tests independent of TERM by pinning it in a TestMain.
+#
+# Checks run at the worktree root with GOWORK=off, as CI runs them. teatree
+# requires teafields v0.2.2, which E-2440's tier 2 release publishes after
+# this lands, so its TERM check builds against a throwaway go.work instead.
+
+schema = 1
+task   = "E-2709"
+
+[env]
+GOWORK = "off"
+
+# Fail fast: the native tests of each changed module (P13-P16, P6, P7)
+[[check]]
+name   = "teatext unit tests, clipboard included (P13-P16)"
+runner = "gotest"
+dir    = "teatext"
+paths  = ["./..."]
+
+[[check]]
+name   = "teamodal tests, golden renders included (P6)"
+runner = "gotest"
+dir    = "teamodal"
+paths  = ["./..."]
+
+[[check]]
+name   = "teafields tests, golden renders included (P7)"
+runner = "gotest"
+dir    = "teafields"
+paths  = ["./..."]
+
+[[check]]
+name   = "no go.mod requires golang.design/x/clipboard (P1)"
+sh     = "grep -rl --include=go.mod --include=go.sum golang.design . || true"
+equals = ""
+
+[[check]]
+name = "teatext vets for Linux and passes go test -race with CGO_ENABLED=0 (P2, P9)"
+sh   = "cd teatext && CGO_ENABLED=0 GOOS=linux go vet ./... && CGO_ENABLED=0 go test -count=1 ./... && go test -race -count=1 ./..."
+
+[[check]]
+name = "teamodal and teafields pass under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P6, P7)"
+sh   = "for m in teamodal teafields; do for t in dumb xterm-256color tmux-256color ''; do (cd $m && TERM=$t go test -count=1 ./...) || exit 1; done; done"
+
+[[check]]
+name = "teatree passes under every TERM, built against the local teafields (P5, P7)"
+sh   = "r=$PWD && w=$(mktemp -d) && (cd $w && go work init $r/teatree $r/teafields) && cd teatree && for t in dumb xterm-256color tmux-256color ''; do TERM=$t GOWORK=$w/go.work go test -count=1 ./... || exit 1; done"
+
+[[check]]
+name = "teafields' and teatree's goldens are unchanged from main (P7)"
+sh   = "git diff --stat main -- teafields/testdata teatree/testdata"
+equals = ""
+
+[[check]]
+name = "teatext's exported declarations are unchanged from main (P3)"
+sh   = "d=$(mktemp -d) && git archive main teatext | tar -x -C $d && api() { (cd $1 && go doc -all . | grep -E '^(func|type|const|var) |^\t[A-Z]'); } && diff <(api $d/teatext) <(api teatext)"
+
+[[check]]
+name     = "teatext's package doc names OSC 52 and the in-app fallback (P4)"
+sh       = "cd teatext && go doc . 2>&1"
+contains = "OSC 52"
+
+[[check]]
+name     = "release.json's teatext notes describe the OSC 52 clipboard (P8)"
+sh       = "python3 -c \"import json;r=[r for r in json.load(open('.endless/tasks/e-2440/release.json'))['releases'] if r['module']=='teatext'][0];print('\\n'.join(r['notes']))\""
+contains = "OSC 52"
+
+[[check]]
+name = "every changed module lints clean with golangci-lint v2.15.0 (P9)"
+sh   = "for m in teatext teamodal teafields teatext/examples site/examples; do (cd $m && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... --timeout=5m) || exit 1; done"
