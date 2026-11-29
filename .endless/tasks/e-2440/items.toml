@@ -137,3 +137,9 @@ id = "P28"
 kind = "deliverable"
 statement = "cmd/tlcli's built binary (cmd/tlcli/tlcli), committed by mistake in E-2440, is untracked and gitignored"
 verify = ".endless/tasks/e-2440/verify.toml"
+
+[[item]]
+id = "P29"
+kind = "deliverable"
+statement = "test.yml sets GOPRIVATE to github.com/mikeschinkel/go-tealeaves, so Actions fetches this repo's modules from GitHub and checks them against go.sum alone"
+verify = "verify.toml: test.yml fetches this repo's modules from GitHub (P29)"
