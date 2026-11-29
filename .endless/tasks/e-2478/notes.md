@@ -3,7 +3,13 @@ E-2440 precedes this task. It added a `workflow_dispatch` form to the
 hand-written `.github/workflows/test.yml` (a `module` dropdown and a `modules`
 text field) so its `release.sh` could test each release tier on Actions. The
 generated test.yml this task commits drops that form, and nothing needs it
-once the generated `release.yml` exists, so let it go. Every go.mod is now
+once the generated `release.yml` exists, so let it go.
+Superseded 2026-11-29: gomion E-2347 (Mike's answer to its Q5) has the
+generated test.yml take a `modules` input of its own and the generated
+release.yml's gate require a passing run that included the module released.
+So the generated test.yml replaces E-2440's form with that input rather than
+dropping it, and this task should adopt the workflows only after E-2347
+changes the generator. Every go.mod is now
 tidy with `GOWORK=off`, and the publishable modules carry no `replace`, so
 `gomion repo setup` should no longer fail tidying them as it did in E-2454's
 dry run.
