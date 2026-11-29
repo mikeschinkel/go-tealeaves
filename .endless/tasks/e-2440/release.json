@@ -189,6 +189,7 @@
       "why": "patch: go 1.27.0; requires teautils v0.5.4 (was v0.2.0) and go-dt v0.6.1 (was v0.5.0)",
       "notes": [
         "- Fixes the build: `v0.1.2` required `teautils v0.2.0`, which pulls in `go-dt/dtx v0.2.1`, and `dtx v0.2.1` does not compile against the `go-dt` it resolves (`undefined: dt.ErrFileDoesNotExist`). It now requires `teautils v0.5.4`, `go-dt v0.6.1` and `go-dt/dtx v0.2.2`, which build together.",
+        "- Copies and pastes through the terminal (OSC 52) instead of `golang.design/x/clipboard`, so it builds without cgo or X11 headers, including with `CGO_ENABLED=0` and on Linux, and works over SSH. Copying to the system clipboard needs a terminal that supports OSC 52, and the in-app copy still works when it does not. The paste key asks the terminal for the clipboard and inserts the in-app copy when the terminal does not answer within 250ms or the clipboard is empty, so a host must pass the messages that follow (`tea.ClipboardMsg` and the timeout) on to `Update`, as it does other messages.",
         "- Raises the `go` directive to `go 1.27.0`, so building it needs Go 1.27 or later.",
         "",
         "No exported API changed."

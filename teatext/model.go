@@ -18,8 +18,14 @@ type TextSnipModel struct {
 	selection    Selection
 	selectionKey SelectionKeyMap
 
-	// Internal clipboard fallback (used when system clipboard unavailable)
+	// In-app copy: set by Copy and Cut, and pasted when the terminal does
+	// not answer an OSC 52 clipboard read
 	internalClip string
+
+	// pendingPaste is the id of the Paste waiting for the clipboard, or 0.
+	// pasteSeq numbers each Paste.
+	pendingPaste int
+	pasteSeq     int
 
 	// Single-line mode (prevents newlines, used for single-line inputs)
 	singleLine bool
@@ -136,6 +142,18 @@ func (m TextSnipModel) Update(msg tea.Msg) (TextSnipModel, tea.Cmd) {
 	var cmd tea.Cmd
 	var cmds []tea.Cmd
 
+	switch msg := msg.(type) {
+	case tea.ClipboardMsg:
+		if m.isPastePending() {
+			m = m.handleClipboardMsg(msg)
+			return m, nil
+		}
+		// No paste pending: pass the message on unchanged
+	case pasteTimeoutMsg:
+		m = m.handlePasteTimeout(msg)
+		return m, nil
+	}
+
 	keyMsg, isKey := msg.(tea.KeyPressMsg)
 	if !isKey {
 		// Not a key message - pass to textarea
@@ -150,8 +168,9 @@ func (m TextSnipModel) Update(msg tea.Msg) (TextSnipModel, tea.Cmd) {
 		return m, nil
 
 	case key.Matches(keyMsg, m.selectionKey.Copy):
+		copied := m.HasSelection()
 		m = m.Copy()
-		return m, nil
+		return m, m.systemClipboardCmd(copied)
 
 	case key.Matches(keyMsg, m.selectionKey.Cut):
 		m.log("Cut key matched",
@@ -159,12 +178,13 @@ func (m TextSnipModel) Update(msg tea.Msg) (TextSnipModel, tea.Cmd) {
 			"hasSelection", m.HasSelection(),
 			"selection", m.selection,
 		)
+		copied := m.HasSelection()
 		m = m.Cut()
 		m.log("Cut completed",
 			"hasSelection", m.HasSelection(),
 			"value_len", len(m.Value()),
 		)
-		return m, nil
+		return m, m.systemClipboardCmd(copied)
 
 	case key.Matches(keyMsg, m.selectionKey.Paste):
 		m, cmd = m.Paste()
