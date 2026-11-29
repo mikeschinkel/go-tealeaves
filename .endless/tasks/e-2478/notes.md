@@ -7,3 +7,8 @@ once the generated `release.yml` exists, so let it go. Every go.mod is now
 tidy with `GOWORK=off`, and the publishable modules carry no `replace`, so
 `gomion repo setup` should no longer fail tidying them as it did in E-2454's
 dry run.
+
+
+
+2026-11-29, Node.js 20 deprecation warning:
+go-tealeaves' Actions runs now show "Node.js 20 is deprecated ... actions/checkout@v4, actions/setup-go@v5 ... forced to run on Node.js 24". It is a warning only. go-tealeaves' hand-written workflows pin `actions/checkout@v4` and `actions/setup-go@v5`; gomion's generator (`gompkg`'s repo setup workflows, since E-2454) writes `actions/checkout@v7` and `actions/setup-go@v7`, so adopting the generated workflows clears it here. The other go-pkgs repos still pin `@v4`/`@v5` (bubble-table pins `setup-go@v4`) and show the same warning; only go-diffutils and go-gitutil use the generated `@v7` pins. No task covers those other repos yet.
