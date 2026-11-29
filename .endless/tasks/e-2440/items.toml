@@ -143,3 +143,9 @@ id = "P29"
 kind = "deliverable"
 statement = "test.yml sets GOPRIVATE to github.com/mikeschinkel/go-tealeaves, so Actions fetches this repo's modules from GitHub and checks them against go.sum alone"
 verify = "verify.toml: test.yml fetches this repo's modules from GitHub (P29)"
+
+[[item]]
+id = "P30"
+kind = "deliverable"
+statement = "release.sh waits on proxy.golang.org between no tiers; after testing every module and deploying the docs it asks the proxy for every tag and warns, without failing, about any it does not serve yet"
+verify = "verify.toml: release.sh --dry-run ... asks the proxy only at the end (P26, P30)"
