@@ -173,10 +173,23 @@ dispatch_form() {
 # tier on Actions, releases each tag at the pushed commit with its notes, and
 # waits for the proxy; then tests every module (P26)
 release_dry_run() {
-    local out want sha got first
+    local out want sha got first repo clone
     bash -n "${ENDLESS_VERIFY_DIR}/release.sh" || fail "release.sh has a syntax error"
-    out=$("${ENDLESS_VERIFY_DIR}/release.sh" --dry-run 2>&1) || { fail "release.sh --dry-run failed"$'\n'"${out}"; return; }
-    sha=$(git -C "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")" rev-parse main)
+    # release.sh runs from the main checkout and refuses one with uncommitted
+    # work. A dry run only reads refs, so run it in a clone of the main
+    # repository with the same main and origin/main, holding this commit's
+    # release.sh and release.json: the check then tests the script, not
+    # whatever is in progress in the main checkout.
+    repo="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+    clone="${SCRATCH}/release-clone"
+    rm -rf "${clone}"
+    git clone -q --shared --branch main "${repo}" "${clone}" || { fail "cannot clone ${repo}"; return; }
+    git -C "${clone}" remote set-url origin "$(git -C "${repo}" remote get-url origin)"
+    git -C "${clone}" update-ref refs/remotes/origin/main "$(git -C "${repo}" rev-parse origin/main)"
+    mkdir -p "${clone}/.endless/tasks/e-2440"
+    cp "${ENDLESS_VERIFY_DIR}/release.sh" "${ENDLESS_VERIFY_DIR}/release.json" "${clone}/.endless/tasks/e-2440/"
+    out=$("${clone}/.endless/tasks/e-2440/release.sh" --dry-run 2>&1) || { fail "release.sh --dry-run failed"$'\n'"${out}"; return; }
+    sha=$(git -C "${clone}" rev-parse main)
     want="$(jq -r '.releases[] | "\(.module) \(.tag)"' "${ENDLESS_VERIFY_DIR}/release.json")"
     # The order of the steps the dry run prints, reduced to one line each
     got=$(grep -Eo '\$ git push origin main|gh workflow run test.yml --ref main -f modules="[^"]*"|gh release create [^ ]+ --target [0-9a-f]+|proxy.golang.org/[^ ]+\.info' <<<"${out}")
