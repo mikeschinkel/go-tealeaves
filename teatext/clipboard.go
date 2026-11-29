@@ -2,27 +2,26 @@ package teatext
 
 import (
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"golang.design/x/clipboard"
 )
 
-var clipboardInitialized bool
+// pasteTimeout bounds how long Paste waits for the terminal to answer an
+// OSC 52 clipboard read before it falls back to the in-app copy. Many
+// terminals refuse OSC 52 reads and never answer, so this path is common.
+const pasteTimeout = 250 * time.Millisecond
 
-// initClipboard initializes the system clipboard (must be called once)
-func initClipboard() bool {
-	if clipboardInitialized {
-		return true
-	}
-
-	err := clipboard.Init()
-	if err == nil {
-		clipboardInitialized = true
-	}
-	return clipboardInitialized
+// pasteTimeoutMsg ends the wait for the clipboard read that Paste requested.
+// Its id names that request, so the timeout of an earlier paste cannot end a
+// later one.
+type pasteTimeoutMsg struct {
+	id int
 }
 
-// Copy copies the selected text to the clipboard
+// Copy copies the selected text to the in-app copy. Update, which handles
+// the Copy key, also returns tea.SetClipboard so the terminal can set the
+// system clipboard through OSC 52.
 func (m TextSnipModel) Copy() TextSnipModel {
 	if !m.HasSelection() {
 		return m
@@ -33,7 +32,9 @@ func (m TextSnipModel) Copy() TextSnipModel {
 	return m
 }
 
-// Cut copies the selected text to clipboard and deletes it
+// Cut copies the selected text to the in-app copy and deletes it. Update,
+// which handles the Cut key, also returns tea.SetClipboard so the terminal
+// can set the system clipboard through OSC 52.
 func (m TextSnipModel) Cut() TextSnipModel {
 	if !m.HasSelection() {
 		m.log("Cut: no selection, returning early")
@@ -58,23 +59,76 @@ func (m TextSnipModel) Cut() TextSnipModel {
 	return m
 }
 
-// Paste inserts text from clipboard, replacing any selection
+// Paste asks the terminal for the system clipboard through OSC 52 and
+// returns the command that reads it. Update inserts the content of the
+// tea.ClipboardMsg that answers, replacing any selection. When the answer is
+// empty, or does not arrive within pasteTimeout, Update inserts the in-app
+// copy instead.
 func (m TextSnipModel) Paste() (TextSnipModel, tea.Cmd) {
-	text := m.readFromClipboard()
-	if text == "" {
-		return m, nil
-	}
+	m.pasteSeq++
+	m.pendingPaste = m.pasteSeq
+	id := m.pendingPaste
+	return m, tea.Batch(
+		tea.ReadClipboard,
+		tea.Tick(pasteTimeout, func(time.Time) tea.Msg {
+			return pasteTimeoutMsg{id: id}
+		}),
+	)
+}
 
-	// Delete selection first if present
+// isPastePending reports whether a Paste is waiting for the clipboard.
+func (m TextSnipModel) isPastePending() bool {
+	return m.pendingPaste != 0
+}
+
+// handleClipboardMsg inserts the clipboard content that answers a pending
+// Paste, or the in-app copy when the content is empty.
+func (m TextSnipModel) handleClipboardMsg(msg tea.ClipboardMsg) TextSnipModel {
+	text := msg.Content
+	m.pendingPaste = 0
+	if text == "" {
+		text = m.internalClip
+	}
+	m = m.insertPasted(text)
+	return m
+}
+
+// handlePasteTimeout inserts the in-app copy when the timeout belongs to the
+// pending Paste. A timeout of an earlier, already answered Paste does nothing.
+func (m TextSnipModel) handlePasteTimeout(msg pasteTimeoutMsg) TextSnipModel {
+	if msg.id != m.pendingPaste {
+		goto end
+	}
+	m.pendingPaste = 0
+	m = m.insertPasted(m.internalClip)
+end:
+	return m
+}
+
+// insertPasted inserts text at the cursor, replacing any selection first.
+func (m TextSnipModel) insertPasted(text string) TextSnipModel {
+	if text == "" {
+		goto end
+	}
 	if m.HasSelection() {
 		m = m.deleteSelection()
 	}
-
-	// Insert the text by simulating typing
-	// This handles newlines correctly through the textarea
+	// InsertString handles newlines correctly through the textarea
 	m.InsertString(text)
+end:
+	return m
+}
 
-	return m, nil
+// systemClipboardCmd returns the command that sets the system clipboard to
+// the in-app copy through OSC 52, or nil when copied is false.
+func (m TextSnipModel) systemClipboardCmd(copied bool) tea.Cmd {
+	var cmd tea.Cmd
+	if !copied {
+		goto end
+	}
+	cmd = tea.SetClipboard(m.internalClip)
+end:
+	return cmd
 }
 
 // SelectedText returns the currently selected text
@@ -222,24 +276,9 @@ func truncateForLog(s string, maxLen int) string {
 	return s[:maxLen] + "..."
 }
 
-// writeToClipboard writes text to system clipboard with fallback to internal
+// writeToClipboard records text as the in-app copy, which Paste falls back
+// to when the terminal does not answer a clipboard read.
 func (m TextSnipModel) writeToClipboard(text string) TextSnipModel {
-	if initClipboard() {
-		clipboard.Write(clipboard.FmtText, []byte(text))
-	}
-	// Always update internal clipboard as fallback
 	m.internalClip = text
 	return m
-}
-
-// readFromClipboard reads text from system clipboard with fallback to internal
-func (m TextSnipModel) readFromClipboard() string {
-	if initClipboard() {
-		data := clipboard.Read(clipboard.FmtText)
-		if len(data) > 0 {
-			return string(data)
-		}
-	}
-	// Fallback to internal clipboard
-	return m.internalClip
 }
