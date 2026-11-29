@@ -45,8 +45,8 @@ name = "teamodal and teafields pass under TERM=dumb, xterm-256color, tmux-256col
 sh   = "for m in teamodal teafields; do for t in dumb xterm-256color tmux-256color ''; do (cd $m && TERM=$t go test -count=1 ./...) || exit 1; done; done"
 
 [[check]]
-name = "teatree passes under every TERM, built against the local teafields (P5, P7)"
-sh   = "r=$PWD && w=$(mktemp -d) && (cd $w && go work init $r/teatree $r/teafields) && cd teatree && for t in dumb xterm-256color tmux-256color ''; do TERM=$t GOWORK=$w/go.work go test -count=1 ./... || exit 1; done"
+name = "teatree passes under every TERM, built in a go.work over every local module (P5, P7)"
+sh   = "r=$PWD && w=$(mktemp -d) && GOWORK=$w/go.work go work init $(find $r -name go.mod -not -path \"$r/.endless/*\" -not -path '*/node_modules/*' | xargs -n1 dirname) && cd teatree && for t in dumb xterm-256color tmux-256color ''; do TERM=$t GOWORK=$w/go.work go test -count=1 ./... || exit 1; done"
 
 [[check]]
 name = "teafields' and teatree's goldens are unchanged from main (P7)"
@@ -55,7 +55,7 @@ equals = ""
 
 [[check]]
 name = "teatext's exported declarations are unchanged from main (P3)"
-sh   = "d=$(mktemp -d) && git archive main teatext | tar -x -C $d && api() { (cd $1 && go doc -all . | grep -E '^(func|type|const|var) |^\t[A-Z]'); } && diff <(api $d/teatext) <(api teatext)"
+sh   = "d=$(mktemp -d) && git archive main teatext | tar -x -C $d && api() { (cd $1 && go doc -all . | grep -E '^(func|type|const|var) |^\t[A-Z]'); } && api $d/teatext > $d/old.txt && api teatext > $d/new.txt && diff $d/old.txt $d/new.txt"
 
 [[check]]
 name     = "teatext's package doc names OSC 52 and the in-app fallback (P4)"
