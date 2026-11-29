@@ -1,0 +1,6 @@
+E-2440's release stopped at tier 2 on 2026-11-29: test.yml's run for that tier (Actions run 46298064881, on ubuntu) failed in two modules.
+
+- **teatext** imports `golang.design/x/clipboard`, which compiles C against X11 on Linux: its `clipboard_linux.c` fails with "fatal error: X11/Xlib.h: No such file or directory". vet, test and lint all fail. The same breaks any Linux user, and any `CGO_ENABLED=0` build, of teatext or of a module that requires it. teatext uses only text: `clipboard.Init`, and reading and writing text.
+- **teamodal**'s four golden-render tests (`TestOKModal_GoldenRender`, `TestYesNoModal_GoldenRender`, `TestChoiceModel_GoldenRender`, `TestListModel_GoldenRender`) fail. Their goldens were recorded under `TERM=tmux-256color`, where Bubble Tea's renderer writes erase-characters, cursor-forward and repeat-character sequences (`ESC[34X`, `ESC[7b`). Under the runner's TERM it writes plain spaces. Locally they pass only with `TERM=tmux-256color`; `xterm-256color`, `dumb` and an empty TERM all fail. No other module's goldens hold such sequences, but teafields and teatree also render through teatest and so depend on TERM the same way.
+
+Tiers 0 and 1 are released. The release resumes with `.endless/tasks/e-2440/release.sh --from-tier 2` once this lands.
