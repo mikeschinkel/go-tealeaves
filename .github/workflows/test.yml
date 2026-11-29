@@ -54,6 +54,11 @@ env:
   # Build against each go.mod's requires, never a local go.work (see README,
   # Local Development), so an unpublished dependency fails here.
   GOWORK: 'off'
+  # Fetch this repo's own modules straight from GitHub, not proxy.golang.org,
+  # so a tag can be tested as soon as it exists rather than once the proxy
+  # serves it. Their checksums come from go.sum alone, which records the hash
+  # each tag has.
+  GOPRIVATE: 'github.com/mikeschinkel/go-tealeaves'
 
 jobs:
   # Decide which modules the other jobs run on: the form's choice when run by

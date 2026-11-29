@@ -22,12 +22,15 @@
 #   2. for each tier, from --from-tier (default 0):
 #        a. runs test.yml on Actions for the tier's modules, through its
 #           workflow_dispatch form, and waits for it to pass. Tier N's
-#           modules require tier N-1's tags, so this proves a consumer can
-#           build them now that those tags are published.
+#           modules require tier N-1's tags, which test.yml fetches straight
+#           from GitHub (its GOPRIVATE), so this proves they build against
+#           those tags without waiting for proxy.golang.org.
 #        b. creates each module's tag and GitHub release at the pushed commit
-#        c. polls until proxy.golang.org serves every tag in the tier
 #   3. runs test.yml on Actions for every module and waits for it to pass
 #   4. runs deploy-docs.yml and waits for it to pass
+#   5. asks proxy.golang.org for every tag, which also makes it fetch them,
+#      and reports any it does not serve yet. That is what `go get` uses, but
+#      nothing here depends on it, so it warns rather than stops.
 #
 # Any failure stops the script with what failed, the failing log's tail, and
 # the --from-tier to resume from. A tag that already exists is not recreated,
@@ -252,25 +255,6 @@ for ((tier = from_tier; tier <= last_tier; tier++)); do
             || die "gh could not create ${module}/${tag}." \
             "The tags before it in tier ${tier} exist; they are not recreated on resume:" "${resume}"
     done
-
-    say "Waiting for proxy.golang.org to serve tier ${tier}"
-    for pair in ${pairs}; do
-        module=${pair%%:*}
-        tag=${pair##*:}
-        if [[ "${dry_run}" == yes ]]; then
-            echo "  $ curl https://proxy.golang.org/${TL}/${module}/@v/${tag}.info (until it answers)"
-            continue
-        fi
-        waited=0
-        until published "${module}" "${tag}"; do
-            ((waited < PROXY_TIMEOUT_SECONDS)) || die "proxy.golang.org still does not serve ${module} ${tag} after ${PROXY_TIMEOUT_SECONDS}s." \
-                "Check https://proxy.golang.org/${TL}/${module}/@v/list and the tag on GitHub, then resume:" \
-                "${resume}"
-            sleep "${POLL_SECONDS}"
-            waited=$((waited + POLL_SECONDS))
-        done
-        echo "  ${module} ${tag} is published"
-    done
 done
 
 test_on_actions "every module" "all" "${again} --from-tier $((last_tier + 1))   # every tag exists; this reruns only the final test"
@@ -293,6 +277,45 @@ else
     gh run watch "${id}" --exit-status --interval "${POLL_SECONDS}" \
         || die "deploy-docs.yml failed." "Run: ${url}" \
         "Every tag is released; only the docs are left. Fix the site, then rerun it from the Actions tab."
+fi
+
+# proxy.golang.org is what `go get` uses, but nothing above depends on it: ask
+# it for every tag, which also makes it fetch them, and report what it does not
+# serve yet rather than stop
+say "Asking proxy.golang.org for every tag"
+pending=()
+while IFS=$'\t' read -r module tag; do
+    pending+=("${module}:${tag}")
+done < <(jq -r '.releases[] | [.module, .tag] | @tsv' "${file}")
+if [[ "${dry_run}" == yes ]]; then
+    for pair in "${pending[@]}"; do
+        echo "  $ curl https://proxy.golang.org/${TL}/${pair%%:*}/@v/${pair##*:}.info (until it answers, at most ${PROXY_TIMEOUT_SECONDS}s for all)"
+    done
+    pending=()
+fi
+waited=0
+while ((${#pending[@]} > 0)); do
+    still=()
+    for pair in "${pending[@]}"; do
+        if published "${pair%%:*}" "${pair##*:}"; then
+            echo "  ${pair%%:*} ${pair##*:} is served"
+        else
+            still+=("${pair}")
+        fi
+    done
+    pending=("${still[@]+"${still[@]}"}")
+    ((${#pending[@]} > 0 && waited < PROXY_TIMEOUT_SECONDS)) || break
+    sleep "${POLL_SECONDS}"
+    waited=$((waited + POLL_SECONDS))
+done
+if ((${#pending[@]} > 0)); then
+    printf '\n\033[1;33mWARNING:\033[0m proxy.golang.org does not serve these yet after %ss:\n' "${PROXY_TIMEOUT_SECONDS}"
+    for pair in "${pending[@]}"; do
+        printf '  https://proxy.golang.org/%s/%s/@v/%s.info\n' "${TL}" "${pair%%:*}" "${pair##*:}"
+    done
+    echo "  Every tag exists on GitHub, and the release is otherwise done. The proxy"
+    echo "  fetches them on a later request; rerun this to ask again:"
+    echo "  ${again} --from-tier $((last_tier + 1))"
 fi
 
 say "Released every tier of ${file} at ${SHA}"

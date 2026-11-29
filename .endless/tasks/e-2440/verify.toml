@@ -143,6 +143,11 @@ name = "every go.mod says go 1.27.0 with no toolchain line (baseline)"
 sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" go_version"
 
 [[check]]
+name     = "test.yml fetches this repo's modules from GitHub, not proxy.golang.org (P29)"
+sh       = "cat .github/workflows/test.yml"
+contains = "GOPRIVATE: 'github.com/mikeschinkel/go-tealeaves'"
+
+[[check]]
 name     = "CI sets up Go 1.27 (baseline)"
 sh       = "cat .github/workflows/test.yml"
 contains = "GO_VERSION: '1.27'"
@@ -180,7 +185,7 @@ name = "test.yml's form lists every module and selects what it is given (P25)"
 sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" dispatch_form"
 
 [[check]]
-name = "release.sh --dry-run pushes, then tests, releases and polls each tier in order (P26)"
+name = "release.sh --dry-run pushes, tests and releases each tier in order, and asks the proxy only at the end (P26, P30)"
 sh   = "bash \"$ENDLESS_VERIFY_DIR/checks.sh\" release_dry_run"
 
 [[check]]

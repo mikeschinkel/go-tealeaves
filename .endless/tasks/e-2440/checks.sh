@@ -170,8 +170,9 @@ dispatch_form() {
 }
 
 # release_dry_run: release.sh --dry-run pushes main, then per tier tests the
-# tier on Actions, releases each tag at the pushed commit with its notes, and
-# waits for the proxy; then tests every module (P26)
+# tier on Actions and releases each tag at the pushed commit with its notes;
+# then tests every module, deploys the docs, and only then asks the proxy for
+# the tags (P26, P30)
 release_dry_run() {
     local out want sha got first repo clone
     bash -n "${ENDLESS_VERIFY_DIR}/release.sh" || fail "release.sh has a syntax error"
@@ -194,7 +195,8 @@ release_dry_run() {
     # The order of the steps the dry run prints, reduced to one line each
     got=$(grep -Eo '\$ git push origin main|gh workflow run test.yml --ref main -f modules="[^"]*"|gh release create [^ ]+ --target [0-9a-f]+|proxy.golang.org/[^ ]+\.info' <<<"${out}")
     [[ "$(head -n 1 <<<"${got}")" == '$ git push origin main' ]] || fail "the dry run does not push main first"
-    [[ "$(tail -n 1 <<<"${got}")" == 'gh workflow run test.yml --ref main -f modules="all"' ]] || fail "the dry run does not end by testing every module"
+    [[ "$(grep 'gh workflow run test.yml' <<<"${got}" | tail -n 1)" == 'gh workflow run test.yml --ref main -f modules="all"' ]] \
+        || fail "the dry run's last test run is not of every module"
     # The push carries an empty [skip ci] commit, and the docs deploy comes last
     grep -n -e 'git commit -q --allow-empty -m Release .*\[skip ci\]' -e '\$ git push origin main' \
         -e 'gh workflow run' <<<"${out}" | head -n 2 | grep -q 'skip ci' \
@@ -208,13 +210,16 @@ release_dry_run() {
             "${ENDLESS_VERIFY_DIR}/release.json")
         grep -qF -- "| ${first}" <<<"${out}" \
             || fail "the dry run does not show release.json's notes for ${module}"
-        # A tier's tag comes after the test run that names its module, and before its proxy poll
+        # A tier's tag comes after the test run that names its module. The
+        # proxy is asked for it only after the test of every module, so no
+        # tier waits on proxy.golang.org.
         awk -v m="${module}" -v t="${tag}" '
-            /gh workflow run/ && $0 ~ ("[\" ]" m "[\" ]") { tested = NR }
+            /gh workflow run/ && $0 ~ ("[\" ]" m "[\" ]") && !tested { tested = NR }
             index($0, "gh release create " m "/" t " ") { released = NR }
+            /modules="all"/ { all = NR }
             index($0, "go-tealeaves/" m "/@v/" t ".info") { polled = NR }
-            END { exit !(tested && released > tested && polled > released) }' <<<"${got}" \
-            || fail "the dry run does not test, then release, then poll ${module}/${tag} in that order"
+            END { exit !(tested && released > tested && all > released && polled > all) }' <<<"${got}" \
+            || fail "the dry run does not test, then release ${module}/${tag}, then ask the proxy for it after testing every module"
     done <<<"${want}"
 }
 
