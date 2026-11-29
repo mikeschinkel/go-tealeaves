@@ -4,10 +4,8 @@
 #
 # Sourced by setup.sh and checks.sh: the environment every check runs in.
 
-# Every module is checked as CI sees it: against its go.mod's requires, with
-# no go.work. The worktree sits inside the main checkout, whose go.work would
-# otherwise apply.
-export GOWORK=off
+# GOWORK, GOMODCACHE, GOFLAGS, GOPROXY and GONOSUMDB come from verify.toml's
+# [env] table, which the built-in go.mod rows also run with.
 
 TL=github.com/mikeschinkel/go-tealeaves
 PUBLISHABLE=(teacolor teacrumbs teadiff teafields teagrid teaguide teahelp teahilite
@@ -19,13 +17,9 @@ mapfile -t ALL_MODULES < <(find . -name go.mod -not -path './.endless/*' -not -p
     | sed 's|^\./||; s|/go.mod$||' | sort)
 
 # Scratch lives under the run's temp HOME, which setup, checks and teardown
-# share and the runner discards. Its module cache is separate from yours,
-# because it holds the proposed tags zipped from this commit, which must never
-# reach a real cache.
+# share and the runner discards. verify.toml's [env] puts the module cache and
+# the file proxy here too.
 SCRATCH="${HOME}/e-2440"
-export GOMODCACHE="${SCRATCH}/modcache" GOFLAGS=-modcacherw
-export GOPROXY="file://${SCRATCH}/proxy,https://proxy.golang.org"
-export GONOSUMDB="${TL}"
 LINT="${SCRATCH}/bin/golangci-lint"
 TREE="${SCRATCH}/tree"
 

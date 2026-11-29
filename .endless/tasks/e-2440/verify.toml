@@ -4,21 +4,36 @@
 # here, leave it alone.
 #
 # E-2440 makes every publishable go-tealeaves module require only published
-# (or proposed, see release-order.txt) versions with no replace, makes each
+# (or proposed, see release.json) versions with no replace, makes each
 # example module replace every in-repo module it builds against (ED-1643),
 # untracks go.work in favour of `just work`, and brings the repo to the
 # go-pkgs baseline (Go 1.27, golangci-lint v2.15.0).
 #
 # Checks run in sh, at the worktree root. checks.sh holds the ones that loop
-# over modules; env.sh sets GOWORK=off and a file proxy serving the proposed
-# tags zipped from this commit, which setup.sh builds. The gotest runner is
-# not used: every module must run with that environment.
+# over modules. [env] below sets GOWORK=off and points GOPROXY at a file proxy
+# serving the proposed tags zipped from this commit, which setup.sh builds.
+# The gotest runner is not used: every module must run with that environment.
 
 schema = 1
 task   = "E-2440"
 
 setup    = ["bash \"$ENDLESS_VERIFY_DIR/setup.sh\""]
 teardown = ["chmod -R u+w \"$HOME/e-2440\" 2>/dev/null; rm -rf \"$HOME/e-2440\""]
+
+# The run's Go environment, for setup, every check and the built-in go.mod
+# rows. Every module is checked as CI sees it: with no go.work (the worktree
+# sits inside the main checkout, whose go.work would otherwise apply), and
+# against its requires, which name tags release.sh creates after this lands.
+# setup.sh serves those from a file proxy zipped from this commit, so go.sum is
+# checked against the hash each real tag will have. The module cache stays
+# under the run's HOME, because it holds those zips, which must never reach a
+# real cache.
+[env]
+GOWORK     = "off"
+GOMODCACHE = "$HOME/e-2440/modcache"
+GOFLAGS    = "-modcacherw"
+GOPROXY    = "file://$HOME/e-2440/proxy,https://proxy.golang.org"
+GONOSUMDB  = "github.com/mikeschinkel/go-tealeaves"
 
 # Fail fast: the project's own tests, as CI runs them (P4)
 [[check]]
