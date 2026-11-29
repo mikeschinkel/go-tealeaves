@@ -120,3 +120,7 @@ Planning E-2468 (hand-tagging five go-tealeaves module versions as cleanup), I r
 ### [2026-11-26] Wait for explicit approval before writing a plan
 Planning E-2468's release step, Mike rejected my recommended option B (a tag-only mode in just release). I took that as approval of option A and rewrote E-2468's plan and items around a one-off release.sh. Mike: I ran ahead before he had explicitly approved. Rejecting one option is not choosing another; present what's left and wait for his decision before changing a plan.
 - **Project**: go-tealeaves
+
+### [2026-11-29] Check dates before attributing stray work to a task
+While finishing E-2440 I found an uncommitted SetSize -> WithSize edit in go-tealeaves' main checkout, dated Nov 16, and said it looked like E-2681's work because E-2681 renames SetSize to WithSize. Mike pointed out E-2681 wasn't created until Nov 26, so the edit couldn't be its. When attributing uncommitted or stray work to a task, compare the file's date with the task's creation date (and its sessions) before naming it, or say I don't know whose it is.
+- **Project**: go-tealeaves
