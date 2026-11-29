@@ -5,7 +5,7 @@
 [[item]]
 id = "P1"
 kind = "deliverable"
-statement = "teatext uses github.com/atotto/clipboard for copy, cut and paste, and no module requires golang.design/x/clipboard"
+statement = "No go-tealeaves module requires golang.design/x/clipboard"
 
 [[item]]
 id = "P2"
@@ -18,9 +18,29 @@ kind = "deliverable"
 statement = "No exported name or signature in teatext changes"
 
 [[item]]
+id = "P13"
+kind = "deliverable"
+statement = "Copy and Cut keys make teatext's Update return tea.SetClipboard with the copied text, and still update the in-app copy"
+
+[[item]]
+id = "P14"
+kind = "deliverable"
+statement = "teatext's Paste requests the clipboard with tea.ReadClipboard and inserts the content of the tea.ClipboardMsg that answers it"
+
+[[item]]
+id = "P15"
+kind = "deliverable"
+statement = "When the clipboard reply is empty or does not arrive before a short timeout, Paste inserts the in-app copy, and a late reply inserts nothing"
+
+[[item]]
+id = "P16"
+kind = "deliverable"
+statement = "A tea.ClipboardMsg that arrives with no paste pending is passed on unchanged"
+
+[[item]]
 id = "P4"
 kind = "deliverable"
-statement = "teatext's doc comment says that on Linux, copy and paste need xclip, xsel or wl-clipboard installed"
+statement = "teatext's package doc says copying to the system clipboard needs a terminal that supports OSC 52, and that its paste key falls back to the in-app copy"
 
 [[item]]
 id = "P5"
@@ -41,7 +61,7 @@ statement = "teafields' and teatree's goldens are unchanged and pass under any T
 [[item]]
 id = "P8"
 kind = "deliverable"
-statement = "release.json's teatext notes say it builds without cgo or X11 headers and that Linux copy and paste need xclip, xsel or wl-clipboard"
+statement = "release.json's teatext notes say it copies and pastes through the terminal (OSC 52), builds without cgo or X11 headers, and works over SSH"
 
 [[item]]
 id = "P9"
@@ -61,4 +81,4 @@ statement = "Does not change test.yml or install anything on the CI runner"
 [[item]]
 id = "P12"
 kind = "exclusion"
-statement = "Does not change teatext's clipboard behavior beyond which library reads and writes the text"
+statement = "Does not change how the terminal's own paste (tea.PasteMsg) reaches the textarea"
