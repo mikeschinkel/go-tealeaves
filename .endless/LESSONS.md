@@ -124,3 +124,7 @@ Planning E-2468's release step, Mike rejected my recommended option B (a tag-onl
 ### [2026-11-29] Check dates before attributing stray work to a task
 While finishing E-2440 I found an uncommitted SetSize -> WithSize edit in go-tealeaves' main checkout, dated Nov 16, and said it looked like E-2681's work because E-2681 renames SetSize to WithSize. Mike pointed out E-2681 wasn't created until Nov 26, so the edit couldn't be its. When attributing uncommitted or stray work to a task, compare the file's date with the task's creation date (and its sessions) before naming it, or say I don't know whose it is.
 - **Project**: go-tealeaves
+
+### [2026-11-29] In a Bubble Tea library, weigh Bubble Tea's own facilities first
+While choosing a replacement for teatext's cgo clipboard library (E-2709), I recommended github.com/atotto/clipboard and dismissed Bubble Tea's own tea.SetClipboard/tea.ReadClipboard (OSC 52), wrongly claiming it would change teatext's exported API. Mike asked why a Bubble Tea library wouldn't just use Bubble Tea's clipboard support. Checking showed Paste already returns a tea.Cmd and Update can return tea.SetClipboard, so no signature changes, and OSC 52 needs no external tools and works over SSH. When a go-tealeaves component needs a capability Bubble Tea already provides, check the framework's API and the component's actual signatures before recommending an outside dependency or claiming an API cost.
+- **Project**: go-tealeaves
