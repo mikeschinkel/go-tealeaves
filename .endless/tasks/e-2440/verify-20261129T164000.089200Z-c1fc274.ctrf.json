@@ -1,0 +1,525 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 63,
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1795970260098,
+      "stop": 1795970400088
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work (cmd/tlcli)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (cmd/tlcli)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (site/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (site/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teacolor)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teacolor)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teacrumbs)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teacrumbs)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teadiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teadiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teadiff/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teadiff/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teafields)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teafields)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teafields/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teafields/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teagrid)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teagrid)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teagrid/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teagrid/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teaguide)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teaguide)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teaguide/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teaguide/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teahelp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teahelp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teahilite)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teahilite)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (tealayout)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (tealayout)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (tealayout/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (tealayout/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teamodal)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teamodal)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teamodal/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teamodal/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teanotify)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teanotify)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teanotify/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teanotify/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teapane)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teapane)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teastatus)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teastatus)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teastatus/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teastatus/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatext)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatext)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatext/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatext/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatree)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatree)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatree/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatree/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teautils)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teautils)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teautils/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teautils/examples)"
+        }
+      },
+      {
+        "name": "every module vets and passes go test -race with GOWORK=off (P4)",
+        "status": "passed",
+        "duration": 65631,
+        "labels": {
+          "check": "every module vets and passes go test -race with GOWORK=off (P4)"
+        }
+      },
+      {
+        "name": "every module lints clean with golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 44312,
+        "labels": {
+          "check": "every module lints clean with golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "publishable modules carry no replace (P1)",
+        "status": "passed",
+        "duration": 153,
+        "labels": {
+          "check": "publishable modules carry no replace (P1)"
+        }
+      },
+      {
+        "name": "publishable modules require only published or proposed versions, go-dt \u003e= v0.6.1 (P2)",
+        "status": "passed",
+        "duration": 2144,
+        "labels": {
+          "check": "publishable modules require only published or proposed versions, go-dt \u003e= v0.6.1 (P2)"
+        }
+      },
+      {
+        "name": "example modules replace every in-repo module and build with no tag (P3, ED-1643)",
+        "status": "passed",
+        "duration": 10658,
+        "labels": {
+          "check": "example modules replace every in-repo module and build with no tag (P3, ED-1643)"
+        }
+      },
+      {
+        "name": "every go.mod is tidy as CI sees it (P5)",
+        "status": "passed",
+        "duration": 763,
+        "labels": {
+          "check": "every go.mod is tidy as CI sees it (P5)"
+        }
+      },
+      {
+        "name": "git tracks neither go.work nor go.work.sum (P7)",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "git tracks neither go.work nor go.work.sum (P7)"
+        }
+      },
+      {
+        "name": ".gitignore ignores go.work and go.work.sum (P7)",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": ".gitignore ignores go.work and go.work.sum (P7)"
+        }
+      },
+      {
+        "name": "just work writes a go.work over every module (P8)",
+        "status": "passed",
+        "duration": 910,
+        "labels": {
+          "check": "just work writes a go.work over every module (P8)"
+        }
+      },
+      {
+        "name": "the justfile no longer names cmd/color-viewer (P17)",
+        "status": "passed",
+        "duration": 5,
+        "labels": {
+          "check": "the justfile no longer names cmd/color-viewer (P17)"
+        }
+      },
+      {
+        "name": "just build writes bin/tlcli (P17)",
+        "status": "passed",
+        "duration": 959,
+        "labels": {
+          "check": "just build writes bin/tlcli (P17)"
+        }
+      },
+      {
+        "name": "README has a Local Development section (P9)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "README has a Local Development section (P9)"
+        }
+      },
+      {
+        "name": "README tells you to run just work (P9)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "README tells you to run just work (P9)"
+        }
+      },
+      {
+        "name": "README says why go.work is not committed (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "README says why go.work is not committed (P9)"
+        }
+      },
+      {
+        "name": "README explains GOWORK=off (P9)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "README explains GOWORK=off (P9)"
+        }
+      },
+      {
+        "name": "CONTRIBUTING tells you to run just work (P9)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "CONTRIBUTING tells you to run just work (P9)"
+        }
+      },
+      {
+        "name": "test.yml sets GOWORK off (P10)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml sets GOWORK off (P10)"
+        }
+      },
+      {
+        "name": "test.yml finds every module from its go.mod (P10)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml finds every module from its go.mod (P10)"
+        }
+      },
+      {
+        "name": "test.yml vets and tests each module (P10)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml vets and tests each module (P10)"
+        }
+      },
+      {
+        "name": "test.yml checks every go.mod is tidy (P10)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml checks every go.mod is tidy (P10)"
+        }
+      },
+      {
+        "name": "test.yml lints every module (P10)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml lints every module (P10)"
+        }
+      },
+      {
+        "name": "the repo carries none of the deprecated shell harness",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "the repo carries none of the deprecated shell harness"
+        }
+      },
+      {
+        "name": "every go.mod says go 1.27.0 with no toolchain line (baseline)",
+        "status": "passed",
+        "duration": 200,
+        "labels": {
+          "check": "every go.mod says go 1.27.0 with no toolchain line (baseline)"
+        }
+      },
+      {
+        "name": "CI sets up Go 1.27 (baseline)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "CI sets up Go 1.27 (baseline)"
+        }
+      },
+      {
+        "name": "CI pins golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "CI pins golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "just lint pins golangci-lint v2.15.0 (baseline)",
+        "status": "passed",
+        "duration": 3,
+        "labels": {
+          "check": "just lint pins golangci-lint v2.15.0 (baseline)"
+        }
+      },
+      {
+        "name": "just lint covers every module (baseline)",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "just lint covers every module (baseline)"
+        }
+      },
+      {
+        "name": "cmd/tlcli's module path matches its tag prefix",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "cmd/tlcli's module path matches its tag prefix"
+        }
+      },
+      {
+        "name": "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's",
+        "status": "passed",
+        "duration": 124,
+        "labels": {
+          "check": "changed .go files outside examples are teagrid/filter.go and cmd/tlcli's"
+        }
+      },
+      {
+        "name": "test.yml's form lists every module and selects what it is given (P25)",
+        "status": "passed",
+        "duration": 460,
+        "labels": {
+          "check": "test.yml's form lists every module and selects what it is given (P25)"
+        }
+      },
+      {
+        "name": "release.sh --dry-run pushes, then tests, releases and polls each tier in order (P26)",
+        "status": "passed",
+        "duration": 13270,
+        "labels": {
+          "check": "release.sh --dry-run pushes, then tests, releases and polls each tier in order (P26)"
+        }
+      },
+      {
+        "name": "release.sh passes shellcheck (P26)",
+        "status": "passed",
+        "duration": 215,
+        "labels": {
+          "check": "release.sh passes shellcheck (P26)"
+        }
+      },
+      {
+        "name": "every proposed tag has release notes that mark code with backticks (P27)",
+        "status": "passed",
+        "duration": 64,
+        "labels": {
+          "check": "every proposed tag has release notes that mark code with backticks (P27)"
+        }
+      },
+      {
+        "name": "no built tlcli binary is tracked, and go build's output there is ignored",
+        "status": "passed",
+        "duration": 25,
+        "labels": {
+          "check": "no built tlcli binary is tracked, and go build's output there is ignored"
+        }
+      }
+    ]
+  }
+}
