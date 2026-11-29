@@ -204,8 +204,18 @@ release_dry_run() {
     [[ "$(grep -E 'gh workflow run' <<<"${out}" | tail -n 1)" == *"gh workflow run deploy-docs.yml --ref main" ]] \
         || fail "the dry run does not deploy the docs last"
     while read -r module tag; do
+        # A tag already on origin is reported and skipped, not recreated; one
+        # that is not is released at main with release.json's notes
+        if grep -qF "  ${module}/${tag} already exists on origin; not recreating it" <<<"${out}"; then
+            awk -v m="${module}" -v t="${tag}" '
+                /modules="all"/ { all = NR }
+                index($0, "go-tealeaves/" m "/@v/" t ".info") { polled = NR }
+                END { exit !(all && polled > all) }' <<<"${got}" \
+                || fail "the dry run does not ask the proxy for ${module}/${tag} after testing every module"
+            continue
+        fi
         grep -q "gh release create ${module}/${tag} --target ${sha}" <<<"${got}" \
-            || fail "the dry run does not release ${module}/${tag} at ${sha}"
+            || fail "the dry run neither releases ${module}/${tag} at ${sha} nor reports it exists"
         first=$(jq -r --arg m "${module}" '.releases[] | select(.module == $m) | .notes[0]' \
             "${ENDLESS_VERIFY_DIR}/release.json")
         grep -qF -- "| ${first}" <<<"${out}" \
