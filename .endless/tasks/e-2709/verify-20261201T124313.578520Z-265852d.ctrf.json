@@ -1,0 +1,3402 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 318,
+      "passed": 318,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1796128914514,
+      "stop": 1796128993570
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work (cmd/tlcli)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (cmd/tlcli)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (site/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (site/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teacolor)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teacolor)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teacrumbs)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teacrumbs)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teadiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teadiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teadiff/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teadiff/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teafields)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teafields)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teafields/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teafields/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teagrid)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teagrid)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teagrid/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teagrid/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teaguide)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teaguide)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teaguide/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teaguide/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teahelp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teahelp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teahilite)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teahilite)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (tealayout)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (tealayout)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (tealayout/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (tealayout/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teamodal)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teamodal)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teamodal/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teamodal/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teanotify)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teanotify)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teanotify/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teanotify/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teapane)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teapane)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teastatus)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teastatus)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teastatus/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teastatus/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatext)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatext)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatext/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatext/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatree)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatree)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teatree/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teatree/examples)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teautils)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teautils)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (teautils/examples)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (teautils/examples)"
+        }
+      },
+      {
+        "name": "TestSelectedText_SingleLine",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelectedText_MultiLine",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelectedText_NoSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestCopy",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestCut",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_WithSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestUpdate_CopyKeySetsSystemClipboard",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestUpdate_CutKeySetsSystemClipboard",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestUpdate_CopyKeyNoSelectionReturnsNoCmd",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_RequestsClipboardRead",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_ClipboardReplyInserted",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_EmptyReplyInsertsInAppCopy",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_TimeoutInsertsInAppCopy",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_LateReplyAfterTimeoutInsertsNothing",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestPaste_StaleTimeoutIgnored",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestUpdate_ClipboardMsgNoPastePendingUnchanged",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestUpdate_TerminalPasteReachesTextarea",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestNewTextSnipModel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestNewTextSnipModel_SingleLine",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestNewTextSnipModel_FromTextarea",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectLeft",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectRight",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectWordLeft",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectWordRight",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectToLineStart",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectToLineEnd",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectToStart",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectToEnd",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SelectAll",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_ClearSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_CursorMovementClearsSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_TypingReplacesSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SingleLine_BlocksEnter",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SingleLine_BlocksVerticalSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_SpaceIsTypingKey",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_EnterIsTypingKey_MultiLine",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_ShiftArrowExtendsSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_View_FocusedStylePath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_View_NoSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_View_WithSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_View_MultiLineSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestNewSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_Begin",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_Extend",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_Clear",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_Normalized",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_Contains",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_IsEmpty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelectAll",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestSelection_BeforeAfterEqual",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatext"
+        ],
+        "labels": {
+          "check": "teatext unit tests, clipboard included (P13-P16)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_NavigationForward",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_NavigationBackward",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_NavigationWithRightLeft",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_SelectWithEnter",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_CancelWithEsc",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_HotkeyLowercase",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_HotkeyUppercase",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_HotkeyNoMatch",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_DefaultIndex/DefaultIndex0",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_DefaultIndex/DefaultIndex2",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_DefaultIndex/DefaultIndexOutOfBounds",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_DefaultIndex/DefaultIndexNegative",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_DefaultIndex",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_ClosedModalIgnoresInput",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_View_Horizontal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_View_Vertical",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_View_FocusedButton",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_View_BorderGeometry",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_OverlayModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewListModel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_Open_FocusesActiveItem",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_Open_NoActiveItem",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeySpace",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyEnter",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyNew",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyEdit",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyDelete",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyHelp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_HelpVisibleEscClosesHelp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_KeyCancel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditEnterCompletes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditEscCancels",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditFirstKeystrokeOverwrites",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditSubsequentInsertion",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditCursorMovement",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditSpaceInsertion",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_EditDeleteKey",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_SetItems",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_SetCursor",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_SetCursorToLast",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_ActiveItem",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_Scrolling",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_SelectedItem",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_EditMode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_StatusMessage",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_View_HelpVisor",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewOKModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewYesNoModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewYesNoModal_DefaultNo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Close",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_SetSize",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOKModal_EnterClosesAndSendsClosedMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOKModal_EscClosesAndSendsClosedMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_TabTogglesFocus",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_EnterOnYes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_EnterOnNo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_EscSendsAnsweredNo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_ArrowKeysFocus",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_MouseClickYes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_MouseClickNo",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_MouseMotionHover",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOKModal_MouseClickMiss",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_ClosedIgnoresInput",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_View_Closed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_View_OKOpen",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_View_YesNoOpen",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_OverlayModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomLabels",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomLabels_Withers",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment/DefaultIsCenter",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment/WithTextAlign",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment/IndividualAlignOverrides",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment/AlignmentViaArgs",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment/LeftAlignedRender",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_Alignment",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomStyles/WithersSaveStyles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomStyles/StylesViaArgs",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomStyles/CustomStyledRender",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_CustomStyles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ToggleWithSpace",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_CursorNavigation",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_FocusCycling",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ButtonActivation",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ButtonHotkey",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ButtonHotkeyUppercase",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_EscCancellation",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_AllCheckedDefault",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_NoneCheckedDefault",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_SelectedReturnsOnlyChecked",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ScrollingWhenMoreThanMaxVisible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ClosedModalIgnoresInput",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ViewContainsContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_EnterOnListTogglesCheckbox",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_OverlayModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestMultiSelectModel_ButtonNavigationLeftRight",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_BasicOverlay",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_ANSIContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_BoundaryConditions/AtOrigin",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_BoundaryConditions/RowOutOfBounds",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_BoundaryConditions/ColAtEdge",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOverlayModal_BoundaryConditions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewProgressModel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_Close",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_EscCancels",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_BackgroundKey",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_BackgroundDisabled",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_ClosedIgnoresInput",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_View_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_View_BackgroundHint/Enabled",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_View_BackgroundHint/Disabled",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_View_BackgroundHint",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestProgressModel_OverlayModal",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestOKModal_GoldenRender",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestYesNoModal_GoldenRender",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_GoldenRender",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_GoldenRender",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestConfirmModel_WithTheme_PreservesContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestChoiceModel_WithTheme_PreservesContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestListModel_WithTheme_PreservesContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teamodal"
+        ],
+        "labels": {
+          "check": "teamodal tests, golden renders included (P6)"
+        }
+      },
+      {
+        "name": "TestNewModel_Defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestNewModel_WithOptions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestNewModel_EmptyOptions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_Close",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_UpdateWhenClosed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_KeyUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_KeyDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_KeySelect",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_KeyCancel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_WindowSizeMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_ScrollOffset",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_WithPosition",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_WithOptions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_WithScreenSize",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_View_Closed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_View_Open",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestOverlayDropdown_BasicOverlay",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestOverlayDropdown_AtOrigin",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestOverlayDropdown_OutOfBounds",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestOverlayDropdown_EmptyForeground",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestOverlayDropdown_ANSIContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_FullLifecycle",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_RenderGolden",
+        "status": "passed",
+        "duration": 300,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestDropdownModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestToOptions",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "TestToOptions_Empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teafields"
+        ],
+        "labels": {
+          "check": "teafields tests, golden renders included (P7)"
+        }
+      },
+      {
+        "name": "no go.mod requires golang.design/x/clipboard (P1)",
+        "status": "passed",
+        "duration": 30,
+        "labels": {
+          "check": "no go.mod requires golang.design/x/clipboard (P1)"
+        }
+      },
+      {
+        "name": "teatext vets for Linux and passes go test -race with CGO_ENABLED=0 (P2, P9)",
+        "status": "passed",
+        "duration": 6168,
+        "labels": {
+          "check": "teatext vets for Linux and passes go test -race with CGO_ENABLED=0 (P2, P9)"
+        }
+      },
+      {
+        "name": "teamodal and teafields pass under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P6, P7)",
+        "status": "passed",
+        "duration": 13311,
+        "labels": {
+          "check": "teamodal and teafields pass under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P6, P7)"
+        }
+      },
+      {
+        "name": "TestBuildDrillDownPath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestBuildDrillDownPath_NilRoot",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestRebuildDrillDownPath",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestHasAlternatives",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestAlternatives",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNewDrillDownModel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_Initialize",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_Initialize_NilSelector",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_KeyUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_KeyDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_OpenDropdown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_OpenDropdown_NoAlternatives",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_EnterOnLeaf",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_EnterOnNonLeaf",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_DropdownSelection",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_DropdownCancellation",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_WindowSizeMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_View",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_View_DropdownOpen",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestDrillDownModel_View_BorderGeometry",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNewNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_AddChild",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_SetChildren",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_RemoveChild",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_InsertChildSorted",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_FindByID",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_Depth",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_IsLastChild",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_AncestorIsLastChild",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_ExpandCollapse",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_HasGrandChildren",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_SetName",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_SetExpanded",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_SetVisible",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNode_Text_FallsBackToName",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTreeModel_NavigationGolden",
+        "status": "passed",
+        "duration": 500,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTreeModel_ExpandCollapseGolden",
+        "status": "passed",
+        "duration": 400,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_WithTheme",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNewTreeModel",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_Init",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_Update_UnknownMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyRight_Expand",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyRight_EnterChild",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyLeft_Collapse",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyLeft_MoveToParent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_KeyToggle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_WindowSizeMsg",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_SetSize",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_SetFocusedNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_WindowSizeMsg_ViewportSync",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_ScrollAfterResize",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_View_BasicTree",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_View_ExpandedTree",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_View_FocusedNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestModel_View_Scrolling",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestNewTree",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_MoveUp",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_MoveDown",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_ExpandFocused",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_CollapseFocused",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_ToggleFocused",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_ExpandAll",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_CollapseAll",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_VisibleNodes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_SetFocusedNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_FirstNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_IsFocusedNode",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_SetNodes_InvalidatesFocus",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_SetNodes_PreservesFocus",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "TestTree_FindByID",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-tealeaves/teatree"
+        ],
+        "labels": {
+          "check": "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+        }
+      },
+      {
+        "name": "teatree passes go test -race under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P7)",
+        "status": "passed",
+        "duration": 12769,
+        "labels": {
+          "check": "teatree passes go test -race under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P7)"
+        }
+      },
+      {
+        "name": "tealayout and teapane, which require tier 2 and 3 tags, vet and test with GOWORK=off (P9)",
+        "status": "passed",
+        "duration": 2598,
+        "labels": {
+          "check": "tealayout and teapane, which require tier 2 and 3 tags, vet and test with GOWORK=off (P9)"
+        }
+      },
+      {
+        "name": "teafields' and teatree's goldens are unchanged from main (P7)",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "teafields' and teatree's goldens are unchanged from main (P7)"
+        }
+      },
+      {
+        "name": "teatext's exported declarations are unchanged from main (P3)",
+        "status": "passed",
+        "duration": 860,
+        "labels": {
+          "check": "teatext's exported declarations are unchanged from main (P3)"
+        }
+      },
+      {
+        "name": "teatext's package doc names OSC 52 and the in-app fallback (P4)",
+        "status": "passed",
+        "duration": 43,
+        "labels": {
+          "check": "teatext's package doc names OSC 52 and the in-app fallback (P4)"
+        }
+      },
+      {
+        "name": "release.json's teatext notes describe the OSC 52 clipboard (P8)",
+        "status": "passed",
+        "duration": 31,
+        "labels": {
+          "check": "release.json's teatext notes describe the OSC 52 clipboard (P8)"
+        }
+      },
+      {
+        "name": "every changed module lints clean with golangci-lint v2.15.0 (P9)",
+        "status": "passed",
+        "duration": 36023,
+        "labels": {
+          "check": "every changed module lints clean with golangci-lint v2.15.0 (P9)"
+        }
+      }
+    ]
+  }
+}
