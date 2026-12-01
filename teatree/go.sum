@@ -36,7 +36,7 @@ github.com/mikeschinkel/go-dt/dtx v0.2.2 h1:S21WJLpaXo11kkKLyCNt2kg5InCw5tfrb0Ya
 github.com/mikeschinkel/go-dt/dtx v0.2.2/go.mod h1:XXzvgWxQFf9OgzDV+WdzZyTEnlJLrRCh0FBGKDuww3k=
 github.com/mikeschinkel/go-tealeaves/teacolor v0.1.1 h1:LL+thEBA6rT63tyJfUd5yuflbrTsFyC3ptiy/vWn38o=
 github.com/mikeschinkel/go-tealeaves/teacolor v0.1.1/go.mod h1:AE+vUMbvg9eIyJblCgKJbBXqZJhAKql9VESFWfwVrtU=
-github.com/mikeschinkel/go-tealeaves/teafields v0.2.2 h1:qlio2y78CuCHLJwfhmzcbKsYSmq55nkCdO6GOxZex9U=
+github.com/mikeschinkel/go-tealeaves/teafields v0.2.2 h1:jEMFwiafrz7DwrySrBUmYhJXyJEs8aDWT7ST38wHwvg=
 github.com/mikeschinkel/go-tealeaves/teafields v0.2.2/go.mod h1:kJ3ZgRBNSmCIqzzGJl/RYgYMHK2dqMT2oj1yfg5eyNI=
 github.com/mikeschinkel/go-tealeaves/teautils v0.5.4 h1:0H3qTAoRPBwcNFjpsBUe7NZTnddHqcHKmoccEdHQISo=
 github.com/mikeschinkel/go-tealeaves/teautils v0.5.4/go.mod h1:lvR1lBLnNzR2bOpLkxPx7w2aAshlDkNN/dzhSqnejQM=

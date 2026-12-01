@@ -2,15 +2,24 @@
 # clipboard to Bubble Tea's OSC 52 commands, and makes the teatest golden
 # tests independent of TERM by pinning it in a TestMain.
 #
-# Checks run at the worktree root with GOWORK=off, as CI runs them. teatree
-# requires teafields v0.2.2, which E-2440's tier 2 release publishes after
-# this lands, so its TERM check builds against a throwaway go.work instead.
+# Checks run at the worktree root with GOWORK=off, as CI runs them. Tier 3
+# and 4 modules require tags E-2440's release makes after this lands, so
+# setup.sh serves them from a file proxy zipped from this commit; go.sum is
+# thus checked against the hash each real tag will have. Changing teafields
+# changes its v0.2.2 zip, so teatree's go.sum must carry the new hash.
 
 schema = 1
 task   = "E-2709"
 
+setup    = ["bash \"$ENDLESS_VERIFY_DIR/setup.sh\""]
+teardown = ["chmod -R u+w \"$HOME/e-2709\" 2>/dev/null; rm -rf \"$HOME/e-2709\""]
+
 [env]
-GOWORK = "off"
+GOWORK     = "off"
+GOMODCACHE = "$HOME/e-2709/modcache"
+GOFLAGS    = "-modcacherw"
+GOPROXY    = "file://$HOME/e-2709/proxy,https://proxy.golang.org"
+GONOSUMDB  = "github.com/mikeschinkel/go-tealeaves"
 
 # Fail fast: the native tests of each changed module (P13-P16, P6, P7)
 [[check]]
@@ -45,8 +54,18 @@ name = "teamodal and teafields pass under TERM=dumb, xterm-256color, tmux-256col
 sh   = "for m in teamodal teafields; do for t in dumb xterm-256color tmux-256color ''; do (cd $m && TERM=$t go test -count=1 ./...) || exit 1; done; done"
 
 [[check]]
-name = "teatree passes under every TERM, built in a go.work over every local module (P5, P7)"
-sh   = "r=$PWD && w=$(mktemp -d) && GOWORK=$w/go.work go work init $(find $r -name go.mod -not -path \"$r/.endless/*\" -not -path '*/node_modules/*' | xargs -n1 dirname) && cd teatree && for t in dumb xterm-256color tmux-256color ''; do TERM=$t GOWORK=$w/go.work go test -count=1 ./... || exit 1; done"
+name   = "teatree tests, golden renders included, with GOWORK=off against the proposed teafields v0.2.2 (P7, P9)"
+runner = "gotest"
+dir    = "teatree"
+paths  = ["./..."]
+
+[[check]]
+name = "teatree passes go test -race under TERM=dumb, xterm-256color, tmux-256color and empty (P5, P7)"
+sh   = "cd teatree && for t in dumb xterm-256color tmux-256color ''; do TERM=$t go test -race -count=1 ./... || exit 1; done"
+
+[[check]]
+name = "tealayout and teapane, which require tier 2 and 3 tags, vet and test with GOWORK=off (P9)"
+sh   = "for m in tealayout teapane; do (cd $m && go vet ./... && go test -count=1 ./...) || exit 1; done"
 
 [[check]]
 name = "teafields' and teatree's goldens are unchanged from main (P7)"
@@ -69,4 +88,4 @@ contains = "OSC 52"
 
 [[check]]
 name = "every changed module lints clean with golangci-lint v2.15.0 (P9)"
-sh   = "for m in teatext teamodal teafields teatext/examples site/examples; do (cd $m && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... --timeout=5m) || exit 1; done"
+sh   = "for m in teatext teamodal teafields teatree teatext/examples site/examples; do (cd $m && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... --timeout=5m) || exit 1; done"
