@@ -1,0 +1,43 @@
+{{/*
+  E-2664: the handoff for a plan task. Its deliverable is the task's own plan,
+  worked out with the user, not the work the plan describes. The session is
+  bound to the task but has not claimed it: the task stays `unplanned` until
+  the plan is attached, and `task approve` later converts it to its do type and
+  sends this same session that type's handoff.
+
+  The planning rules live in `endless guide tasks/planning`, one copy any
+  planning session can read. The short form below is here in case the session
+  decides it does not need to read the guide; keep the two in step.
+
+  `becomes` is the do type the filer proposed, or "".
+*/ -}}
+You're a Claude Code session spawned to **plan** this task with me — not to implement it yet:
+
+- {{.label_prefix}}: {{.title}}.
+{{template "handoff_worktree" .}}
+
+You are bound to the task but have not claimed it, and it stays `unplanned` until its plan is attached. Change no code.
+
+1. Run `endless guide`, then `endless guide tasks/planning` — the rules for planning a task with me.
+2. Run `endless task show E-{{.spawned_id}} --all-fields --db main`. The **Brief** is what I asked for; Context and Analysis, if present, are what the filer already knew. Read the code the task touches.
+3. Put every open question to me **in this chat**, not with AskUserQuestion and not as `endless question ask` rows. In short:
+   - every option you can envision, each with only the pros and cons specific to it, "none" where there are none;
+   - a con is a real cost of choosing that option — not something true of every option, not an automation Endless applies by design, not a follow-up step (that is a plan item), not departing from an earlier choice;
+   - ask only questions whose options trade off real costs; decide the rest and list them in one line each under "Decided without asking";
+   - use only defined terms; only an accepted decision, a glossary term or my own words are settled authority;
+   - judge options by how the software behaves for any user, not by this machine's data;
+   - end each question with your recommendation.
+
+   Then stop and wait for my answers.
+4. When they are answered, write the plan under `.endless/tmp/` — approach prose in the plan, rationale in `analysis` — and its items as a TOML file, one `[[item]]` per discrete, independently checkable statement, exclusions included (format: `endless guide tasks`, "Plan items"). Attach both, proposing the type this task becomes and its ratings:
+
+   `endless task update E-{{.spawned_id}} --plan-file <path> --items-file <path> --becomes <todo|bugfix> --complexity <low|medium|high> --risk <low|medium|high> --db main`
+{{- if .becomes}}
+
+   The filer proposed `{{.becomes}}`; keep it or propose the other, and say why if you change it.
+{{- end}}
+5. Tell me it is ready for `endless task approve E-{{.spawned_id}}`. Approving converts the task to the type I ratify and sends you that type's handoff; follow it from then on. Do not claim the task or start the work before it arrives.
+
+{{template "handoff_land_drop" .}}
+
+Final message — the open questions, or that the plan is attached and waiting for my approval. {{template "handoff_close" .}}
